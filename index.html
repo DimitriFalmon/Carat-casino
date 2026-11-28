@@ -1025,6 +1025,31 @@ button.cf-slot{cursor:pointer;transition:border-color var(--t-ui) ease,transform
 }
 
 /* =====================================================================
+   ÉCRAN D'ACCUEIL ET LANGUE
+   ===================================================================== */
+.intro{position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:5vh 16px;background:radial-gradient(800px 500px at 50% 0%,rgba(230,190,98,.08),transparent 70%),rgba(6,5,9,.97)}
+.intro[hidden]{display:none}
+.intro-card{width:min(680px,100%);background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:20px;padding:26px 30px 30px;box-shadow:0 40px 80px rgba(0,0,0,.6);animation:rise .45s cubic-bezier(.2,.75,.2,1)}
+.intro-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.intro-logo{width:52px;height:52px} .intro-logo svg{width:100%;height:100%}
+.intro-body h2{font-family:var(--display);font-weight:600;font-size:28px;margin-bottom:8px}
+.intro-body h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:800;margin:22px 0 10px}
+.intro-body p,.intro-body li{color:var(--muted);line-height:1.6;font-size:15px}
+.intro-body b{color:var(--ink)}
+.intro-lead{font-size:16px!important}
+.intro-alert{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid rgba(230,190,98,.45);background:rgba(230,190,98,.08);color:var(--brass-hi);line-height:1.55}
+.intro-alert b{color:var(--brass)}
+.intro-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.intro-ok{margin-top:24px;width:100%}
+.lang-switch{display:inline-flex;padding:3px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.lang-switch button{border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;padding:6px 12px;border-radius:7px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--brass);color:var(--brass-ink)}
+.auth-lang{align-self:flex-end;margin-bottom:6px}
+@media (max-width:620px){ .intro-card{padding:20px 18px 22px} .intro-body h2{font-size:22px} }
+.foot .version{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.intro{z-index:210}
+
+/* =====================================================================
    ADMINISTRATION
    ===================================================================== */
 .tag.admin{color:#fff;background:linear-gradient(180deg,#E9505F,#B8202F);border-color:#F06B7A;font-weight:800;letter-spacing:.04em;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 8px -2px rgba(226,64,80,.7)}
@@ -1156,6 +1181,48 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
 <a class="skip" href="#main">Aller au contenu</a>
 
 <!-- ===== Connexion ===== -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+  <div class="intro-card">
+    <div class="intro-top">
+      <span class="intro-logo" id="intro-logo"></span>
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" data-set-lang="fr">Français</button><button type="button" data-set-lang="en">English</button>
+      </div>
+    </div>
+    <div class="intro-body" data-lang-block="fr">
+      <h2 id="intro-title">Bienvenue sur Carat</h2>
+      <p class="intro-lead">Carat est une salle de jeux en ligne, à partager entre amis, qui fonctionne <b>uniquement avec de l’argent virtuel</b>.</p>
+      <div class="intro-alert"><b>Aucun argent réel.</b> Les dollars de Carat sont fictifs : ils ne s’achètent pas, ne se retirent pas, ne s’échangent contre rien de réel et n’ont aucune valeur. Aucun paiement ne vous sera jamais demandé.</div>
+      <h3>Comment ça marche</h3>
+      <ul class="intro-list">
+        <li><b>Votre compte</b> : créez-le en quelques secondes, ou essayez en invité. Vous démarrez avec 150 $ virtuels, et votre progression vous suit sur tous vos appareils.</li>
+        <li><b>Casino</b> : des jeux de hasard (Aviateur, Plinko, Blackjack, Mines…) où vous misez votre argent virtuel. Le taux de retour de chaque jeu est affiché.</li>
+        <li><b>Gagner sans risque</b> : le clicker et des mini-jeux d’adresse rapportent de l’argent sans rien miser.</li>
+        <li><b>Saisons</b> : chaque mois, une nouvelle saison avec son pass, ses objectifs et ses titres. À la fin de la saison, les soldes repartent de zéro, mais vos titres d’Héritage restent.</li>
+        <li><b>Communauté</b> : tchat, duels et envois d’argent virtuel entre joueurs.</li>
+      </ul>
+      <h3>Jouer sainement</h3>
+      <p>Carat est un simple divertissement. Les jeux d’argent réels peuvent créer une dépendance et sont interdits aux mineurs. Si vous ou un proche êtes concerné, en France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé). Restez respectueux dans le tchat : la triche ou l’exploitation de bugs peut entraîner la suppression du compte.</p>
+      <button type="button" class="btn btn-brass btn-cta intro-ok" data-intro-ok>J’ai compris, j’accepte</button>
+    </div>
+    <div class="intro-body" data-lang-block="en">
+      <h2>Welcome to Carat</h2>
+      <p class="intro-lead">Carat is an online game room to share with friends, and it runs <b>on play money only</b>.</p>
+      <div class="intro-alert"><b>No real money.</b> Carat dollars are fictional: they can’t be bought, withdrawn or exchanged for anything real, and they have no value. You will never be asked to pay.</div>
+      <h3>How it works</h3>
+      <ul class="intro-list">
+        <li><b>Your account</b>: create one in seconds, or try as a guest. You start with $150 of play money, and your progress follows you on all your devices.</li>
+        <li><b>Casino</b>: games of chance (Aviator, Plinko, Blackjack, Mines…) where you bet your play money. Each game shows its return rate.</li>
+        <li><b>Earn without risk</b>: the clicker and skill mini-games pay out without betting anything.</li>
+        <li><b>Seasons</b>: every month brings a new season with its pass, objectives and titles. When the season ends, balances start again from zero, but your Legacy titles stay.</li>
+        <li><b>Community</b>: chat, duels and play-money transfers between players.</li>
+      </ul>
+      <h3>Play responsibly</h3>
+      <p>Carat is just entertainment. Real-money gambling can be addictive and is not for minors. If you or someone close to you is affected, contact a local support service, for example GamCare on 0808 8020 133 in the UK or 1-800-GAMBLER in the US. Be respectful in the chat: cheating or exploiting bugs can lead to your account being deleted.</p>
+      <button type="button" class="btn btn-brass btn-cta intro-ok" data-intro-ok>I understand and accept</button>
+    </div>
+  </div>
+</div>
 <div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
   <div class="auth-wrap">
   <aside class="auth-brand">
@@ -1172,6 +1239,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
     </div>
   </aside>
   <div class="auth-card">
+    <div class="lang-switch auth-lang" role="group" aria-label="Langue / Language" data-noi18n><button type="button" data-set-lang="fr">Français</button><button type="button" data-set-lang="en">English</button></div>
     <div>
       <h2 id="auth-title">Entrer chez Carat</h2>
       <p class="lead">Connectez-vous ou créez un compte : votre partie est enregistrée sur nos serveurs et vous suit partout.</p>
@@ -1226,6 +1294,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
         <button type="button" id="me-fast">Mode rapide : désactivé</button>
         <button type="button" data-me-go="stats">Statistiques et compte</button>
         <button type="button" id="me-bg">Fond animé : activé</button>
+        <button type="button" id="me-lang" data-noi18n></button>
         <button type="button" class="me-search" id="me-search">Rechercher une page ou un jeu</button>
         <p class="net" id="net-side" data-state="connecting"><span class="dot"></span><span class="net-text">Connexion au serveur…</span></p>
         <button type="button" class="me-logout" id="logout-btn">Se déconnecter</button>
@@ -1921,12 +1990,16 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
   </main>
 </div>
 
-<footer class="foot">Argent virtuel uniquement : les soldes n’ont aucune valeur réelle et ne peuvent être ni achetés ni retirés. <span class="version">Version du 3 novembre 2026</span></footer>
+<footer class="foot">Argent virtuel uniquement : les soldes n’ont aucune valeur réelle et ne peuvent être ni achetés ni retirés. <a href="#" class="version" data-show-intro>À propos de Carat</a></footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><p style="padding:20px">Carat a besoin de JavaScript pour fonctionner.</p></noscript>
 
 <script>
 'use strict';
+// Langue du site : choix enregistré sur l'appareil, sinon langue du navigateur (français ou anglais)
+const LANG = (() => { try { const v = localStorage.getItem('carat_lang'); if (v === 'fr' || v === 'en') return v; } catch {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
+const LOC = LANG === 'en' ? 'en-US' : 'fr-FR';
+const L = (fr, en) => (LANG === 'en' ? en : fr); // pour les quelques textes dessinés (canvas) ou construits hors de la page
 /* =====================================================================
    CONFIGURATION
    ===================================================================== */
@@ -1970,8 +2043,8 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const r2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 const floor2 = n => Math.floor(n * 100 + 1e-9) / 100;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const NUM = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const money = n => NUM.format(Number.isFinite(+n) ? +n : 0) + '\u00a0$';
+const NUM = new Intl.NumberFormat(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = n => { const v = Number.isFinite(+n) ? +n : 0; return LANG === 'en' ? (v < 0 ? '-$' : '$') + NUM.format(Math.abs(v)) : NUM.format(v) + '\u00a0$'; };
 const fmtX = m => NUM.format(m) + '×';
 // « Réduire les animations » ne coupe que les effets décoratifs (confettis…) :
 // la durée des jeux est la même pour tous les joueurs.
@@ -3170,8 +3243,8 @@ const Plinko = {
     const RISK = { faible: 'risque faible', moyen: 'risque moyen', eleve: 'risque élevé' };
     const list = S.plinkoBig;
     $('#plinko-big').innerHTML = list.length ? list.map(x => {
-      const time = new Date(x.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      return `<li><span class="mult-badge" style="background:${this.binColor(x.m)}">${fmtX(x.m)}</span><span class="who">${x.rows} rangées, ${RISK[x.risk] || ''}<small>Mise de ${money(x.bet)}, ${new Date(x.t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} à ${time}</small></span><span class="amt">+${money(x.win)}</span></li>`;
+      const time = new Date(x.t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
+      return `<li><span class="mult-badge" style="background:${this.binColor(x.m)}">${fmtX(x.m)}</span><span class="who">${x.rows} rangées, ${RISK[x.risk] || ''}<small>Mise de ${money(x.bet)}, ${new Date(x.t).toLocaleDateString(LOC, { day: 'numeric', month: 'short' })} à ${time}</small></span><span class="amt">+${money(x.win)}</span></li>`;
     }).join('') : '<li class="empty">Aucune bille gagnante pour l’instant. Les cases du bord sont les plus généreuses.</li>';
     const best = S.plinkoBig.reduce((a, x) => Math.max(a, x.m), 0);
     $('#plinko-best').textContent = best ? `Record : ${fmtX(best)}` : '';
@@ -3597,10 +3670,10 @@ const WheelF = {
 
 /* ---------- Loto du jour (géré par le serveur) ---------- */
 const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const lotoDay = id => { const [y, m, d] = String(id).split('-').map(Number); return d ? `${d} ${MOIS_FR[m - 1]}` : id; };
+const lotoDay = id => { const [y, m, d] = String(id).split('-').map(Number); return d ? (LANG === 'en' ? new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : `${d} ${MOIS_FR[m - 1]}`) : id; };
 const durText = ms => {
   const m = Math.max(0, Math.round(ms / 60000));
-  if (m < 1) return 'moins d’une minute';
+  if (m < 1) return L('moins d’une minute', 'less than a minute');
   if (m < 60) return `${m} min`;
   return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 };
@@ -3680,7 +3753,8 @@ const Loto = {
 };
 
 /* ---------- Classement flottant ---------- */
-const COMPACT = new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 });
+const COMPACT = new Intl.NumberFormat(LOC, { notation: 'compact', maximumFractionDigits: 1 });
+const cmoney = n => (LANG === 'en' ? '$' + COMPACT.format(n) : COMPACT.format(n) + '\u00a0$'); // montant court : « 48,3 k $ » ou « $48.3K »
 const LB = {
   init() {
     let open = store.get('cyber_casino_lb');
@@ -4090,7 +4164,7 @@ const Duel = {
     $('#duel-mine').innerHTML = mine.length ? mine.map(d => `<li><span class="who">${d.to ? `Contre ${esc(d.to)}` : 'Ouvert à tous'}<small>en attente d’un adversaire</small></span><span class="amt">${money(d.amount)}</span>
       <button class="btn btn-ghost" type="button" data-duel-cancel="${esc(d.id)}">Annuler</button></li>`).join('') : '<li class="empty">Aucun défi en attente.</li>';
     const hist = S.history.filter(h => h.g === 'Duel').slice(0, 10);
-    $('#duel-hist').innerHTML = hist.length ? hist.map(h => `<li><span class="who">${h.win > 0 ? 'Victoire' : 'Défaite'}</span><span class="g">${new Date(h.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><span class="amt ${h.win > 0 ? 'pos' : 'neg'}">${h.win > 0 ? '+' : '−'}${money(h.bet)}</span></li>`).join('') : '<li class="empty">Aucun duel joué pour l’instant.</li>';
+    $('#duel-hist').innerHTML = hist.length ? hist.map(h => `<li><span class="who">${h.win > 0 ? 'Victoire' : 'Défaite'}</span><span class="g">${new Date(h.t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' })}</span><span class="amt ${h.win > 0 ? 'pos' : 'neg'}">${h.win > 0 ? '+' : '−'}${money(h.bet)}</span></li>`).join('') : '<li class="empty">Aucun duel joué pour l’instant.</li>';
     $('#duel-create').disabled = this.busy;
     this.renderLive();
   }
@@ -4196,7 +4270,7 @@ const XP = {
   }
 };
 
-const fmtXp = n => Math.floor(n).toLocaleString('fr-FR');
+const fmtXp = n => Math.floor(n).toLocaleString(LOC);
 function hubCounts() { // une seule pastille sur « Progression » : récompenses du pass + objectifs prêts
   const n = (Pass.readyN || 0) + ((typeof Goals !== 'undefined' && Goals.readyN) || 0);
   $$('[data-count="progression"]').forEach(el => { el.textContent = n || ''; el.hidden = !n; });
@@ -4315,7 +4389,7 @@ const Pantheon = {
     if (!box) return;
     const hall = (SEASON_INFO && SEASON_INFO.hall) || [];
     box.innerHTML = hall.length ? hall.map(h => `<div class="panel hall-season"><div class="panel-head"><h3 class="hall-title">${h.num === 0 ? 'Bêta' : `Saison ${h.num} : ${esc(h.name)}`}</h3>
-      <span class="muted-sm">${h.players} joueur${h.players > 1 ? 's' : ''}, terminée le ${new Date(h.endedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
+      <span class="muted-sm">${h.players} joueur${h.players > 1 ? 's' : ''}, terminée le ${new Date(h.endedAt).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
       ${h.top.length ? `<ol class="hall-top">${h.top.map((p, i) => `<li class="${user && p.username.toLowerCase() === user.toLowerCase() ? 'me' : ''}"><span class="${i < 3 ? `medal m${i + 1}` : 'top-rank'}">${i + 1}</span><span class="who">${esc(p.username)}<small>Niveau ${p.level}</small></span><span class="amt">${money(p.balance)}</span></li>`).join('')}</ol>` : '<p class="muted-sm">Aucun joueur classé.</p>'}</div>`).join('')
       : '<div class="panel"><p class="muted-sm">Le Panthéon se remplira à la fin de la première saison.</p></div>';
     const her = Cloud.heritage || [];
@@ -4655,7 +4729,7 @@ const Tir = {
     const bull = d <= g.r * 0.3, gain = r2(g.value * (bull ? 1.5 : 1));
     this.hits++; this.bulls.push(bull); this.earned = r2(this.earned + gain);
     this.fx.push({ kind: 'hit', x: g.x, y: g.y, r: g.r, t: performance.now(), d: 550 });
-    this.fx.push({ kind: 'text', x: g.x, y: g.y - g.r, txt: `${bull ? 'Centre ' : ''}+${money(gain)}`, bull, t: performance.now(), d: 900 });
+    this.fx.push({ kind: 'text', x: g.x, y: g.y - g.r, txt: `${bull ? L('Centre ! ', 'Bullseye! ') : ''}+${money(gain)}`, bull, t: performance.now(), d: 900 });
     this.spawn(); this.render();
   },
   async end(reason) { // le serveur vérifie le score (temps minimal par cible, plafond) et verse le gain
@@ -4903,6 +4977,1410 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
+const I18N_DICT = `Salle de jeux ⇒ Game room
+La course est lancée ⇒ The race is on
+Entrer chez Carat ⇒ Enter Carat
+Aucun défi ouvert pour l’instant. Lancez le vôtre ⇒ No open challenges yet. Start your own
+Aucun gain dans la dernière heure. Jouez pour apparaître ici ⇒ No wins in the last hour. Play to show up here
+LE BLACKJACK PAIE 3 POUR 2 ⇒ BLACKJACK PAYS 3 TO 2
+PLUS HAUT ⇒ HIGHER
+PLUS BAS ⇒ LOWER
+Tirage 21 h ⇒ Draw at 9 pm
+PILE ⇒ HEADS
+FACE ⇒ TAILS
+contre ⇒ vs
+Saison ⇒ Season
+Chargement… ⇒ Loading…
+Envoi… ⇒ Sending…
+Encaissé ⇒ Cashed out
+Vérification du score… ⇒ Checking your score…
+Score non enregistré ⇒ Score not saved
+Score ramené à ce que le serveur a pu vérifier. ⇒ Score reduced to what the server could verify.
+Connexion rétablie : vos parties en cours ont été réglées. ⇒ Connection restored: your games in progress have been settled.
+Serveur injoignable : réessayez dans un instant. ⇒ Server unreachable: try again in a moment.
+Action refusée. ⇒ Action refused.
+Le tchat a été vidé par un administrateur. ⇒ The chat was cleared by an administrator.
+Vous avez été déconnecté par un administrateur. ⇒ You were disconnected by an administrator.
+Ce compte a été supprimé par un administrateur. ⇒ This account was deleted by an administrator.
+Votre mot de passe a été changé par un administrateur : reconnectez-vous. ⇒ Your password was changed by an administrator: please log in again.
+Vous pouvez de nouveau écrire dans le tchat. ⇒ You can write in the chat again.
+Administration ⇒ Administration
+Admin ⇒ Admin
+Administrateur ⇒ Administrator
+Gérez les comptes des joueurs : solde, sanctions, objets et remises à zéro. Chaque action est vérifiée par le serveur, prévient le joueur concerné et s’inscrit dans le journal. ⇒ Manage player accounts: balance, sanctions, items and resets. Every action is checked by the server, notifies the player concerned and is recorded in the log.
+Joueurs ⇒ Players
+Rechercher un pseudo ⇒ Search for a username
+Rechercher ⇒ Search
+En ligne ⇒ Online
+Hors ligne ⇒ Offline
+Plus gros soldes ⇒ Highest balances
+Plus hauts niveaux ⇒ Highest levels
+Sanctionnés ⇒ Sanctioned
+Recherchez un joueur ou choisissez une liste. ⇒ Search for a player or pick a list.
+Aucun joueur trouvé. ⇒ No player found.
+Outils du serveur ⇒ Server tools
+Annonce à tous les joueurs ⇒ Announcement to all players
+Message affiché à tout le monde ⇒ Message shown to everyone
+Envoyer ⇒ Send
+Cadeau à tous les joueurs connectés ($) ⇒ Gift to all online players ($)
+Donner ⇒ Give
+Retirer ⇒ Remove
+Vider le tchat ⇒ Clear the chat
+Terminer la saison maintenant ⇒ End the season now
+Journal des actions ⇒ Action log
+Actualiser ⇒ Refresh
+Aucune action pour l’instant. ⇒ No actions yet.
+Choisissez un joueur pour voir et gérer son compte. ⇒ Choose a player to view and manage their account.
+Gérer ce compte ⇒ Manage this account
+Invité ⇒ Guest
+Banni ⇒ Banned
+Muet ⇒ Muted
+Solde ⇒ Balance
+Niveau ⇒ Level
+Parties ⇒ Games
+Gains / pertes ⇒ Wins / losses
+Clics ⇒ Clicks
+Total misé ⇒ Total wagered
+Gagné au clicker ⇒ Earned with the clicker
+Plus gros gain ⇒ Biggest win
+Objectifs récupérés ⇒ Goals claimed
+Montant en $ ⇒ Amount in $
+Fixer à ⇒ Set to
+Ajouter ⇒ Add
+Sanctions ⇒ Sanctions
+1 heure ⇒ 1 hour
+24 heures ⇒ 24 hours
+7 jours ⇒ 7 days
+30 jours ⇒ 30 days
+Définitivement ⇒ Permanently
+Motif, affiché au joueur ⇒ Reason, shown to the player
+Bannir ⇒ Ban
+Débannir ⇒ Unban
+Rendre muet ⇒ Mute
+Rendre la parole ⇒ Unmute
+Déconnecter ⇒ Disconnect
+Donner ou retirer ⇒ Give or remove
+Titre de la boutique ⇒ Shop title
+Titre d’Héritage personnalisé ⇒ Custom Legacy title
+Thème ⇒ Theme
+Gemme du clicker ⇒ Clicker gem
+Boost ⇒ Boost
+XP ⇒ XP
+Quantité d’XP ⇒ Amount of XP
+Texte du titre (ex. TESTEUR) ⇒ Title text (e.g. TESTER)
+Description (facultatif) ⇒ Description (optional)
+Gemme saphir ⇒ Sapphire gem
+Gemme d’onyx ⇒ Onyx gem
+Gemme émeraude ⇒ Emerald gem
+Ne possède encore aucun objet. ⇒ Doesn’t own any items yet.
+Remise à zéro ⇒ Reset
+Remettre à zéro ⇒ Reset
+Objectifs permanents ⇒ Permanent goals
+Objectifs du jour ⇒ Daily goals
+Pass de saison (XP, paliers, objets du pass) ⇒ Season pass (XP, tiers, pass items)
+XP et niveau seulement ⇒ XP and level only
+Clicker et boosts ⇒ Clicker and boosts
+Mini-jeux du jour ⇒ Today’s mini-games
+Statistiques et historique ⇒ Statistics and history
+Titres, thèmes et gemmes ⇒ Titles, themes and gems
+Handicaps reçus ⇒ Handicaps received
+Toute la progression (solde compris) ⇒ All progress (balance included)
+Compte ⇒ Account
+Nouveau mot de passe ⇒ New password
+Changer le mot de passe ⇒ Change password
+Supprimer le compte ⇒ Delete account
+Dernières parties ⇒ Recent games
+Aucune partie. ⇒ No games.
+Solde modifié. ⇒ Balance updated.
+Joueur banni. ⇒ Player banned.
+Joueur débanni. ⇒ Player unbanned.
+Joueur rendu muet. ⇒ Player muted.
+Parole rendue. ⇒ Player unmuted.
+Joueur déconnecté. ⇒ Player disconnected.
+Objet donné. ⇒ Item given.
+Objet retiré. ⇒ Item removed.
+Remise à zéro effectuée. ⇒ Reset done.
+Mot de passe changé. ⇒ Password changed.
+Compte supprimé. ⇒ Account deleted.
+C’est fait. ⇒ Done.
+Annonce envoyée. ⇒ Announcement sent.
+Tchat vidé. ⇒ Chat cleared.
+Indiquez un montant. ⇒ Enter an amount.
+Écrivez d’abord le message. ⇒ Write the message first.
+Vider le tchat pour tous les joueurs ? ⇒ Clear the chat for all players?
+Terminer la saison maintenant ? Le classement est archivé dans le Panthéon et TOUS les comptes repartent de zéro. Tapez TERMINER pour confirmer. ⇒ End the season now? The ranking is archived in the Hall of Fame and ALL accounts start over. Type TERMINER to confirm.
+Solde modifié ⇒ Balance changed
+Objet ⇒ Item
+Bannissement ⇒ Ban
+Débannissement ⇒ Unban
+Rendu muet ⇒ Muted
+Parole rendue ⇒ Unmuted
+Expulsion ⇒ Kick
+Mot de passe changé ⇒ Password changed
+Compte supprimé ⇒ Account deleted
+Annonce ⇒ Announcement
+Cadeau à tous ⇒ Gift to everyone
+Tchat vidé ⇒ Chat cleared
+Fin de saison forcée ⇒ Season ended early
+Réservé aux administrateurs. ⇒ Administrators only.
+Action inconnue. ⇒ Unknown action.
+Compte introuvable. ⇒ Account not found.
+Montant invalide. ⇒ Invalid amount.
+Opération inconnue. ⇒ Unknown operation.
+Remise à zéro inconnue. ⇒ Unknown reset.
+Titre inconnu. ⇒ Unknown title.
+Thème inconnu. ⇒ Unknown theme.
+Gemme inconnue. ⇒ Unknown gem.
+Boost inconnu. ⇒ Unknown boost.
+Quantité d’XP invalide. ⇒ Invalid amount of XP.
+Indiquez le texte du titre. ⇒ Enter the title text.
+Ce titre est réservé. ⇒ This title is reserved.
+Type d’objet inconnu. ⇒ Unknown item type.
+Impossible de bannir un administrateur. ⇒ Administrators can’t be banned.
+Impossible de rendre muet un administrateur. ⇒ Administrators can’t be muted.
+Impossible d’expulser un administrateur. ⇒ Administrators can’t be kicked.
+Impossible de supprimer un administrateur. ⇒ Administrators can’t be deleted.
+Un invité n’a pas de mot de passe. ⇒ Guests don’t have a password.
+Mot de passe : 6 caractères minimum. ⇒ Password: 6 characters minimum.
+Recopiez le pseudo pour confirmer. ⇒ Type the username to confirm.
+Message vide. ⇒ Empty message.
+Tapez TERMINER pour confirmer. ⇒ Type TERMINER to confirm.
+Aucune saison en cours. ⇒ No season in progress.
+Connectez-vous d’abord. ⇒ Log in first.
+Doucement : une action à la fois. ⇒ Easy: one action at a time.
+Doucement : un achat à la fois. ⇒ Easy: one purchase at a time.
+Doucement : réessayez dans une seconde. ⇒ Easy: try again in a second.
+Erreur du serveur, réessayez. ⇒ Server error, try again.
+Le serveur démarre. ⇒ The server is starting.
+Le serveur démarre : réessayez dans quelques secondes. ⇒ The server is starting: try again in a few seconds.
+Solde insuffisant. ⇒ Insufficient balance.
+Mise trop élevée. ⇒ Bet too high.
+Rien à encaisser. ⇒ Nothing to cash out.
+Aucune partie en cours. ⇒ No game in progress.
+Case invalide. ⇒ Invalid square.
+Nombre de mines invalide. ⇒ Invalid number of mines.
+Nombre de rangées invalide. ⇒ Invalid number of rows.
+Risque invalide. ⇒ Invalid risk level.
+Une partie de Mines est déjà en cours. ⇒ A Mines game is already in progress.
+Une partie de Hilo est déjà en cours. ⇒ A Hilo game is already in progress.
+Une main est déjà en cours. ⇒ A hand is already in progress.
+Aucune main en cours. ⇒ No hand in progress.
+Vous ne pouvez plus doubler. ⇒ You can no longer double down.
+Choix impossible avec cette carte. ⇒ Not possible with this card.
+Grattez d’abord votre carte en cours. ⇒ Scratch your current card first.
+Aucune carte en cours. ⇒ No card in progress.
+Le Grattage n’est pas disponible cette saison. ⇒ Scratch cards aren’t available this season.
+Amélioration inconnue. ⇒ Unknown upgrade.
+Un boost ne peut pas dépasser 30 minutes d’affilée. ⇒ A boost can’t last more than 30 minutes in a row.
+Aucun boost de ce type en réserve. ⇒ No boost of this kind in reserve.
+Objectif inconnu. ⇒ Unknown goal.
+Objectif du jour inconnu. ⇒ Unknown daily goal.
+Déjà récupéré. ⇒ Already claimed.
+Objectif pas encore atteint. ⇒ Goal not reached yet.
+Récompense indisponible. ⇒ Reward unavailable.
+Vous possédez déjà ce titre. ⇒ You already own this title.
+Vous possédez déjà ce thème. ⇒ You already own this theme.
+Un coffre est déjà en cours. ⇒ A safe is already in progress.
+Aucun coffre en cours. ⇒ No safe in progress.
+Choisissez 4 gemmes. ⇒ Choose 4 gems.
+Gemme inconnue. ⇒ Unknown gem.
+Un taquin est déjà en cours. ⇒ A sliding puzzle is already in progress.
+Aucun taquin en cours. ⇒ No sliding puzzle in progress.
+Mouvement impossible. ⇒ Impossible move.
+Mouvement refusé. ⇒ Move refused.
+Les mises sont fermées pour cette manche. ⇒ Bets are closed for this round.
+Vous avez déjà misé sur cette manche. ⇒ You’ve already bet on this round.
+Trop tard : l’avion a décollé. ⇒ Too late: the plane has taken off.
+Trop tard : l’avion a crashé. ⇒ Too late: the plane crashed.
+Aucune mise à annuler. ⇒ No bet to cancel.
+Aucune mise en vol. ⇒ No bet in flight.
+Non connecté. ⇒ Not logged in.
+Connectez-vous avant de miser. ⇒ Log in before betting.
+Connectez-vous avant de parier. ⇒ Log in before betting.
+Connectez-vous avant de lancer un duel. ⇒ Log in before starting a duel.
+Connectez-vous avant d’accepter un duel. ⇒ Log in before accepting a duel.
+Connectez-vous avant d’acheter des tickets. ⇒ Log in before buying tickets.
+Connectez-vous avant d’envoyer de l’argent. ⇒ Log in before sending money.
+Connectez-vous avant d’envoyer un handicap. ⇒ Log in before sending a handicap.
+Créez un compte pour envoyer de l’argent. ⇒ Create an account to send money.
+Attendez un instant entre deux transferts. ⇒ Wait a moment between two transfers.
+Attendez un instant entre deux défis. ⇒ Wait a moment between two challenges.
+Attendez quelques secondes entre deux handicaps. ⇒ Wait a few seconds between two handicaps.
+Vous ne pouvez pas vous envoyer de l’argent à vous-même. ⇒ You can’t send money to yourself.
+Montant minimum : 1,00 $. ⇒ Minimum amount: $1.00.
+Handicap inconnu. ⇒ Unknown handicap.
+Choisissez un autre joueur que vous-même. ⇒ Choose a player other than yourself.
+Ce défi n’est plus ouvert. ⇒ This challenge is no longer open.
+Ce duel n’est plus disponible. ⇒ This duel is no longer available.
+Vous ne pouvez pas accepter votre propre défi. ⇒ You can’t accept your own challenge.
+Vous ne pouvez pas vous défier vous-même. ⇒ You can’t challenge yourself.
+Solde insuffisant pour relever ce défi. ⇒ Insufficient balance to take on this challenge.
+Les paris sont fermés pour cette course. ⇒ Betting is closed for this race.
+Vous avez déjà parié sur cette course. ⇒ You’ve already bet on this race.
+Cheval inconnu. ⇒ Unknown horse.
+Trop tard : la course est partie. ⇒ Too late: the race has started.
+Aucun pari à annuler. ⇒ No bet to cancel.
+Nombre de tickets invalide. ⇒ Invalid number of tickets.
+Aucune partie invité à transférer. ⇒ No guest game to transfer.
+Attendez la fin de vos mises en cours (Aviateur, Course, Duels) avant de créer votre compte. ⇒ Wait until your current bets (Aviator, Race, Duels) are over before creating your account.
+Trop de comptes créés depuis cette connexion : réessayez dans une heure. ⇒ Too many accounts created from this connection: try again in an hour.
+Trop de parties invité créées depuis cette connexion : réessayez dans une heure. ⇒ Too many guest games created from this connection: try again in an hour.
+Mot de passe actuel incorrect. ⇒ Current password is incorrect.
+Nouveau mot de passe : 6 caractères minimum. ⇒ New password: 6 characters minimum.
+Session expirée : reconnectez-vous. ⇒ Session expired: please log in again.
+Pseudo ou mot de passe incorrect. ⇒ Wrong username or password.
+Ce pseudo est déjà pris. ⇒ This username is already taken.
+Les pseudos commençant par « Invité » sont réservés. ⇒ Usernames starting with “Invité” are reserved.
+Pseudo invalide : 3 à 16 lettres, chiffres, point, tiret ou tiret bas. ⇒ Invalid username: 3 to 16 letters, numbers, dots, hyphens or underscores.
+Mot de passe : 6 caractères minimum ⇒ Password: 6 characters minimum
+Trop de tentatives : réessayez dans quelques minutes. ⇒ Too many attempts: try again in a few minutes.
+
+Aller au contenu ⇒ Skip to content
+La salle de jeux en argent virtuel, entre amis. ⇒ The play-money game room, with friends.
+9 jeux, des duels et un loto quotidien ⇒ 9 games, duels and a daily lottery
+Une saison par mois, avec son pass et ses titres ⇒ A new season every month, with its pass and titles
+Votre compte vous suit sur tous vos appareils ⇒ Your account follows you on all your devices
+Bienvenue chez Carat ⇒ Welcome to Carat
+Connectez-vous ou créez un compte : votre partie est enregistrée sur nos serveurs et vous suit partout. ⇒ Sign in or create an account: your progress is saved on our servers and follows you everywhere.
+Connexion ⇒ Sign in
+Créer un compte ⇒ Create an account
+Pseudo ⇒ Username
+Mot de passe ⇒ Password
+Se connecter ⇒ Sign in
+3 à 16 caractères : lettres, chiffres, point, tiret ou tiret bas. ⇒ 3 to 16 characters: letters, digits, dot, hyphen or underscore.
+6 caractères minimum. ⇒ At least 6 characters.
+Créer mon compte ⇒ Create my account
+Essayer en invité, sans créer de compte ⇒ Try as a guest, without an account
+Continuer en invité ⇒ Continue as a guest
+Accueil ⇒ Home
+Casino ⇒ Casino
+Gagner ⇒ Earn
+Progression ⇒ Progress
+Boutique ⇒ Shop
+Communauté ⇒ Community
+Rechercher ⇒ Search
+Rapide ⇒ Fast
+Solde ⇒ Balance
+Niv. ⇒ Lvl
+Non connecté ⇒ Signed out
+Créer un compte et garder ma partie ⇒ Create an account and keep my progress
+Mode rapide : désactivé ⇒ Fast mode: off
+Mode rapide : activé ⇒ Fast mode: on
+Statistiques et compte ⇒ Statistics and account
+Fond animé : activé ⇒ Animated background: on
+Fond animé : désactivé ⇒ Animated background: off
+Rechercher une page ou un jeu ⇒ Search for a page or a game
+En ligne ⇒ Online
+Hors ligne ⇒ Offline
+Se déconnecter ⇒ Sign out
+Progrès ⇒ Progress
+Social ⇒ Social
+pour choisir, ⇒ to choose,
+Entrée ⇒ Enter
+pour ouvrir, ⇒ to open,
+Échap ⇒ Esc
+pour fermer ⇒ to close
+Ouverture du club… ⇒ Opening the club…
+Classement ⇒ Leaderboard
+Connectez-vous pour apparaître ici. ⇒ Sign in to appear here.
+Hors ligne : seul votre solde est affiché ⇒ Offline: only your balance is shown
+Bonsoir ⇒ Good evening
+Bonjour ⇒ Good morning
+9 jeux, des duels entre joueurs et un loto tiré chaque soir. ⇒ 9 games, player duels and a lottery drawn every evening.
+Niveau ⇒ Level
+Objectifs ⇒ Objectives
+Récompenses et XP ⇒ Rewards and XP
+Loto du soir ⇒ Tonight’s lottery
+Connexion… ⇒ Connecting…
+Pass de saison ⇒ Season pass
+Panthéon ⇒ Hall of fame
+À l’honneur ⇒ Featured
+Tous les jeux → ⇒ All games →
+Aviateur ⇒ Aviator
+Course de chevaux ⇒ Horse race
+Duels ⇒ Duels
+Plinko ⇒ Plinko
+Lâchez des billes à travers les clous, jusqu’à ×1 000. ⇒ Drop balls through the pegs, up to ×1,000.
+Plus gros gains de l’heure ⇒ Biggest wins this hour
+Aucun gain dans la dernière heure. Jouez pour apparaître ici ! ⇒ No wins in the last hour. Play to show up here!
+Le classement s’affichera dès la connexion au serveur. ⇒ The leaderboard will appear once connected to the server.
+Tous les jeux où l’on mise : le Loto et les Duels y sont aussi. Le taux de retour indique la part des mises rendue en moyenne aux joueurs : plus il est proche de 100 %, moins la maison garde. ⇒ Every game where you place a bet, including the Lottery and Duels. The return rate shows the share of bets paid back to players on average: the closer to 100%, the less the house keeps.
+Tous ⇒ All
+Multijoueur ⇒ Multiplayer
+Chance ⇒ Luck
+Cartes ⇒ Cards
+Stratégie ⇒ Strategy
+Encaissez avant que l’avion ne s’écrase. Manche partagée en direct. ⇒ Cash out before the plane crashes. Live round shared by everyone.
+Machine à sous ⇒ Slot machine
+Trois rouleaux, cinq lignes, jusqu’à ×2 000 la ligne. ⇒ Three reels, five lines, up to ×2,000 per line.
+Une course en direct pour tous les joueurs, toutes les 40 secondes. ⇒ A live race for all players, every 40 seconds.
+Mines ⇒ Mines
+Trouvez les diamants, évitez les mines. ⇒ Find the diamonds, avoid the mines.
+Blackjack ⇒ Blackjack
+Battez le croupier sans dépasser 21. ⇒ Beat the dealer without going over 21.
+Hilo ⇒ Hilo
+La carte suivante sera-t-elle plus haute ou plus basse ? ⇒ Will the next card be higher or lower?
+Roue de la fortune ⇒ Wheel of fortune
+Trois niveaux de risque, jusqu’à ×29,4. ⇒ Three risk levels, up to ×29.4.
+Grattage ⇒ Scratch card
+Jeu de saison : grattez 9 cases, trois symboles identiques pour gagner, jusqu’à ×500. ⇒ Seasonal game: scratch 9 boxes, three matching symbols to win, up to ×500.
+Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle tout. ⇒ Challenge a player: same stake on both sides, the randomly drawn winner takes it all.
+Pile ou face ⇒ Coin flip
+Une chance sur deux, gain ×1,95. ⇒ A 50/50 chance, pays ×1.95.
+Loto du jour ⇒ Daily lottery
+Loto ⇒ Lottery
+Achetez des tickets : trois gagnants se partagent la cagnotte chaque soir. ⇒ Buy tickets: three winners share the jackpot every evening.
+Tirage chaque soir à 21 h ⇒ Draw every evening at 9 pm
+Aucun jeu ne correspond à votre recherche. ⇒ No game matches your search.
+← Tous les jeux ⇒ ← All games
+Trois rouleaux et cinq lignes : les trois rangées et les deux diagonales. Votre mise est répartie à parts égales sur les cinq lignes : avec 10 $, chaque ligne vaut 2 $. Le tableau sous la machine indique ce que rapporte chaque combinaison pour votre mise. ⇒ Three reels and five lines: the three rows and the two diagonals. Your bet is split equally across the five lines: with $10, each line is worth $2. The table under the machine shows what each combination pays for your bet.
+à gauche ⇒ on the left
+Mise totale (5 lignes) ⇒ Total bet (5 lines)
+Max ⇒ Max
+Lancer les rouleaux ⇒ Spin the reels
+Les rouleaux tournent… ⇒ The reels are spinning…
+Plusieurs lignes peuvent gagner en même temps : leurs gains s’additionnent. Deux cerises ne paient que si elles sont sur les deux premiers rouleaux. ⇒ Several lines can win at once: their wins add up. Two cherries only pay on the first two reels.
+Une course part toutes les 40 secondes environ, et tous les joueurs voient la même. Pariez sur un cheval avant le départ : les favoris gagnent plus souvent mais rapportent moins. Les cotes changent à chaque course. ⇒ A race starts about every 40 seconds, and every player sees the same one. Bet on a horse before the start: favourites win more often but pay less. The odds change with every race.
+Derniers gagnants ⇒ Latest winners
+Choisissez votre cheval ⇒ Choose your horse
+Mise ⇒ Bet
+Choisissez un cheval ⇒ Choose a horse
+Paris des joueurs ⇒ Players’ bets
+Aucun pari sur cette course. ⇒ No bets on this race.
+La course est lancée ! ⇒ They’re off!
+Paris fermés jusqu’à la prochaine course ⇒ Betting closed until the next race
+Mini-jeux ⇒ Mini-games
+Tir de précision ⇒ Target shooting
+Touchez chaque cible avant qu’elle disparaisse. Chaque cible rapporte 20 % de plus que la précédente : les gains grimpent de plus en plus vite, mais chaque cible est aussi plus petite et plus rapide. Au premier tir manqué, ou si une cible s’échappe, la partie s’arrête et vous empochez vos gains. ⇒ Hit each target before it disappears. Each target pays 20% more than the previous one: winnings climb faster and faster, but each target is also smaller and quicker. On your first miss, or if a target gets away, the game ends and you keep your winnings.
+Valeur du jour ⇒ Today’s value
+Parties récompensées ⇒ Rewarded games
+Remises à zéro chaque jour à minuit ⇒ Reset every day at midnight
+Record ⇒ Best
+Centre doré : +50 % sur la cible ⇒ Gold centre: +50% on that target
+Prêt ? ⇒ Ready?
+Visez juste : un seul raté et la partie s’arrête. ⇒ Aim carefully: one miss and the game is over.
+Se connecter pour jouer ⇒ Sign in to play
+Connectez-vous pour jouer ⇒ Sign in to play
+S’entraîner (sans gain) ⇒ Practice (no winnings)
+Partie d’entraînement : pas de gain ⇒ Practice game: no winnings
+La cible s’est échappée ⇒ The target got away
+Tir manqué ⇒ Missed shot
+Partie interrompue ⇒ Game interrupted
+Nouveau record ⇒ New record
+Le Coffre-fort ⇒ The Safe
+Coffre-fort ⇒ Safe
+Trouvez le code secret : 4 gemmes parmi 6, une même gemme peut revenir plusieurs fois. Après chaque essai, un voyant vert signale une gemme bien placée et un voyant doré une gemme présente mais mal placée, sans dire lesquelles. Vous avez 10 essais. ⇒ Crack the secret code: 4 gems out of 6, and the same gem can appear more than once. After each attempt, a green light marks a gem in the right place and a gold light a gem that is in the code but in the wrong place, without saying which ones. You have 10 attempts.
+Base du jour ⇒ Today’s base
+Change chaque jour à minuit ⇒ Changes every day at midnight
+Une partie commencée est comptée ⇒ A started game counts
+Le moins d’essais ⇒ Fewest attempts
+Valider l’essai ⇒ Submit attempt
+Abandonner ⇒ Give up
+Touchez une gemme pour la placer, touchez une gemme posée pour la retirer. ⇒ Tap a gem to place it, tap a placed gem to remove it.
+Nouveau coffre ⇒ New safe
+Gains du jour ⇒ Today’s prizes
+Le gain dépend du nombre d’essais utilisés pour ouvrir le coffre. Un coffre resté fermé après 10 essais ne rapporte rien. ⇒ The prize depends on how many attempts it takes to open the safe. A safe still locked after 10 attempts pays nothing.
+Le Taquin ⇒ The Slide Puzzle
+Taquin ⇒ Slide puzzle
+Remettez les pièces dans l’ordre, de 1 à 8, avec la case vide en bas à droite. Touchez une pièce voisine de la case vide pour la faire glisser, ou utilisez les flèches du clavier. Moins vous faites de mouvements, plus vous gagnez. ⇒ Put the tiles back in order, from 1 to 8, with the empty space at the bottom right. Tap a tile next to the empty space to slide it, or use the arrow keys. The fewer moves you make, the more you win.
+Le moins de mouvements ⇒ Fewest moves
+Nouveau taquin ⇒ New puzzle
+Le gain dépend du nombre de mouvements. Le mélange peut toujours être résolu, en 30 mouvements au plus pour un joueur parfait. ⇒ The prize depends on the number of moves. Every shuffle can be solved, in 30 moves at most for a perfect player.
+Partie abandonnée. ⇒ Game abandoned.
+4 essais ou moins ⇒ 4 attempts or fewer
+50 mouvements ou moins ⇒ 50 moves or fewer
+plus de 160 ⇒ more than 160
+50 niveaux, de plus en plus longs à franchir. Chaque niveau débloque une récompense, et la piste Prestige s’ouvre au niveau 20. ⇒ 50 levels, each one longer to clear. Every level unlocks a reward, and the Prestige track opens at level 20.
+Tout récupérer ⇒ Claim all
+Gagner de l’XP ⇒ Earning XP
+Aujourd’hui ⇒ Today
+Piste gratuite ⇒ Free track
+Piste Prestige ⇒ Prestige track
+Piste Prestige débloquée ⇒ Prestige track unlocked
+Les meilleurs joueurs de chaque saison, et les titres d’Héritage que vous avez gagnés. Ces titres ne disparaissent jamais : portez-les depuis la boutique, quelle que soit la saison. ⇒ The best players of each season, and the Legacy titles you have earned. These titles never disappear: wear them from the shop, whatever the season.
+Votre Héritage ⇒ Your Legacy
+Jeu de saison. Achetez une carte, grattez les 9 cases : trois symboles identiques et vous gagnez le multiplicateur de ce symbole, jusqu’à ×500 pour trois couronnes. ⇒ Seasonal game. Buy a card and scratch the 9 boxes: three matching symbols win that symbol’s multiplier, up to ×500 for three crowns.
+Carte à gratter ⇒ Scratch card
+Achetez une carte pour commencer. ⇒ Buy a card to start.
+Prix de la carte ⇒ Card price
+Acheter une carte ⇒ Buy a card
+Tout gratter ⇒ Scratch all
+Grattez case par case en cliquant ou en glissant le doigt. Taux de retour : 95 %. ⇒ Scratch box by box by clicking or swiping. Return rate: 95%.
+Grattez les 9 cases, ou cliquez sur « Tout gratter ». ⇒ Scratch the 9 boxes, or click “Scratch all”.
+Grattez d’abord votre carte en cours. ⇒ Finish scratching your current card first.
+Pas de trio cette fois : carte perdante. ⇒ No three of a kind this time: losing card.
+Trio ×1 : votre mise vous est rendue. ⇒ Three of a kind ×1: your stake is returned.
+Lancez un défi : un autre joueur mise la même somme, puis le serveur tire au sort le gagnant, qui remporte la mise de l’autre. Une chance sur deux, sans commission. ⇒ Throw down a challenge: another player bets the same amount, then the server draws the winner at random, who takes the other’s stake. A 50/50 chance, no commission.
+Joueur 1 ⇒ Player 1
+Joueur 2 ⇒ Player 2
+Relevez un défi ou lancez le vôtre. ⇒ Accept a challenge or start your own.
+Défis ouverts ⇒ Open challenges
+Aucun défi ouvert pour l’instant. Lancez le vôtre ! ⇒ No open challenges right now. Start your own!
+Les duels s’afficheront dès la connexion au serveur. ⇒ Duels will appear once connected to the server.
+Vos derniers duels ⇒ Your latest duels
+Aucun duel joué pour l’instant. ⇒ No duels played yet.
+Lancer un défi ⇒ Start a challenge
+Adversaire ⇒ Opponent
+N’importe quel joueur ⇒ Any player
+Lancer le défi ⇒ Start the challenge
+Votre mise est bloquée jusqu’à ce qu’un joueur relève le défi. Vous pouvez l’annuler tant que personne ne l’a accepté, et il expire au bout de 5 minutes. Si vous quittez le site, vos défis sont annulés et remboursés. ⇒ Your stake is locked until a player accepts the challenge. You can cancel it as long as nobody has accepted, and it expires after 5 minutes. If you leave the site, your challenges are cancelled and refunded.
+Vos défis en attente ⇒ Your pending challenges
+Aucun défi en attente. ⇒ No pending challenges.
+Ouvert à tous ⇒ Open to everyone
+en attente d’un adversaire ⇒ waiting for an opponent
+vous défie personnellement ⇒ challenges you personally
+défie tout le monde ⇒ challenges everyone
+Relever ⇒ Accept
+Annuler ⇒ Cancel
+Victoire ⇒ Win
+Défaite ⇒ Loss
+Tirage au sort… ⇒ Drawing…
+Ce duel n’est plus disponible. ⇒ This duel is no longer available.
+Chaque bille rebondit au hasard sur les clous. Les cases du bord paient le plus, celles du centre le moins. ⇒ Each ball bounces randomly off the pegs. The edge slots pay the most, the middle ones the least.
+Dernières billes ⇒ Latest balls
+Mise par bille ⇒ Bet per ball
+Risque ⇒ Risk
+Faible ⇒ Low
+Moyen ⇒ Medium
+Élevé ⇒ High
+Rangées ⇒ Rows
+Lâcher une bille ⇒ Drop a ball
+Lâcher 10 billes ⇒ Drop 10 balls
+Le risque et les rangées se règlent quand aucune bille n’est en jeu. Pour des billes plus rapides, activez le mode rapide en haut de l’écran : il ne change rien aux gains. ⇒ Risk and rows can be changed when no ball is in play. For faster balls, turn on fast mode at the top of the screen: it doesn’t change the winnings.
+Vos billes gagnantes ⇒ Your winning balls
+Aucune bille gagnante pour l’instant. Les cases du bord sont les plus généreuses. ⇒ No winning balls yet. The edge slots are the most generous.
+Attendez que quelques billes arrivent. ⇒ Wait for a few balls to land.
+risque faible ⇒ low risk
+risque moyen ⇒ medium risk
+risque élevé ⇒ high risk
+Devinez si la carte suivante sera plus haute ou plus basse. Chaque bonne réponse multiplie vos gains, une égalité compte comme une erreur. L’as est la carte la plus basse, le roi la plus haute. ⇒ Guess whether the next card will be higher or lower. Each correct guess multiplies your winnings; a tie counts as a mistake. The ace is the lowest card, the king the highest.
+Plus haut ⇒ Higher
+Plus bas ⇒ Lower
+Misez puis commencez la partie. ⇒ Place a bet, then start the game.
+Multiplicateur ⇒ Multiplier
+Gain si vous encaissez ⇒ Payout if you cash out
+Commencer ⇒ Start
+Encaisser ⇒ Cash out
+Plus haut ou plus bas ? ⇒ Higher or lower?
+Trente cases et trois niveaux de risque. Plus le risque est élevé, plus les cases perdantes sont nombreuses, et plus les gains sont rares mais gros. ⇒ Thirty slots and three risk levels. The higher the risk, the more losing slots there are, and the rarer but bigger the wins.
+Faire tourner ⇒ Spin
+La roue tourne… ⇒ The wheel is spinning…
+Tous les joueurs suivent la même manche. Misez avant le décollage, puis encaissez avant le crash : plus vous attendez, plus le multiplicateur grimpe. ⇒ Every player follows the same round. Bet before take-off, then cash out before the crash: the longer you wait, the higher the multiplier climbs.
+avant le décollage ⇒ until take-off
+Derniers crashs ⇒ Latest crashes
+Empreinte de la manche en cours : ⇒ Current round fingerprint:
+Encaissement automatique à ⇒ Auto cash-out at
+Laissez 0 pour encaisser vous-même. Fixé au moment de la mise. ⇒ Leave 0 to cash out yourself. Locked in when you bet.
+Miser ⇒ Bet
+Mises de la manche ⇒ Bets this round
+Aucune mise sur cette manche. ⇒ No bets this round.
+En vol ⇒ In flight
+Mises fermées ⇒ Betting closed
+Vous pourrez miser dès la prochaine manche. ⇒ You can bet from the next round.
+Votre mise partira au décollage. ⇒ Your bet will go at take-off.
+vérifiée ⇒ verified
+Empreinte annoncée : ⇒ Announced fingerprint:
+Graine révélée : ⇒ Revealed seed:
+Le SHA-256 de la graine redonne l’empreinte annoncée avant la manche, et le SHA-256 de « point: » suivi de la graine donne le point de crash. Votre navigateur l’a recalculé. ⇒ The SHA-256 of the seed gives back the fingerprint announced before the round, and the SHA-256 of “point:” followed by the seed gives the crash point. Your browser recalculated it.
+non vérifiable ici ⇒ cannot be verified here
+25 cases et quelques mines cachées. Chaque diamant trouvé fait monter le multiplicateur ; une mine fait tout perdre. ⇒ 25 tiles and a few hidden mines. Each diamond you find raises the multiplier; a mine loses everything.
+Nombre de mines ⇒ Number of mines
+1 mine ⇒ 1 mine
+Case suivante ⇒ Next tile
+Chance de case sûre ⇒ Safe tile chance
+Commencer la partie ⇒ Start the game
+Grille de mines ⇒ Mines grid
+Sabot de 6 jeux, le croupier reste sur 17. Un blackjack paie 3 pour 2, vous pouvez doubler sur vos deux premières cartes. ⇒ Six-deck shoe, dealer stands on 17. Blackjack pays 3 to 2, and you can double down on your first two cards.
+Croupier ⇒ Dealer
+Placez votre mise pour recevoir vos cartes. ⇒ Place your bet to get your cards.
+Vous ⇒ You
+Distribuer ⇒ Deal
+Tirer ⇒ Hit
+Rester ⇒ Stand
+Doubler ⇒ Double
+Tirer, rester ou doubler ? ⇒ Hit, stand or double?
+Blackjack du croupier. ⇒ Dealer blackjack.
+Deux blackjacks : égalité, mise rendue. ⇒ Two blackjacks: push, bet returned.
+Nouveau sabot mélangé. ⇒ New shoe shuffled.
+Carte cachée ⇒ Face-down card
+Joueurs en ligne ⇒ Players online
+Aucun autre joueur en ligne. ⇒ No other players online.
+Une chance sur deux. Si vous avez vu juste, vous récupérez 1,95 fois votre mise. ⇒ A 50/50 chance. If you guess right, you get back 1.95 times your bet.
+Pile ⇒ Heads
+Face ⇒ Tails
+Derniers lancers ⇒ Latest flips
+Chaque soir à 21 h, trois tickets sont tirés au sort parmi tous ceux achetés par les joueurs. Ils se partagent la cagnotte : 60 %, 25 % et 15 %. ⇒ Every evening at 9 pm, three tickets are drawn at random from all those bought by players. They share the jackpot: 60%, 25% and 15%.
+Cagnotte du tirage ⇒ Draw jackpot
+Ticket à ⇒ Ticket price
+Vos tickets ⇒ Your tickets
+Tickets en jeu ⇒ Tickets in play
+Vos chances de gagner un lot ⇒ Your chance of winning a prize
+Participants ⇒ Players
+Aucun ticket pour l’instant. Soyez le premier ! ⇒ No tickets yet. Be the first!
+Dernier tirage ⇒ Last draw
+Aucun tirage pour l’instant. ⇒ No draws yet.
+Règles ⇒ Rules
+La cagnotte réunit 90 % du prix des tickets et 1 000 $ offerts par Carat à chaque tirage. Trois tickets différents sont tirés : un même joueur peut donc remporter plusieurs lots. S’il y a moins de trois tickets, les parts non gagnées sont reportées sur le tirage suivant. Si vous êtes absent au moment du tirage, vos gains vous sont versés à votre prochaine visite. ⇒ The jackpot is made of 90% of ticket sales plus $1,000 added by Carat at every draw. Three different tickets are drawn, so the same player can win several prizes. If there are fewer than three tickets, the unwon shares roll over to the next draw. If you are away at draw time, your winnings are paid on your next visit.
+Tirage en cours… ⇒ Draw in progress…
+Clicker ⇒ Clicker
+Chaque clic rapporte un peu d’argent. Investissez dans des améliorations pour gagner plus à chaque clic et toucher des revenus automatiques, même pendant que vous jouez ailleurs. ⇒ Every click earns a little money. Invest in upgrades to earn more per click and collect automatic income, even while you play elsewhere.
+par clic ⇒ per click
+clics au total ⇒ clicks in total
+Par clic ⇒ Per click
+Revenus automatiques ⇒ Automatic income
+Acheter un boost ⇒ Buy a boost
+pour multiplier vos gains du clicker et des jeux pendant 5 minutes. ⇒ to multiply your clicker and game winnings for 5 minutes.
+Pour chaque clic ⇒ For each click
+Versés chaque seconde. Site fermé, vos machines tournent à moitié régime pendant 2 heures au maximum. ⇒ Paid every second. With the site closed, your machines run at half speed for up to 2 hours.
+Boosts en réserve ⇒ Stored boosts
+Cliquer sur le diamant pour gagner de l’argent ⇒ Click the diamond to earn money
+Habillage de la pièce ⇒ Gem style
+Atteignez des objectifs pour gagner de l’argent. Ceux du jour changent chaque nuit à minuit et rapportent en plus 3 minutes de vos revenus automatiques. Pour les objectifs de jeux, seules les parties misées à 10 $ ou plus comptent. ⇒ Complete objectives to earn money. Daily ones change every night at midnight and also pay 3 minutes of your automatic income. For game objectives, only games with a bet of $10 or more count.
+Objectifs du jour ⇒ Daily objectives
+Objectifs permanents ⇒ Permanent objectives
+Aucun objectif à récupérer pour l’instant. ⇒ No objectives to claim right now.
+Nouveaux objectifs du jour disponibles. ⇒ New daily objectives available.
+Tout ⇒ All
+Prêts ⇒ Ready
+Jeux ⇒ Games
+Richesse ⇒ Wealth
+Collection ⇒ Collection
+Récupérer ⇒ Claim
+Récupéré ⇒ Claimed
+Des boosts pour accélérer vos gains, des handicaps pour ralentir les autres joueurs, des thèmes pour changer l’ambiance du site et des titres affichés à côté de votre pseudo. ⇒ Boosts to speed up your earnings, handicaps to slow other players down, themes to change the look of the site, and titles shown next to your username.
+Boosts du clicker ⇒ Clicker boosts
+Pendant 5 minutes, multiplient vos clics et vos revenus automatiques. Ils multiplient aussi le bénéfice de vos parties gagnées, dans la limite d’un bonus égal à la moitié de leur prix. Racheter le même boost le prolonge et ajoute du bonus. ⇒ For 5 minutes, they multiply your clicks and automatic income. They also multiply the profit of your winning games, up to a bonus equal to half their price. Buying the same boost again extends it and adds bonus.
+Activer ⇒ Activate
+Prolonger ⇒ Extend
+Handicaps ⇒ Handicaps
+Ralentissez un joueur connecté. Un même joueur ne peut pas recevoir plus de 3 handicaps en 10 minutes. ⇒ Slow down a connected player. The same player cannot receive more than 3 handicaps in 10 minutes.
+Joueur visé ⇒ Target player
+Choisir un joueur connecté ⇒ Choose a connected player
+Gains ÷2 ⇒ Winnings ÷2
+Gains divisés par 2 ⇒ Winnings halved
+Le bénéfice de ses 2 prochaines parties est divisé par 2 (seules les mises d’au moins 10 $ comptent). ⇒ The profit of their next 2 games is halved (only bets of at least $10 count).
+Clicker ÷2 ⇒ Clicker ÷2
+Clicker grippé ⇒ Jammed clicker
+Ses clics et ses revenus automatiques sont divisés par 2 pendant 5 minutes. ⇒ Their clicks and automatic income are halved for 5 minutes.
+Boost coupé ⇒ Boost cut
+Panne de boost ⇒ Boost outage
+Ses boosts ne font plus effet pendant 5 minutes, et leur temps continue de s’écouler. ⇒ Their boosts have no effect for 5 minutes, and the timer keeps running.
+Choisissez d’abord le joueur à handicaper. ⇒ Choose the player to handicap first.
+Thèmes ⇒ Themes
+Thème de la saison ⇒ Season theme
+Les couleurs de la saison en cours. ⇒ The colours of the current season.
+Utilisé ⇒ In use
+Utiliser ⇒ Use
+Tapis vert ⇒ Green felt
+Un tapis de jeu vert et doré. ⇒ A green and gold gaming felt.
+Velours rouge ⇒ Red velvet
+L’ambiance des salons privés. ⇒ The feel of private lounges.
+Bleu minuit ⇒ Midnight blue
+Pour les parties qui finissent tard. ⇒ For games that run late.
+Ébène et or ⇒ Ebony and gold
+Noir profond et dorures. ⇒ Deep black and gilding.
+Violet électrique ⇒ Electric violet
+Violet profond et chiffres turquoise. ⇒ Deep violet with turquoise figures.
+Or massif ⇒ Solid gold
+Banquise ⇒ Ice floe
+Magma ⇒ Magma
+Récompense Prestige de la saison Nuit d’or. ⇒ Prestige reward from the Golden Night season.
+Récompense Prestige de la saison Émeraude glacée. ⇒ Prestige reward from the Frozen Emerald season.
+Récompense Prestige de la saison Rubis ardent. ⇒ Prestige reward from the Blazing Ruby season.
+Vos titres d’Héritage et de saison ⇒ Your Legacy and season titles
+Gagnez des titres avec le pass de saison et le Panthéon : ils apparaîtront ici. ⇒ Earn titles with the season pass and the Hall of fame: they will appear here.
+Titre d’Héritage, conservé d’une saison à l’autre. ⇒ Legacy title, kept from one season to the next.
+Titres ⇒ Titles
+Porter ⇒ Wear
+Retirer ⇒ Remove
+Équiper ⇒ Equip
+Possédé ⇒ Owned
+Titre retiré. ⇒ Title removed.
+Chanceux ⇒ Lucky
+Pour ceux qui y croient. ⇒ For those who believe.
+Joueur régulier ⇒ Regular
+Pour ceux qui reviennent tous les jours. ⇒ For those who come back every day.
+Cliqueur fou ⇒ Click maniac
+Pour les doigts qui ne s’arrêtent jamais. ⇒ For fingers that never stop.
+Élite ⇒ Elite
+Un titre de prestige intermédiaire. ⇒ A mid-tier prestige title.
+Le haut du panier. ⇒ The cream of the crop.
+High roller ⇒ High roller
+Les grosses mises ne vous font pas peur. ⇒ Big bets don’t scare you.
+Millionnaire ⇒ Millionaire
+Le premier million, affiché dans le tchat. ⇒ The first million, shown in the chat.
+Baleine ⇒ Whale
+Pour les poches sans fond. ⇒ For bottomless pockets.
+Magnat ⇒ Tycoon
+Réservé aux vrais maîtres du capital. ⇒ Reserved for true masters of capital.
+Milliardaire ⇒ Billionaire
+Le sommet de la richesse virtuelle. ⇒ The peak of virtual wealth.
+Légende ⇒ Legend
+Presque personne ne l’aura jamais. ⇒ Almost nobody will ever get it.
+Noctambule ⇒ Night owl
+Pour les joueurs de la première nuit. ⇒ For the players of the first night.
+Lingot ⇒ Gold bar
+Lourd, brillant, rare. ⇒ Heavy, shiny, rare.
+Givre ⇒ Frost
+Sang-froid à toute épreuve. ⇒ Unshakeable composure.
+Blizzard ⇒ Blizzard
+Emporte tout sur son passage. ⇒ Sweeps everything away.
+Braise ⇒ Ember
+Toujours chaud. ⇒ Always hot.
+Incendie ⇒ Wildfire
+Rien ne l’arrête. ⇒ Nothing stops it.
+Solde insuffisant pour ce thème. ⇒ Not enough balance for this theme.
+Solde insuffisant pour ce titre. ⇒ Not enough balance for this title.
+Achat refusé. ⇒ Purchase declined.
+Statistiques ⇒ Statistics
+Gains cumulés ⇒ Total winnings
+Pertes cumulées ⇒ Total losses
+Résultat net ⇒ Net result
+Parties gagnées ⇒ Games won
+Meilleur encaissement Aviateur ⇒ Best Aviator cash-out
+Gagné au clicker ⇒ Earned with the clicker
+Succès ⇒ Achievements
+Historique des paris ⇒ Bet history
+Aucun pari pour l’instant : lancez une partie pour remplir l’historique. ⇒ No bets yet: play a game to fill in your history.
+Mon compte ⇒ My account
+Mot de passe actuel ⇒ Current password
+Nouveau mot de passe ⇒ New password
+Changer le mot de passe ⇒ Change password
+Les autres appareils connectés à ce compte devront se reconnecter avec le nouveau mot de passe. ⇒ Other devices signed in to this account will need to sign in again with the new password.
+Mot de passe changé. ⇒ Password changed.
+Changement refusé. ⇒ Change declined.
+Créez un compte pour avoir un mot de passe. ⇒ Create an account to have a password.
+Tchat et transferts ⇒ Chat and transfers
+Tchat ⇒ Chat
+Envoyer ⇒ Send
+Envoyer de l’argent ⇒ Send money
+Destinataire ⇒ Recipient
+Montant ($) ⇒ Amount ($)
+Envoyer les fonds ⇒ Send funds
+Joueurs connectés ⇒ Connected players
+Personne n’est connecté pour l’instant. ⇒ Nobody is connected right now.
+Activité des jeux ⇒ Game activity
+Les mises des autres joueurs apparaîtront ici. ⇒ Other players’ bets will appear here.
+Écrire un message ⇒ Write a message
+Message ⇒ Message
+Pseudo d’un joueur connecté ⇒ Username of a connected player
+Indiquez le pseudo du destinataire. ⇒ Enter the recipient’s username.
+Vous ne pouvez pas vous envoyer de l’argent à vous-même. ⇒ You can’t send money to yourself.
+Transfert refusé. ⇒ Transfer declined.
+Transfert impossible : vous êtes hors ligne. ⇒ Transfer unavailable: you are offline.
+Tchat indisponible : vous êtes hors ligne. ⇒ Chat unavailable: you are offline.
+Un message par seconde au maximum. ⇒ One message per second at most.
+Argent virtuel uniquement : les soldes n’ont aucune valeur réelle et ne peuvent être ni achetés ni retirés. ⇒ Play money only: balances have no real value and can be neither bought nor withdrawn.
+Compte en ligne ⇒ Online account
+Invité, partie sur cet appareil ⇒ Guest
+À jour ⇒ Up to date
+Jusqu’à ⇒ Up to
+Tableau de bord ⇒ Dashboard
+Tous les jeux du casino ⇒ All casino games
+Mon profil ⇒ My profile
+Navigation ⇒ Navigation
+Navigation principale ⇒ Main navigation
+Rechercher (Ctrl + K) ⇒ Search (Ctrl + K)
+Mode rapide : accélère les animations des jeux solo ⇒ Fast mode: speeds up solo game animations
+Aller à… (Plinko, pass, boutique, taquin…) ⇒ Go to… (Plinko, pass, shop, puzzle…)
+Aucune page ne correspond. ⇒ No page matches.
+Classement des joueurs ⇒ Player leaderboard
+Afficher le classement ⇒ Show the leaderboard
+Replier ⇒ Collapse
+Replier le classement ⇒ Collapse the leaderboard
+Rechercher un jeu ⇒ Search for a game
+Montant de la mise en dollars ⇒ Bet amount in dollars
+Diviser la mise par deux ⇒ Halve the bet
+Doubler la mise ⇒ Double the bet
+Miser tout le solde ⇒ Bet the whole balance
+Arène de tir ⇒ Shooting arena
+Rubis ⇒ Ruby
+Saphir ⇒ Sapphire
+Émeraude ⇒ Emerald
+Topaze ⇒ Topaz
+Améthyste ⇒ Amethyst
+Diamant ⇒ Diamond
+Onyx ⇒ Onyx
+Carat, accueil ⇒ Carat, home
+Bêta ⇒ Beta
+Aucun joueur classé. ⇒ No ranked players.
+Aucun titre pour l’instant. Terminez une saison dans le top 10, atteignez le niveau 20 ou 50 pour en gagner. ⇒ No titles yet. Finish a season in the top 10, or reach level 20 or 50, to earn some.
+Le Panthéon se remplira à la fin de la première saison. ⇒ The Hall of fame will fill up at the end of the first season.
+Les titres d’Héritage sont réservés aux comptes en ligne. ⇒ Legacy titles are for online accounts only.
+Connectez-vous pour voir vos titres. ⇒ Sign in to see your titles.
+Parties ⇒ Games
+Jeux longs ⇒ Long games
+Bonus de saison ⇒ Season bonus
+1 XP par tranche de 10 $ misés, 25 au maximum. Mise de 10 $ minimum. ⇒ 1 XP per $10 bet, 25 at most. Minimum bet $10.
+Aviateur et Course ×1,5, Blackjack ×1,2. Les jeux très rapides rapportent moins : Plinko ×0,3 par bille, Pile ou face ×0,5. ⇒ Aviator and Race ×1.5, Blackjack ×1.2. Very quick games earn less: Plinko ×0.3 per ball, Coin flip ×0.5.
+Toutes les récompenses sont débloquées. ⇒ All rewards are unlocked.
+Maximum du jour atteint : les parties ne rapportent plus d’XP jusqu’à demain. Les objectifs comptent toujours. ⇒ Daily maximum reached: games earn no more XP until tomorrow. Objectives still count.
+Gemme saphir ⇒ Sapphire gem
+Gemme d’onyx ⇒ Onyx gem
+Gemme émeraude ⇒ Emerald gem
+Thème « Or massif » ⇒ “Solid gold” theme
+Thème « Banquise » ⇒ “Ice floe” theme
+Thème « Magma » ⇒ “Magma” theme
+Titre « Nuit d’or » ⇒ “Golden Night” title
+Titre « Mécène » ⇒ “Patron” title
+Titre « Glacier » ⇒ “Glacier” title
+Titre « Ardent » ⇒ “Blazing” title
+Nuit d’or ⇒ Golden Night
+Émeraude glacée ⇒ Frozen Emerald
+Rubis ardent ⇒ Blazing Ruby
+Le club ouvre ses portes : l’or coule à flots. ⇒ The club opens its doors: gold is flowing.
+L’hiver s’installe : le froid fait monter les mises. ⇒ Winter sets in: the cold drives the bets up.
+La salle s’embrase : tout pour le gros lot. ⇒ The room catches fire: everything for the jackpot.
+Fin de saison en cours… ⇒ Season ending…
+Éclair ⇒ Lightning
+Tonnerre ⇒ Thunder
+Caramel ⇒ Caramel
+Mistral ⇒ Mistral
+Pépite ⇒ Nugget
+Fanfaron ⇒ Swagger
+Ligne du bas ⇒ Bottom line
+Ligne du haut ⇒ Top line
+Ligne du milieu ⇒ Middle line
+Diagonale descendante ⇒ Descending diagonal
+Diagonale montante ⇒ Ascending diagonal
+Mise annulée et remboursée. ⇒ Bet cancelled and refunded.
+Mise refusée. ⇒ Bet declined.
+Pari annulé et remboursé. ⇒ Bet cancelled and refunded.
+Pari refusé. ⇒ Bet declined.
+Encaissement refusé. ⇒ Cash-out declined.
+Annulation impossible. ⇒ Cancellation not possible.
+Annulation refusée. ⇒ Cancellation declined.
+Défi refusé. ⇒ Challenge declined.
+Handicap refusé. ⇒ Handicap declined.
+Impossible d’accepter ce duel. ⇒ Unable to accept this duel.
+Aucun boost de ce type en réserve. ⇒ No boost of this type in reserve.
+Un boost ne peut pas dépasser 30 minutes d’affilée. ⇒ A boost can’t run for more than 30 minutes in a row.
+Votre boost est terminé. ⇒ Your boost has ended.
+Choisissez 4 gemmes avant de valider. ⇒ Choose 4 gems before submitting.
+Choisissez d’abord un cheval. ⇒ Choose a horse first.
+Abandonner ce coffre ? La partie sera perdue. ⇒ Give up this safe? The game will be lost.
+Abandonner ce taquin ? La partie sera perdue. ⇒ Give up this puzzle? The game will be lost.
+Montant minimum : 1,00 $. ⇒ Minimum amount: $1.00.
+Mot de passe trop court : 6 caractères minimum. ⇒ Password too short: at least 6 characters.
+Pseudo invalide : 3 à 16 lettres, chiffres, point, tiret ou tiret bas. ⇒ Invalid username: 3 to 16 letters, digits, dot, hyphen or underscore.
+Pseudo ou mot de passe incorrect. ⇒ Incorrect username or password.
+Ce pseudo est déjà pris. ⇒ This username is already taken.
+Les pseudos commençant par « Invité » sont réservés. ⇒ Usernames starting with “Invité” are reserved.
+Mot de passe : 6 caractères minimum. ⇒ Password: at least 6 characters.
+Trop de tentatives : réessayez dans quelques minutes. ⇒ Too many attempts: try again in a few minutes.
+Doucement : réessayez dans une seconde. ⇒ Slow down: try again in a second.
+Session expirée : reconnectez-vous. ⇒ Session expired: please sign in again.
+Le serveur démarre : réessayez dans quelques secondes. ⇒ The server is starting: try again in a few seconds.
+Connectez-vous d’abord. ⇒ Sign in first.
+Connexion au serveur… ⇒ Connecting to the server…
+Connexion au serveur… S’il était en veille, cela peut prendre jusqu’à une minute. ⇒ Connecting to the server… If it was asleep, this can take up to a minute.
+Connexion à votre compte… ⇒ Signing in to your account…
+Le serveur se réveille, cela peut prendre jusqu’à une minute… ⇒ The server is waking up, this can take up to a minute…
+Le serveur démarre, cela peut prendre une minute. Les jeux solo restent disponibles. ⇒ The server is starting, this can take a minute. Solo games remain available.
+Le serveur ne répond pas, réessayez. ⇒ The server is not responding, please try again.
+Serveur injoignable ⇒ Server unreachable
+Serveur injoignable. ⇒ Server unreachable.
+Serveur injoignable : réessayez dans un instant. ⇒ Server unreachable: try again in a moment.
+Impossible de créer une partie invité. ⇒ Unable to create a guest game.
+Partie invité : elle est enregistrée sur le serveur. Créez un compte pour la retrouver sur vos autres appareils. ⇒ Guest game: it is saved on the server. Create an account to find it on your other devices.
+Choisissez un pseudo et un mot de passe : votre partie d’invité est transférée sur ce compte. ⇒ Choose a username and a password: your guest progress is moved to this account.
+Créez un compte pour garder votre partie : votre progression d’invité y sera transférée. ⇒ Create an account to keep your progress: your guest progress will be moved to it.
+Compte créé : votre partie invité y a été transférée. ⇒ Account created: your guest progress has been moved to it.
+Vous jouez en invité : si vous vous déconnectez sans créer de compte, cette partie sera perdue. Se déconnecter quand même ? ⇒ You are playing as a guest: if you sign out without creating an account, this game will be lost. Sign out anyway?
+Votre compte vient d’être ouvert sur un autre appareil. Reconnectez-vous ici pour reprendre la partie (l’autre appareil sera alors déconnecté). ⇒ Your account was just opened on another device. Sign in again here to resume (the other device will then be signed out).
+Votre session a expiré : reconnectez-vous avec votre mot de passe. ⇒ Your session has expired: sign in again with your password.
+Votre progression a été mise à jour depuis un autre appareil. ⇒ Your progress was updated from another device.
+Nouvelle saison : rechargement du club… ⇒ New season: reloading the club…
+Terminez la partie en cours avant de changer de compte. ⇒ Finish the current game before switching accounts.
+Créer un compte ou se connecter ⇒ Create an account or sign in
+Mode rapide activé : les jeux solo vont plus vite. L’Aviateur et la Course gardent leur rythme, partagé avec les autres joueurs. ⇒ Fast mode on: solo games run faster. Aviator and the Race keep their pace, shared with other players.
+Mode rapide désactivé : vitesse normale. ⇒ Fast mode off: normal speed.
+Trop rapide : 12 clics par seconde au maximum. ⇒ Too fast: 12 clicks per second at most.
+Aviateur indisponible : connexion au serveur en cours. ⇒ Aviator unavailable: connecting to the server.
+Course indisponible : connexion au serveur en cours. ⇒ Race unavailable: connecting to the server.
+Loto indisponible : connexion au serveur en cours. ⇒ Lottery unavailable: connecting to the server.
+Duels indisponibles : connexion au serveur en cours. ⇒ Duels unavailable: connecting to the server.
+Handicaps indisponibles : vous êtes hors ligne. ⇒ Handicaps unavailable: you are offline.
+Hors ligne : Aviateur, tchat et transferts indisponibles. ⇒ Offline: Aviator, chat and transfers unavailable.
+L’Aviateur est partagé entre tous les joueurs : il reprend dès la reconnexion. ⇒ Aviator is shared by all players: it resumes as soon as you reconnect.
+Course introuvable sur le serveur (redémarrage) : pari remboursé. ⇒ Race not found on the server (restart): bet refunded.
+Manche introuvable sur le serveur (redémarrage) : mise remboursée. ⇒ Round not found on the server (restart): bet refunded.
+Récupération de votre mise précédente en cours… ⇒ Recovering your previous bet…
+Récupération de votre pari précédent… ⇒ Recovering your previous bet…
+Partie de Hilo non commencée : mise remboursée. ⇒ Hilo game not started: bet refunded.
+Partie de Mines non commencée : mise remboursée. ⇒ Mines game not started: bet refunded.
+Main de blackjack abandonnée : mise perdue. ⇒ Blackjack hand abandoned: bet lost.
+Le handicap « Gains divisés par 2 » est terminé. ⇒ The “Winnings halved” handicap has ended.
+Ce jeu de saison n’est pas disponible ce mois-ci. ⇒ This seasonal game isn’t available this month.
+Le pass de saison a été remis à zéro pour tous les joueurs, avec une nouvelle progression plus exigeante. L’argent déjà reçu vous reste acquis. ⇒ The season pass has been reset for all players, with a new, tougher progression. Money already received is yours to keep.
+Vous récupérez votre mise ⇒ You get your bet back
+Gagner de l’argent ⇒ Earn money
+Diamant clair ⇒ Clear diamond
+Acharné du travail ⇒ Hard worker
+500 clics dans le clicker ⇒ 500 clicks in the clicker
+Doigts d’acier ⇒ Fingers of steel
+2 000 clics dans le clicker ⇒ 2,000 clicks in the clicker
+Parieur averti ⇒ Savvy bettor
+1 000 $ de gains cumulés ⇒ $1,000 in total winnings
+Gros bonnet ⇒ Big shot
+50 000 $ de gains cumulés ⇒ $50,000 in total winnings
+Millionnaire de Carat ⇒ Carat millionaire
+1 000 000 $ de gains cumulés ⇒ $1,000,000 in total winnings
+Pilote suprême ⇒ Top pilot
+Encaisser à 15× ou plus à l’Aviateur ⇒ Cash out at 15× or more in Aviator
+Cosmique ⇒ Cosmic
+Encaisser à 50× ou plus à l’Aviateur ⇒ Cash out at 50× or more in Aviator
+Hors norme ⇒ Off the charts
+Encaisser à 200× ou plus à l’Aviateur ⇒ Cash out at 200× or more in Aviator
+Gants de croupier ⇒ Dealer’s gloves
+Jetons gravés ⇒ Engraved chips
+Mallette de billets ⇒ Briefcase of cash
+Clé du coffre-fort ⇒ Vault key
+Tirelire ⇒ Piggy bank
+Distributeur de jetons ⇒ Chip dispenser
+Bandit manchot ⇒ One-armed bandit
+Table de poker privée ⇒ Private poker table
+Croupier robot ⇒ Robot dealer
+Casino flottant ⇒ Floating casino
+Premiers pas ⇒ First steps
+Cliquer 100 fois ⇒ Click 100 times
+Infatigable ⇒ Tireless
+Cliquer 5 000 fois ⇒ Click 5,000 times
+Machine humaine ⇒ Human machine
+Cliquer 25 000 fois ⇒ Click 25,000 times
+Légende du clic ⇒ Click legend
+Cliquer 100 000 fois ⇒ Click 100,000 times
+Premier investissement ⇒ First investment
+Acheter une amélioration du clicker ⇒ Buy a clicker upgrade
+Collectionneur de machines ⇒ Machine collector
+Acheter 10 améliorations ⇒ Buy 10 upgrades
+Industriel ⇒ Industrialist
+Acheter 50 améliorations ⇒ Buy 50 upgrades
+Conglomérat ⇒ Conglomerate
+Acheter 150 améliorations ⇒ Buy 150 upgrades
+Clic en or ⇒ Golden click
+Gagner 1 $ par clic, sans boost ⇒ Earn $1 per click, without a boost
+Clic en diamant ⇒ Diamond click
+Gagner 25 $ par clic, sans boost ⇒ Earn $25 per click, without a boost
+Ça tourne tout seul ⇒ Runs by itself
+Atteindre 1 $ par seconde de revenus automatiques ⇒ Reach $1 per second of automatic income
+Petit rentier ⇒ Small investor
+Atteindre 10 $ par seconde ⇒ Reach $10 per second
+Rentier ⇒ Investor
+Atteindre 50 $ par seconde ⇒ Reach $50 per second
+Empire ⇒ Empire
+Atteindre 500 $ par seconde ⇒ Reach $500 per second
+Empire mondial ⇒ Global empire
+Atteindre 5 000 $ par seconde ⇒ Reach $5,000 per second
+Coup de fouet ⇒ Quick boost
+Accro à la vitesse ⇒ Speed addict
+Acheter 10 boosts ⇒ Buy 10 boosts
+Turbo ⇒ Turbo
+Acheter un boost ×50 ⇒ Buy a ×50 boost
+Habitué ⇒ Regular
+Jouer 25 parties ⇒ Play 25 games
+Pilier de Carat ⇒ Pillar of Carat
+Jouer 100 parties ⇒ Play 100 games
+Résident ⇒ Resident
+Jouer 1 000 parties ⇒ Play 1,000 games
+Main chaude ⇒ Hot hand
+Gagner 10 parties ⇒ Win 10 games
+En veine ⇒ On a roll
+Gagner 50 parties ⇒ Win 50 games
+Intouchable ⇒ Untouchable
+Gagner 250 parties ⇒ Win 250 games
+Décollage ⇒ Take-off
+Encaisser à 3× ou plus à l’Aviateur ⇒ Cash out at 3× or more in Aviator
+Haute altitude ⇒ High altitude
+Encaisser à 10× ou plus à l’Aviateur ⇒ Cash out at 10× or more in Aviator
+Stratosphère ⇒ Stratosphere
+Encaisser à 100× ou plus à l’Aviateur ⇒ Cash out at 100× or more in Aviator
+Démineur ⇒ Minesweeper
+Trouver 8 diamants dans une partie de Mines à 3 mines ou plus ⇒ Find 8 diamonds in a Mines game with 3 or more mines
+Expert en déminage ⇒ Demining expert
+Trouver 15 diamants dans une partie de Mines à 3 mines ou plus ⇒ Find 15 diamonds in a Mines game with 3 or more mines
+Sans faute ⇒ Flawless
+Trouver tous les diamants d’une partie de Mines à 3 mines ou plus ⇒ Find every diamond in a Mines game with 3 or more mines
+Vingt-et-un ⇒ Twenty-one
+Obtenir un blackjack ⇒ Get a blackjack
+Croupier en sueur ⇒ Sweating dealer
+Obtenir 10 blackjacks ⇒ Get 10 blackjacks
+Pile poil ⇒ Spot on
+Gagner 5 lancers de suite à pile ou face ⇒ Win 5 coin flips in a row
+Insolent ⇒ Cheeky
+Gagner 10 lancers de suite à pile ou face ⇒ Win 10 coin flips in a row
+Coup de maître ⇒ Masterstroke
+Gagner 10 000 $ de bénéfice en une seule partie ⇒ Make $10,000 profit in a single game
+Jackpot ⇒ Jackpot
+Gagner 1 000 000 $ de bénéfice en une seule partie ⇒ Make $1,000,000 profit in a single game
+Explorateur ⇒ Explorer
+Jouer aux 9 jeux de Carat ⇒ Play all 9 Carat games
+Triple sept ⇒ Triple seven
+Aligner trois 7 à la machine à sous ⇒ Line up three 7s on the slot machine
+Coup de l’outsider ⇒ Outsider win
+Gagner une course sur un cheval coté ×9 ou plus ⇒ Win a race on a horse at ×9 or more
+Premier sang ⇒ First blood
+Gagner un duel contre un autre joueur ⇒ Win a duel against another player
+Fine lame ⇒ Fine blade
+Gagner 10 duels ⇒ Win 10 duels
+Tout au bord ⇒ Right on the edge
+Faire tomber une bille dans une case du bord au Plinko ⇒ Land a ball in an edge slot in Plinko
+Devin ⇒ Mind reader
+Réussir 8 prédictions de suite au Hilo ⇒ Make 8 correct guesses in a row in Hilo
+Gros lot ⇒ Big prize
+Toucher le ×29,4 à la Roue de la fortune ⇒ Hit the ×29.4 on the Wheel of fortune
+Six chiffres ⇒ Six figures
+Avoir 100 000 $ de solde ⇒ Have a $100,000 balance
+Avoir 10 000 000 $ de solde ⇒ Have a $10,000,000 balance
+Avoir 1 000 000 000 $ de solde ⇒ Have a $1,000,000,000 balance
+Fortune de jeu ⇒ Gaming fortune
+Cumuler 1 000 000 $ de gains aux jeux ⇒ Win $1,000,000 in total from games
+Gros joueur ⇒ Big player
+Miser 1 000 000 $ au total ⇒ Bet $1,000,000 in total
+Miser 100 000 000 $ au total ⇒ Bet $100,000,000 in total
+Fidèle ⇒ Loyal
+Récupérer 10 objectifs du jour ⇒ Claim 10 daily objectives
+Assidu ⇒ Dedicated
+Récupérer 50 objectifs du jour ⇒ Claim 50 daily objectives
+Décorateur ⇒ Decorator
+Acheter un thème ⇒ Buy a theme
+Nuancier ⇒ Colour chart
+Posséder tous les thèmes ⇒ Own every theme
+Premier titre ⇒ First title
+Acheter un titre ⇒ Buy a title
+Collection de titres ⇒ Title collection
+Posséder 5 titres ⇒ Own 5 titles
+Tenter sa chance ⇒ Try your luck
+Acheter un ticket de loto ⇒ Buy a lottery ticket
+Main heureuse ⇒ Lucky hand
+Remporter un lot au loto du jour ⇒ Win a prize in the daily lottery
+Bavard ⇒ Chatterbox
+Envoyer 20 messages dans le tchat ⇒ Send 20 chat messages
+Doigts agiles ⇒ Nimble fingers
+Cliquer 400 fois ⇒ Click 400 times
+Marathon du clic ⇒ Click marathon
+Cliquer 1 500 fois ⇒ Click 1,500 times
+Investisseur du jour ⇒ Investor of the day
+Acheter 3 améliorations du clicker ⇒ Buy 3 clicker upgrades
+Accélération ⇒ Acceleration
+Tour de salle ⇒ Room tour
+Jouer 15 parties ⇒ Play 15 games
+Série gagnante ⇒ Winning streak
+Gagner 6 parties ⇒ Win 6 games
+Bonne journée ⇒ Good day
+Gagner 1 000 $ de bénéfice aux jeux ⇒ Make $1,000 profit from games
+Mise du jour ⇒ Bet of the day
+Miser 2 000 $ au total ⇒ Bet $2,000 in total
+Plein ciel ⇒ Open sky
+Encaisser 3 fois à 2× ou plus à l’Aviateur ⇒ Cash out 3 times at 2× or more in Aviator
+Haut vol ⇒ High flyer
+Encaisser une fois à 5× ou plus à l’Aviateur ⇒ Cash out once at 5× or more in Aviator
+Chercheur de diamants ⇒ Diamond hunter
+Trouver 15 diamants aux Mines ⇒ Find 15 diamonds in Mines
+Prudence ⇒ Caution
+Encaisser 3 parties de Mines ⇒ Cash out 3 Mines games
+Croupier battu ⇒ Dealer beaten
+Gagner 3 mains de blackjack ⇒ Win 3 blackjack hands
+Blackjack ! ⇒ Blackjack!
+Bonne pioche ⇒ Good draw
+Gagner 4 lancers de pièce ⇒ Win 4 coin flips
+Pluie de billes ⇒ Ball shower
+Lâcher 30 billes au Plinko ⇒ Drop 30 balls in Plinko
+Intuition ⇒ Intuition
+Réussir 10 prédictions au Hilo ⇒ Make 10 correct guesses in Hilo
+Faire 20 tours de machine à sous ⇒ Do 20 slot machine spins
+Jour de course ⇒ Race day
+Parier sur 5 courses de chevaux ⇒ Bet on 5 horse races
+Profil ⇒ Profile
+Objectif atteint ⇒ Objective reached
+À propos de Carat ⇒ About Carat
+Les messages des joueurs connectés apparaîtront ici. ⇒ Messages from connected players will appear here.
+CHANCEUX ⇒ LUCKY
+RÉGULIER ⇒ REGULAR
+ÉLITE ⇒ ELITE
+LÉGENDE ⇒ LEGEND
+MILLIONNAIRE ⇒ MILLIONAIRE
+MILLIARDAIRE ⇒ BILLIONAIRE
+BALEINE ⇒ WHALE
+MAGNAT ⇒ TYCOON
+NOCTAMBULE ⇒ NIGHT OWL
+LINGOT ⇒ GOLD BAR
+NUIT D’OR ⇒ GOLDEN NIGHT
+MÉCÈNE ⇒ PATRON
+GIVRE ⇒ FROST
+GLACIER ⇒ GLACIER
+BRAISE ⇒ EMBER
+INCENDIE ⇒ WILDFIRE
+ARDENT ⇒ BLAZING
+PIONNIER BÊTA ⇒ BETA PIONEER
+Pionnier de la bêta ⇒ Beta pioneer
+CLIQUEUR ⇒ CLICKER
+BILLIONNAIRE ⇒ BILLIONAIRE
+Des jeux d’adresse pour gagner de l’argent sans rien miser : seul votre talent compte. Chaque jeu offre 5 parties récompensées par jour, et la valeur des récompenses change tous les jours. ⇒ Skill games to earn money without betting anything: only your talent counts. Each game offers 5 rewarded games per day, and the value of the rewards changes every day.
+Trouvez le code secret de 4 gemmes en un minimum d’essais. Les voyants vous disent combien sont bien placées et combien sont mal placées. ⇒ Crack the secret 4-gem code in as few attempts as possible. The lights tell you how many are in the right place and how many are misplaced.
+Remettez les 8 pièces dans l’ordre en les faisant glisser dans la case vide. Moins de mouvements, plus de gains. ⇒ Put the 8 tiles back in order by sliding them into the empty space. Fewer moves, bigger prizes.
+Touchez les cibles avant qu’elles disparaissent. Chaque cible rapporte 20 % de plus que la précédente, mais va plus vite. Au premier raté, la partie s’arrête. ⇒ Hit the targets before they disappear. Each target pays 20% more than the previous one, but moves faster. Miss once and the game is over.
+Carat a besoin de JavaScript pour fonctionner. ⇒ Carat needs JavaScript to work.
+`;
+// Textes avec des valeurs variables : [expression, remplacement]. « t(x) » traduit un nom repris dans la phrase.
+const pl = (n, one, many) => (Number(String(n).replace(/[^\d.]/g, '')) === 1 ? one : many);
+const GAME_AT_EN = { 'à l’Aviateur': 'in Aviator', 'au Plinko': 'in Plinko', 'aux Mines': 'in Mines', 'au blackjack': 'at blackjack', 'au Hilo': 'in Hilo', 'à la course de chevaux': 'in the horse race', 'à la machine à sous': 'on the slot machine', 'à la roue de la fortune': 'on the wheel of fortune', 'à pile ou face': 'at coin flip', 'au Grattage': 'on the scratch card', 'en duel': 'in a duel', 'au loto': 'in the lottery' };
+const atEn = s => GAME_AT_EN[s] || s;
+const frMoney = s => s.replace(/(-?[\d\u202f\u00a0 ]+(?:,\d{1,2})?)\s?\$/g, (m, n) => '$' + Number(n.replace(/[\s\u202f\u00a0]/g, '').replace(',', '.')).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const enDur = s => s.replace(/(\d+) j\b/g, '$1d').replace(/(\d+) h\b/g, '$1h').replace(/(\d+) min\b/g, '$1 min');
+const FR_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const frDate = s => { const m = String(s).match(/^(\d{1,2}) ([a-zéû]+)(?: (\d{4}))? à (\d{1,2}:\d{2})$/); if (!m || FR_MONTHS.indexOf(m[2]) < 0) return s; const d = new Date(Number(m[3] || new Date().getFullYear()), FR_MONTHS.indexOf(m[2]), Number(m[1])); return `${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} at ${m[4]}`; };
+const frItem = s => String(s).replace(/^titre d’Héritage /, 'Legacy title ').replace(/^titre /, 'title ').replace(/^thème /, 'theme ').replace(/^gemme /, 'gem ');
+const I18N_PATTERNS = t => [
+  [/^Bonjour, (.+)$/, 'Good morning, $1'], [/^Bonsoir, (.+)$/, 'Good evening, $1'],
+  [/^Bon retour, (.+)\. Vous êtes administrateur\.$/, 'Welcome back, $1. You are an administrator.'],
+  [/^Compte créé : (.+) ont été crédités\.$/, 'Account created: $1 credited.'],
+  [/^Bien vu : (\d+) bonnes? réponses? de suite\.$/, (m, n) => `Nice one: ${n} correct ${pl(n, 'guess', 'guesses')} in a row.`],
+  [/^Blackjack : vous gagnez (.+)\.$/, 'Blackjack! You win $1.'],
+  [/^Vous battez (.+) et remportez (.+)$/, 'You beat $1 and win $2'],
+  [/^Trio ×(\d+) : vous gagnez (.+)$/, 'Three of a kind ×$1: you win $2'],
+  [/^Loto du (.+) : vous gagnez (.+)$/, (m, d, a) => `Lottery of ${d}: you win ${a.replace(/ !$/, '!')}`],
+  [/^Tous les diamants trouvés ! Encaissé à (.+) : (.+)\.$/, 'All gems found! Cashed out at $1: $2.'],
+  [/^Cadeau envoyé à (\d+) joueurs?\.$/, (m, n) => `Gift sent to ${n} ${pl(n, 'player', 'players')}.`],
+  [/^Donner (.+) à chaque joueur connecté \?$/, 'Give $1 to every online player?'],
+  [/^Bannir (.+) définitivement \?$/, 'Ban $1 permanently?'],
+  [/^Bannir (.+) pendant (.+) \?$/, (m, a, d) => `Ban ${a} for ${t(d.replace(/^./, c => c.toUpperCase())).toLowerCase()}?`],
+  [/^Remettre à zéro « (.+) » pour (.+) \? C’est définitif\.$/, (m, w, a) => `Reset “${t(w)}” for ${a}? This can’t be undone.`],
+  [/^Changer le mot de passe de (.+) \? Il sera déconnecté de tous ses appareils\.$/, 'Change $1’s password? They will be logged out of all their devices.'],
+  [/^Supprimer définitivement le compte (.+) \? Recopiez son pseudo pour confirmer\.$/, 'Permanently delete the account $1? Type their username to confirm.'],
+  [/^Annonce : (.+)$/, 'Announcement: $1'],
+  [/^Cadeau : (\d+) joueurs? connectés? reçoi(?:t|vent) (.+) \$\.$/, (m, n, a) => `Gift: ${n} online ${pl(n, 'player receives', 'players receive')} $${a}.`],
+  [/^Cadeau des administrateurs : \+(.+) \$\.$/, 'Gift from the administrators: +$$$1.'],
+  [/^Un administrateur vous a crédité (.+) \$\.$/, 'An administrator credited you $$$1.'],
+  [/^Un administrateur a retiré (.+) \$ de votre solde\.$/, 'An administrator removed $$$1 from your balance.'],
+  [/^Un administrateur vous a offert : (.+)\.$/, (m, x) => `An administrator gave you: ${frItem(x)}.`],
+  [/^Un administrateur vous a retiré : (.+)\.$/, (m, x) => `An administrator removed: ${frItem(x)}.`],
+  [/^Un administrateur a remis à zéro : (.+)\.$/, (m, x) => `An administrator reset: ${{ 'objectifs permanents': 'permanent goals', 'objectifs du jour': 'daily goals', 'pass de saison': 'season pass', 'XP et niveau': 'XP and level', 'clicker et boosts': 'clicker and boosts', 'mini-jeux du jour': 'today’s mini-games', 'statistiques et historique': 'statistics and history', 'titres, thèmes et gemmes': 'titles, themes and gems', 'handicaps reçus': 'handicaps received', 'toute la progression': 'all progress' }[x] || x}.`],
+  [/^Ce compte est suspendu (?:jusqu’au (.+?)|définitivement)(?: : (.+)|\.)$/, (m, d, r) => `This account is suspended ${d ? 'until ' + frDate(d) : 'permanently'}${r ? ': ' + r : '.'}`],
+  [/^Vous ne pouvez plus écrire dans le tchat(?: jusqu’au (.+?))?(?: : (.+)|\.)$/, (m, d, r) => `You can no longer write in the chat${d ? ' until ' + frDate(d) : ''}${r ? ': ' + r : '.'}`],
+  [/^Vous ne pouvez pas écrire dans le tchat( pour le moment)?(?: : (.+)|\.)$/, (m, n, r) => `You can’t write in the chat${n ? ' right now' : ''}${r ? ': ' + r : '.'}`],
+  [/^Vous avez été déconnecté par un administrateur : (.+)$/, 'You were disconnected by an administrator: $1'],
+  [/^(.+) n’est plus connecté : duel annulé\.$/, '$1 is no longer online: duel cancelled.'],
+  [/^(.+) n’est pas connecté\.$/, '$1 is not online.'],
+  [/^(.+) n’est plus connecté\.$/, '$1 is no longer online.'],
+  [/^(\d+) défis ouverts au maximum\.$/, '$1 open challenges at most.'],
+  [/^Ce duel est réservé à (.+)\.$/, 'This duel is reserved for $1.'],
+  [/^(\d+) tickets au maximum par tirage \(vous en avez (\d+)\)\.$/, '$1 tickets at most per draw (you have $2).'],
+  [/^(.+) a déjà reçu (\d+) handicaps récemment\. Réessayez dans (\d+) min\.$/, '$1 has already received $2 handicaps recently. Try again in $3 min.'],
+  [/^Mise minimum : (.+) \$\.$/, 'Minimum bet: $$$1.'],
+  [/^Il vous manque (.+) \$( pour ce boost)?\.$/, (m, a, b) => `You’re $${a} short${b ? ' for this boost' : ''}.`],
+  [/^Partie de (Mines|Hilo) encaissée automatiquement à (.+)× : (.+) \$\.$/, '$1 game cashed out automatically at $2×: $$$3.'],
+  [/^Partie de (Mines|Hilo) non commencée : mise remboursée\.$/, '$1 game not started: bet refunded.'],
+  [/^Main de blackjack terminée automatiquement : (.+) \$ rendus\.$/, 'Blackjack hand finished automatically: $$$1 returned.'],
+  [/^Carte à gratter terminée : (.+) \$\.$/, 'Scratch card finished: $$$1.'],
+  [/^Niveau (\d+) · (\d+) parties? · vu le (.+)$/, (m, l, g, d) => `Level ${l} · ${g} ${pl(g, 'game', 'games')} · seen ${d}`],
+  [/^· créé le (.+) · vu le (.+) · (\d+) appareils? connectés?$/, (m, c, s, n) => `· created ${c} · seen ${s} · ${n} ${pl(n, 'device', 'devices')} logged in`],
+  [/^(.+) \((.+) XP\)$/, '$1 ($2 XP)'],
+  [/^(\d+) \((\d+) gagnées?\)$/, '$1 ($2 won)'],
+  [/^(Banni|Muet dans le tchat) (?:jusqu’au (.+?)|définitivement)(?: : (.+))? \(par (.+)\)$/, (m, w, d, r, b) => `${w === 'Banni' ? 'Banned' : 'Muted in the chat'} ${d ? 'until ' + d : 'permanently'}${r ? ': ' + r : ''} (by ${b})`],
+  [/^mise (.+)$/, 'bet $1'],
+  [/^par (.+?)( · .+)?$/, (m, a, b) => `by ${a}${b || ''}`],
+  [/^Thème (.+)$/, (m, x) => `Theme ${t(x)}`],
+  [/^Gemme (argent|onyx|emeraude)$/, (m, x) => `Gem ${{ argent: 'sapphire', onyx: 'onyx', emeraude: 'emerald' }[x]}`],
+  [/^Boost ×(\d+) \((\d+)\)$/, 'Boost ×$1 ($2)'],
+  [/^Boost ×(\d+) \(en réserve\)$/, 'Boost ×$1 (in reserve)'],
+  [/^(\d+) à (\d+)$/, '$1 to $2'],
+  [/^([A-ZÀ-Ü][A-ZÀ-Ü0-9 ]+) \((.+)\)$/, (m, a, b) => `${t(a)} (${b})`],
+  [/^plus de (\d+)$/, 'more than $1'],
+  [/^Actif, encore (.+)$/, 'Active, $1 left'],
+  [/^Utiliser \((\d+) en réserve\)$/, 'Use ($1 stored)'],
+  [/^(.+) de (trèfle|cœur|pique|carreau)$/, (m, r, s) => `${r} of ${{ 'trèfle': 'clubs', 'cœur': 'hearts', pique: 'spades', carreau: 'diamonds' }[s]}`],
+  [/^aujourd’hui · (\d+) \/ (\d+) parties récompensées restantes$/, 'today · $1 / $2 rewarded games left'],
+  [/^la première cible aujourd’hui · (\d+) \/ (\d+) parties récompensées restantes$/, 'for the first target today · $1 / $2 rewarded games left'],
+  [/^(\d+) \/ (\d+) parties récompensées restantes$/, '$1 / $2 rewarded games left'],
+  [/^· record (\d+) cibles?$/, '· best $1 targets'],
+  [/^(CHAMPION|PODIUM|TOP 10|JOUEUR|VÉTÉRAN|PRESTIGE) (S\d+|BÊTA)$/, (m, a, b) => `${{ CHAMPION: 'CHAMPION', PODIUM: 'PODIUM', 'TOP 10': 'TOP 10', JOUEUR: 'PLAYER', 'VÉTÉRAN': 'VETERAN', PRESTIGE: 'PRESTIGE' }[a]} ${b === 'BÊTA' ? 'BETA' : b}`],
+  [/^(Champion|Podium|Top 10|Joueur|Piste Prestige|Niveau 50) (de la saison (\d+)|de la bêta)$/, (m, a, b, n) => `${{ Champion: 'Champion', Podium: 'Podium', 'Top 10': 'Top 10', Joueur: 'Player', 'Piste Prestige': 'Prestige track', 'Niveau 50': 'Level 50' }[a]} of ${n ? `season ${n}` : 'the beta'}`],
+  [/^(\d+) parties? jouées?$/, (m, n) => `${n} ${pl(n, 'game', 'games')} played`],
+  [/^(.+) XP avant le niveau (\d+)$/, '$1 XP to level $2'],
+  [/^Tirage dans (.+)$/, (m, d) => `Draw in ${enDur(d)}`],
+  [/^Cagnotte (.+), tirage dans (.+)$/, (m, a, d) => `Jackpot ${a}, draw in ${enDur(d)}`],
+  [/^Tirage ce soir à 21 h, dans (.+)$/, (m, d) => `Draw tonight at 9 pm, in ${enDur(d)}`],
+  [/^Fin dans (\d+) j (\d+) h$/, 'Ends in $1d $2h'],
+  [/^Dernières heures : fin dans (.+)$/, (m, d) => `Final hours: ends in ${enDur(d)}`],
+  [/^Renouvelés dans (.+)$/, (m, d) => `Renewed in ${enDur(d)}`],
+  [/^En direct : décollage dans (\d+) s$/, 'Live: take-off in $1 s'],
+  [/^En direct : en vol à (.+)$/, 'Live: flying at $1'],
+  [/^En direct : crash à (.+)$/, 'Live: crashed at $1'],
+  [/^En direct : départ dans (\d+) s$/, 'Live: starts in $1 s'],
+  [/^En direct : course en cours$/, 'Live: race in progress'],
+  [/^En direct : victoire de (.+)$/, (m, h) => `Live: ${t(h)} wins`],
+  [/^En direct : (\d+) défis? ouverts?$/, (m, n) => `Live: ${n} open ${pl(n, 'challenge', 'challenges')}`],
+  [/^En direct : aucun défi ouvert, lancez le premier$/, 'Live: no open challenges, start the first one'],
+  [/^Départ dans (\d+) s$/, 'Starts in $1 s'],
+  [/^(\d+) % de chances$/, '$1% chance'],
+  [/^Taux de retour (.+?) à (.+) %$/, 'Return rate $1 to $2%'],
+  [/^Taux de retour (.+) %$/, 'Return rate $1%'],
+  [/^Gain d’une ligne pour une mise de (.+) \((.+) par ligne\)$/, 'Line payout for a $1 bet ($2 per line)'],
+  [/^Il manque (.+)$/, '$1 short'],
+  [/^Il vous manque (.+) pour ce boost\.$/, 'You are $1 short for this boost.'],
+  [/^Il vous manque (.+)\.$/, 'You are $1 short.'],
+  [/^Bénéfice des parties gagnées ×(\d+), jusqu’à (.+) de bonus\.$/, 'Profit on winning games ×$1, up to $2 bonus.'],
+  [/^Boost ×(\d+) pendant 5 minutes$/, '×$1 boost for 5 minutes'],
+  [/^Boost ×(\d+) en réserve$/, '×$1 boost (stored)'],
+  [/^Boost ×(\d+) actif sur le clicker et les jeux$/, '×$1 boost active on the clicker and games'],
+  [/^Boost ×(\d+) actif$/, '×$1 boost active'],
+  [/^encore (.+) sur vos clics et vos revenus automatiques\. Bonus restant pour les jeux : (.+)\.$/, 'for $1 more on your clicks and automatic income. Remaining game bonus: $2.'],
+  [/^Avec vos machines actuelles : environ \+(.+) de revenus en plus\.$/, 'With your current machines: about +$1 of extra income.'],
+  [/^Boost ×(\d+) activé pour 5 minutes\.$/, '×$1 boost activated for 5 minutes.'],
+  [/^Boost ×(\d+) prolongé de 5 minutes\.$/, '×$1 boost extended by 5 minutes.'],
+  [/^Boost ×(\d+) de votre réserve activé pour 5 minutes\.$/, '×$1 boost from your reserve activated for 5 minutes.'],
+  [/^Boost ×(\d+) de votre réserve : prolongé de 5 minutes\.$/, '×$1 boost from your reserve: extended by 5 minutes.'],
+  [/^Un boost ×(\d+) est encore actif \((.+)\)\. Le remplacer par le boost ×(\d+) \? Le temps restant sera perdu\.$/, 'A ×$1 boost is still active ($2). Replace it with the ×$3 boost? The remaining time will be lost.'],
+  [/^: votre boost ×(\d+) est sans effet pendant encore (.+)\.$/, ': your ×$1 boost has no effect for another $2.'],
+  [/^\+(.+) par clic$/, '+$1 per click'],
+  [/^\+(.+) par seconde$/, '+$1 per second'],
+  [/^Encore (\d+) améliorations? à découvrir\.$/, (m, n) => `${n} more ${pl(n, 'upgrade', 'upgrades')} to discover.`],
+  [/^niv\. (\d+)$/i, 'Lvl $1'],
+  [/^dont (.+) automatiques$/, 'including $1 automatic'],
+  [/^([\d.,\s\u202f\u00a0$×/s-]+) sur ([\d.,\s\u202f\u00a0$×/s-]+) récupérés$/, '$1 of $2 claimed'],
+  [/^([\d.,\s\u202f\u00a0$×/s-]+) sur ([\d.,\s\u202f\u00a0$×/s-]+)$/, '$1 of $2'],
+  [/^Récupérer (.+)$/, 'Claim $1'],
+  [/^(\d+) à récupérer$/, '$1 to claim'],
+  [/^(\d+) objectifs? à récupérer\.$/, (m, n) => `${n} ${pl(n, 'objective', 'objectives')} to claim.`],
+  [/^(\d+) objectifs? récupérés? : \+(.+)$/, (m, n, a) => `${n} ${pl(n, 'objective', 'objectives')} claimed: +${a}`],
+  [/^Objectif atteint : (.+)\. Récupérez votre récompense\.$/, (m, g) => `Objective complete: ${t(g)}. Claim your reward.`],
+  [/^Succès débloqué : (.+)$/, (m, g) => `Achievement unlocked: ${t(g)}`],
+  [/^(.+) \/ (.+) XP vers le niveau (\d+)$/, '$1 / $2 XP to level $3'],
+  [/^\/ (.+) XP vers le niveau (\d+)$/, '/ $1 XP to level $2'],
+  [/^: niveau maximum atteint$/, ': maximum level reached'],
+  [/^Niveau maximum atteint$/, 'Maximum level reached'],
+  [/^Niveau maximum$/, 'Maximum level'],
+  [/^Piste Prestige au niveau (\d+) : encore (.+) XP$/, 'Prestige track at level $1: $2 XP to go'],
+  [/^Palier spécial, niveau (\d+)$/, 'Special tier, level $1'],
+  [/^Niveau (\d+)$/, 'Level $1'],
+  [/^Tout récupérer \((\d+)\)$/, 'Claim all ($1)'],
+  [/^(\d+) récompenses? du pass récupérées?\.$/, (m, n) => `${n} pass ${pl(n, 'reward', 'rewards')} claimed.`],
+  [/^Pass, niveau (\d+) : (.+?)(\. Activez-le quand vous voulez depuis le clicker ou la boutique\.)?$/, (m, l, r, x) => `Pass, level ${l}: ${t(r)}${x ? '. Activate it whenever you like from the clicker or the shop.' : ''}`],
+  [/^Niveau (\d+) atteint !( La piste Prestige du pass est débloquée\.)? Récupérez votre récompense dans le pass\.$/, (m, l, p) => `Level ${l} reached!${p ? ' The Prestige track is unlocked.' : ''} Claim your reward in the pass.`],
+  [/^\/ (.+) XP gagnée en jouant$/, '/ $1 XP earned from games'],
+  [/^Taux plein jusqu’à (.+) XP, puis XP divisée par 4 jusqu’à (.+)\. Les objectifs ne sont pas concernés\.$/, 'Full rate up to $1 XP, then XP divided by 4 up to $2. Objectives are not affected.'],
+  [/^Taux réduit : les parties rapportent 4 fois moins d’XP jusqu’à (.+)\. Les objectifs comptent toujours à taux plein\.$/, 'Reduced rate: games earn 4 times less XP up to $1. Objectives still count at full rate.'],
+  [/^(\d+) XP par objectif permanent, (\d+) XP par objectif du jour$/, '$1 XP per permanent objective, $2 XP per daily objective'],
+  [/^(\d+) XP par ticket$/, '$1 XP per ticket'],
+  [/^XP ×(.+?) ((?:au|aux|à la|à l’|à|en) .+)$/, (m, x, g) => `XP ×${x} ${atEn(g)}`],
+  [/^(.+) : \+(\d+) % sur les gains( le week-end)?$/, (m, g, p, w) => `${t(g)}: +${p}% on winnings${w ? ' at weekends' : ''}`],
+  [/^Jeu de saison : (.+)$/, (m, g) => `Seasonal game: ${t(g)}`],
+  [/^Boosts (.+) %$/, 'Boosts $1%'],
+  [/^Améliorations (.+) %$/, 'Upgrades $1%'],
+  [/^Départ à (.+)$/, 'Starting balance $1'],
+  [/^Saison (\d+) en cours : (.+)$/, (m, n, s) => `Season ${n} in progress: ${t(s)}`],
+  [/^Saison (\d+) : (.+)$/, (m, n, s) => `Season ${n}: ${t(s)}`],
+  [/^Saison (\d+)$/, 'Season $1'],
+  [/^Exclusif saison (\d+)$/, 'Season $1 exclusive'],
+  [/^Récompense du pass de la saison (\d+)\.$/, 'Season $1 pass reward.'],
+  [/^Bonsoir, (.+)$/, 'Good evening, $1'],
+  [/^Bonjour, (.+)$/, 'Good morning, $1'],
+  [/^(\d+) joueurs? en ligne$/, (m, n) => `${n} ${pl(n, 'player', 'players')} online`],
+  [/^En ligne, (\d+) joueurs? connectés?$/, (m, n) => `Online, ${n} ${pl(n, 'player', 'players')} connected`],
+  [/^(\d+)(?:er|re|e)$/, (m, n) => n + (/1\d$/.test(n) ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')],
+  [/^1re cible (.+), 10e (.+), 20e (.+)$/, '1st target $1, 10th $2, 20th $3'],
+  [/^cibles? ·$/, 'targets ·'],
+  [/^· prochaine cible : (.+)$/, '· next target: $1'],
+  [/^\(entraînement\) · prochaine cible : (.+)$/, '(practice) · next target: $1'],
+  [/^(\d+) cibles?$/, (m, n) => `${n} ${pl(n, 'target', 'targets')}`],
+  [/^(\d+) cibles? \/ (.+)$/, '$1 targets / $2'],
+  [/^(Commencer|Rejouer|Nouveau coffre|Nouveau taquin) \((\d+) parties? récompensées?\)$/, (m, a, n) => `${{ Commencer: 'Start', Rejouer: 'Play again', 'Nouveau coffre': 'New safe', 'Nouveau taquin': 'New puzzle' }[a]} (${n} rewarded ${pl(n, 'game', 'games')})`],
+  [/^Coffre ouvert en (\d+) essais? !$/, (m, n) => `Safe opened in ${n} ${pl(n, 'attempt', 'attempts')}!`],
+  [/^Coffre resté fermé\. Le code était :$/, 'The safe stayed locked. The code was:'],
+  [/^\(entraînement, sans gain\)$/, '(practice, no winnings)'],
+  [/^\(entraînement\)$/, '(practice)'],
+  [/^(\d+) essais?$/, (m, n) => `${n} ${pl(n, 'attempt', 'attempts')}`],
+  [/^(\d+) mouvements?$/, (m, n) => `${n} ${pl(n, 'move', 'moves')}`],
+  [/^(\d+) à (\d+)$/, '$1 to $2'],
+  [/^mouvements? · gain actuel si vous terminez maintenant :$/, 'moves · prize if you finish now:'],
+  [/^Taquin résolu en (\d+) mouvements !$/, 'Puzzle solved in $1 moves!'],
+  [/^(\d+) mines?$/, (m, n) => `${n} ${pl(n, 'mine', 'mines')}`],
+  [/^Case (\d+)$/, 'Tile $1'],
+  [/^(\d+) sur 30$/, '$1 of 30'],
+  [/^(\d+) % de chance, (.+)$/, '$1% chance, $2'],
+  [/^Bien vu ! (\d+) bonnes? réponses? de suite\.$/, (m, n) => `Nice! ${n} correct ${pl(n, 'guess', 'guesses')} in a row.`],
+  [/^Vous gagnez (.+?)( \(boost compris\))?\.?$/, (m, a, b) => `You win ${a}${b ? ' (boost included)' : ''}`],
+  [/^Vous récupérez (.+) sur (.+) misés$/, 'You get back $1 of your $2 bet'],
+  [/^Aucune ligne gagnante : (.+) perdus\.$/, 'No winning line: $1 lost.'],
+  [/^(Ligne du haut|Ligne du milieu|Ligne du bas|Diagonale montante|Diagonale descendante) :$/, (m, l) => `${t(l)}:`],
+  [/^Blackjack ! Vous gagnez (.+)\.$/, 'Blackjack! You win $1.'],
+  [/^(\d+) contre (\d+) : vous gagnez (.+)\.$/, '$1 against $2: you win $3.'],
+  [/^(\d+) contre (\d+) : le croupier gagne\.$/, '$1 against $2: the dealer wins.'],
+  [/^(\d+) partout : égalité, mise rendue\.$/, '$1 each: push, bet returned.'],
+  [/^Le croupier dépasse 21 : vous gagnez (.+)\.$/, 'Dealer busts: you win $1.'],
+  [/^Vous dépassez 21 avec (\d+)\.$/, 'You bust with $1.'],
+  [/^Sabot : (\d+) cartes restantes\.$/, 'Shoe: $1 cards left.'],
+  [/^Solde insuffisant pour doubler : il faut (.+)\.$/, 'Not enough balance to double: you need $1.'],
+  [/^Solde insuffisant : il vous reste (.+)\.$/, 'Not enough balance: you have $1 left.'],
+  [/^Trio ×(\d+) : vous gagnez (.+) !$/, 'Three of a kind ×$1: you win $2!'],
+  [/^(.+) : vous gagnez (.+)\.$/, (m, l, a) => `${t(l)}: you win ${a}.`],
+  [/^(.+) : vous récupérez (.+)\.$/, (m, l, a) => `${t(l)}: you get back ${a}.`],
+  [/^(.+) : mise perdue\.$/, (m, l) => `${t(l)}: bet lost.`],
+  [/^Raté : mise de (.+) perdue\.$/, 'Missed: $1 bet lost.'],
+  [/^Mine touchée : mise de (.+) perdue\.$/, 'Mine hit: $1 bet lost.'],
+  [/^Crash à (.+) : mise de (.+) perdue\.$/, 'Crashed at $1: $2 bet lost.'],
+  [/^Encaissé à (.+) : (.+)\.$/, 'Cashed out at $1: $2.'],
+  [/^Gain en cours : (.+)$/, 'Current payout: $1'],
+  [/^Encaissement automatique prévu à (.+)\.$/, 'Auto cash-out set at $1.'],
+  [/^Partie de (Hilo|Mines) encaissée automatiquement à (.+) : (.+)\.$/, '$1 game cashed out automatically at $2: $3.'],
+  [/^Votre mise Aviateur a été encaissée à (.+) : (.+)\.$/, 'Your Aviator bet was cashed out at $1: $2.'],
+  [/^Votre mise Aviateur a été perdue \(crash à (.+)\)\.$/, 'Your Aviator bet was lost (crashed at $1).'],
+  [/^Mise Aviateur remboursée \((.+)\)\.$/, 'Aviator bet refunded ($1).'],
+  [/^Annuler (?:ma mise|mon pari) \((.+)\)$/, 'Cancel my bet ($1)'],
+  [/^Parier sur (.+) \((.+)\)$/, (m, h, o) => `Bet on ${t(h)} (${o})`],
+  [/^Votre pari : (.+) sur (.+)$/, (m, a, h) => `Your bet: ${a} on ${t(h)}`],
+  [/^(.+) remporte la course\.?$/, (m, h) => `${t(h)} wins the race`],
+  [/^Votre cheval (.+) a gagné : (.+)\.$/, (m, h, a) => `Your horse ${t(h)} won: ${a}.`],
+  [/^(.+) l’emporte : vous gagnez (.+)\.$/, (m, h, a) => `${t(h)} wins: you win ${a}.`],
+  [/^(.+) l’emporte\. (.+) n’a pas gagné : mise perdue\.$/, (m, h, x) => `${t(h)} wins. ${t(x)} didn’t win: bet lost.`],
+  [/^Votre pari sur (.+) est perdu\.$/, (m, h) => `Your bet on ${t(h)} is lost.`],
+  [/^(.+) vous défie en duel pour (.+) ! Rendez-vous dans Duels pour relever le défi\.$/, '$1 challenges you to a duel for $2! Go to Duels to accept.'],
+  [/^Défi lancé : (.+) en jeu\. Votre mise est bloquée jusqu’à ce qu’un joueur l’accepte\.$/, 'Challenge started: $1 at stake. Your bet is locked until a player accepts.'],
+  [/^Défi annulé : (.+) remboursés\.$/, 'Challenge cancelled: $1 refunded.'],
+  [/^Personne n’a relevé votre défi de (.+) : mise remboursée\.$/, 'Nobody accepted your $1 challenge: bet refunded.'],
+  [/^Il vous faut (.+) pour relever ce défi\.$/, 'You need $1 to accept this challenge.'],
+  [/^Vous battez (.+) et remportez (.+) !$/, 'You beat $1 and win $2!'],
+  [/^(.+) remporte le duel : (.+) perdus\.$/, '$1 wins the duel: $2 lost.'],
+  [/^Contre (.+)$/, 'Against $1'],
+  [/^Duel : (.+) bat (.+) et remporte (.+)\.$/, (m, a, b, c) => `Duel: ${a} beats ${b} and wins ${frMoney(c)}.`],
+  [/^(.+) (?:gagne|vient de gagner) (.+?) ((?:au|aux|à la|à l’|à|en) [^(!]+?)( \(.+\))? !$/, (m, u, a, g, x) => `${u} just won ${frMoney(a)} ${atEn(g)}${x || ''}!`],
+  [/^(.+) envoyés à (.+)\.$/, '$1 sent to $2.'],
+  [/^Vous avez reçu (.+) de (.+)\.$/, 'You received $1 from $2.'],
+  [/^« (.+) » envoyé à (.+)\.$/, (m, h, u) => `“${t(h)}” sent to ${u}.`],
+  [/^(.+) vous a envoyé le handicap « (.+) »\.$/, (m, u, h) => `${u} sent you the “${t(h)}” handicap.`],
+  [/^Le handicap « (.+) » est terminé\.$/, (m, h) => `The “${t(h)}” handicap has ended.`],
+  [/(Gains ÷2|Boost coupé|Clicker ÷2)/, m => m.replace(/Gains ÷2/g, 'Winnings ÷2').replace(/Boost coupé/g, 'Boost cut').replace(/\((\d+) parties?\)/g, (x, n) => `(${n} ${pl(n, 'game', 'games')})`)],
+  [/^Handicaps reçus : (.+)$/, 'Handicaps received: $1'],
+  [/^(\d+) tickets? achetés? : vous en avez (\d+) pour le tirage de ce soir\.$/, (m, n, tot) => `${n} ${pl(n, 'ticket', 'tickets')} bought: you have ${tot} for tonight’s draw.`],
+  [/^(\d+) tickets au maximum par tirage\.$/, '$1 tickets max per draw.'],
+  [/^tickets au maximum par tirage\.$/, 'tickets max per draw.'],
+  [/^(\d+) tickets? \((.+)\)$/, (m, n, a) => `${n} ${pl(n, 'ticket', 'tickets')} (${a})`],
+  [/^(\d+) tickets?$/, (m, n) => `${n} ${pl(n, 'ticket', 'tickets')}`],
+  [/^Loto du (.+) : vous gagnez (.+) !$/, 'Lottery of $1: you win $2!'],
+  [/^Loto du (.+) : pas de ticket gagnant cette fois\.$/, 'Lottery of $1: no winning ticket this time.'],
+  [/^Tirage du (.+) : cagnotte de (.+), (\d+) tickets?\.$/, (m, d, a, n) => `Draw of ${d}: jackpot of ${a}, ${n} ${pl(n, 'ticket', 'tickets')}.`],
+  [/^Tirage du loto du (.+) : aucun ticket, la cagnotte est reportée\.$/, 'Lottery draw of $1: no tickets, the jackpot rolls over.'],
+  [/^Tirage du loto du (.+) : (.+)\.$/, (m, d, w) => `Lottery draw of ${d}: ${frMoney(w)}.`],
+  [/^Le tirage du (.+) a été perdu par le serveur : vos (\d+) tickets sont remboursés\.$/, 'The draw of $1 was lost by the server: your $2 tickets are refunded.'],
+  [/^(\d+) joueurs?, terminée le (.+)$/, (m, n, d) => `${n} ${pl(n, 'player', 'players')}, ended on ${d}`],
+  [/^(\d+) rangées, (.+)$/, (m, n, r) => `${n} rows, ${t(r)}`],
+  [/^Mise de (.+), (.+) à (.+)$/, '$1 bet, $2 at $3'],
+  [/^Thème (.+) acheté et appliqué\.$/, (m, n) => `${t(n)} theme bought and applied.`],
+  [/^Titre (.+) acheté et équipé\.$/, '$1 title bought and equipped.'],
+  [/^Titre (.+) porté\.$/, '$1 title equipped.'],
+  [/^La saison (\d*) ?est terminée ! Bienvenue dans la saison (\d+) : (.+)\. Vos titres d’Héritage sont conservés\.$/, (m, a, b, n) => `Season ${a} is over! Welcome to season ${b}: ${t(n)}. Your Legacy titles are kept.`],
+  [/^Saison (\d+) : votre progression repart de zéro\. Vos titres d’Héritage restent à vous\.$/, 'Season $1: your progress starts again from zero. Your Legacy titles stay yours.'],
+  [/^Bon retour, (.+)\.$/, 'Welcome back, $1.'],
+  [/^Compte créé : (.+) ont été crédités\.$/, 'Account created: $1 credited.'],
+  [/^Compte (.+) transféré en ligne avec toute sa progression : vous pouvez maintenant vous connecter depuis n’importe quel appareil\.$/, 'Account $1 moved online with all its progress: you can now sign in from any device.'],
+  [/^Compte (.+), enregistré en ligne : connectez-vous avec le même pseudo et le même mot de passe sur n’importe quel appareil pour retrouver votre progression\.$/, 'Account $1, saved online: sign in with the same username and password on any device to find your progress.'],
+  [/^Vous jouez en invité : votre partie n’existe que sur cet appareil\. Créez un compte pour la retrouver partout \(elle y sera transférée\)\.$/, 'You are playing as a guest. Create an account to find your progress everywhere (it will be moved to it).'],
+  [/^Votre compte (.+) n’a pas encore été transféré sur le serveur\. Entrez votre mot de passe une fois : il sera transféré, puis effacé de cet appareil\.$/, 'Your account $1 has not been moved to the server yet. Enter your password once: it will be moved, then erased from this device.'],
+  [/^Mise minimum : (.+)\.$/, 'Minimum bet: $1.'],
+  [/^Pendant votre absence, vos machines ont rapporté (.+)\.$/, 'While you were away, your machines earned $1.'],
+  [/^(.+?), (.+×), (à l’instant|il y a (\d+) min)$/, (m, g, x, w, n) => `${t(g)}, ${x}, ${n ? `${n} min ago` : 'just now'}`],
+  [/^(.+?), (à l’instant|il y a (\d+) min)$/, (m, g, w, n) => `${t(g)}, ${n ? `${n} min ago` : 'just now'}`],
+  [/^il y a (\d+) min$/, '$1 min ago'],
+  [/^à l’instant$/, 'just now'],
+  [/^Manche précédente \((.+)\) :$/, 'Previous round ($1):'],
+  [/^Manche (.+)$/, 'Round $1'],
+  [/^Gemme : (.+)$/, (m, g) => `Gem: ${t(g.charAt(0).toUpperCase() + g.slice(1)).toLowerCase()}`],
+  [/^Niveau (\d+), (.+)$/, 'Level $1, $2'],
+  [/^Mise de (.+)$/, '$1 bet']
+];
+
+/* =====================================================================
+   VERSION ANGLAISE : traduction de toute la page (textes fixes, textes qui
+   apparaissent en cours de partie, infobulles). Les messages des joueurs
+   dans le tchat ne sont jamais traduits.
+   ===================================================================== */
+const I18N = {
+  dict: new Map(), pats: [], cache: new Map(), mine: new WeakMap(),
+  t(x) { return I18N.dict.get(x) || x; },
+  init() {
+    document.documentElement.lang = LANG;
+    if (LANG !== 'en') return;
+    I18N_DICT.split('\n').forEach(l => { const i = l.indexOf(' ⇒ '); if (i > 0) this.dict.set(l.slice(0, i).trim(), l.slice(i + 3).trim()); });
+    this.pats = I18N_PATTERNS(x => this.t(x));
+    document.title = 'Carat: play-money games with friends';
+    this.walk(document.body);
+    new MutationObserver(list => {
+      for (const m of list) {
+        if (m.type === 'characterData') this.text(m.target);
+        else if (m.type === 'attributes') this.attr(m.target, m.attributeName);
+        else m.addedNodes.forEach(n => this.walk(n));
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
+  },
+  tr(s) {
+    const key = s.replace(/\s+/g, ' ').trim();
+    if (!key || !/[A-Za-zÀ-ÿ]{2}| à /.test(key)) return null;
+    if (this.cache.has(key)) return this.cache.get(key);
+    let r = this.dict.get(key);
+    if (r == null) for (const [re, rep] of this.pats) { if (re.test(key)) { r = key.replace(re, rep); break; } }
+    if (this.cache.size > 4000) this.cache.clear();
+    this.cache.set(key, r == null ? null : r);
+    return r == null ? null : r;
+  },
+  skip(el) { return !el || !!el.closest('script,style,textarea,.msg:not(.sys),[data-lang-block],[data-noi18n]'); },
+  text(n) {
+    if (n.nodeType !== 3 || this.mine.get(n) === n.nodeValue || this.skip(n.parentElement)) return;
+    const v = n.nodeValue, r = this.tr(v);
+    if (r != null && r !== v.trim()) { n.nodeValue = v.match(/^\s*/)[0] + r + v.match(/\s*$/)[0]; this.mine.set(n, n.nodeValue); }
+  },
+  attr(el, a) {
+    if (!el.getAttribute || this.skip(el)) return;
+    const v = el.getAttribute(a); if (!v) return;
+    const r = this.tr(v); if (r != null && r !== v) el.setAttribute(a, r);
+  },
+  walk(root) {
+    if (root.nodeType === 3) return this.text(root);
+    if (root.nodeType !== 1 || this.skip(root)) return;
+    ['placeholder', 'title', 'aria-label'].forEach(a => root.hasAttribute(a) && this.attr(root, a));
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) this.text(n);
+      else ['placeholder', 'title', 'aria-label'].forEach(a => n.hasAttribute(a) && this.attr(n, a));
+    }
+    if (root.tagName === 'SELECT' || root.querySelector) root.querySelectorAll && root.querySelectorAll('option').forEach(o => { const r = this.tr(o.textContent); if (r) o.textContent = r; });
+  }
+};
+// Choix de la langue : enregistré sur l'appareil, puis la page est rechargée dans la nouvelle langue
+function setLang(l) {
+  if (l !== 'fr' && l !== 'en') return;
+  try { localStorage.setItem('carat_lang', l); } catch {}
+  if (l !== LANG) location.reload();
+}
+/* Page de bienvenue : explication du site, montrée avant la connexion jusqu'à ce qu'elle soit acceptée */
+const Intro = {
+  KEY: 'carat_intro_v1',
+  accepted() { try { return localStorage.getItem(this.KEY) === 'ok'; } catch { return false; } },
+  show(then) {
+    this.then = then;
+    $$('[data-lang-block]').forEach(b => { b.hidden = b.dataset.langBlock !== LANG; });
+    $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === LANG)));
+    $('#intro').hidden = false;
+  },
+  accept() {
+    try { localStorage.setItem(this.KEY, 'ok'); } catch {}
+    $('#intro').hidden = true;
+    const f = this.then; this.then = null;
+    if (f) f();
+  },
+  init() {
+    $('#intro-logo').innerHTML = LOGO_SVG;
+    document.addEventListener('click', e => {
+      const l = e.target.closest('[data-set-lang]'); if (l) setLang(l.dataset.setLang);
+      if (e.target.closest('[data-intro-ok]')) this.accept();
+      if (e.target.closest('[data-show-intro]')) { e.preventDefault(); this.show(null); }
+    });
+    $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === LANG)));
+  }
+};
+
+
 /* ---------- Top 10 des gains de la dernière heure (serveur) ---------- */
 const TopHour = {
   list: [],
@@ -5123,7 +6601,7 @@ const Clicker = {
     this.pending++; this.lastGain = gain;
     if (!this.flushTimer) this.flushTimer = setTimeout(() => this.flush(), 400);
     markDirty();
-    $('#clicks-count').textContent = S.totalClicks.toLocaleString('fr-FR');
+    $('#clicks-count').textContent = S.totalClicks.toLocaleString(LOC);
     const gem = $('#chip-btn');
     gem.classList.remove('hit'); void gem.offsetWidth; gem.classList.add('hit');
     if (!reducedMotion) for (let i = 0; i < 6; i++) { // fragments qui jaillissent
@@ -5198,7 +6676,7 @@ const Clicker = {
     $('#chip-value').textContent = '+' + money(r2(clickValue() * mult * f * cm));
     $('#rate-click').textContent = money(r2(clickValue() * mult * f * cm));
     $('#rate-auto').textContent = perSec(autoRate() * mult * f);
-    $('#clicks-count').textContent = S.totalClicks.toLocaleString('fr-FR');
+    $('#clicks-count').textContent = S.totalClicks.toLocaleString(LOC);
     setHTML($('#clicker-boost'), malusOn('noboost') && boostActive()
       ? `<span class="malus-on">Panne de boost</span> : votre boost ×${S.boost.mult} est sans effet pendant encore ${Malus.left('noboost')}.`
       : mult > 1
@@ -5495,7 +6973,7 @@ const Goals = {
   },
   row(title, desc, v, goal, fmt, reward, claimed, attr) {
     const done = v >= goal;
-    const f = x => fmt === 'money' ? money(x) : fmt === 'x' ? fmtX(x) : fmt === 'rate' ? perSec(x) : Math.floor(x).toLocaleString('fr-FR');
+    const f = x => fmt === 'money' ? money(x) : fmt === 'x' ? fmtX(x) : fmt === 'rate' ? perSec(x) : Math.floor(x).toLocaleString(LOC);
     const pct = Math.min(100, (v / goal) * 100);
     const action = claimed ? '<span class="done-mark">Récupéré</span>'
       : done ? `<button class="btn btn-brass" type="button" ${attr}>Récupérer ${money(reward)}</button>`
@@ -5712,7 +7190,7 @@ const AdminUI = {
     $('#view-admin').addEventListener('change', e => { if (e.target.id === 'adm-kind') this.renderItemField(); });
   },
   show() { if (!this.shown) { this.shown = true; this.load('online'); this.tool('logs'); } },
-  fmtDate(ts) { return ts ? new Date(ts).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; },
+  fmtDate(ts) { return ts ? new Date(ts).toLocaleString(LOC, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; },
   flags(a) {
     return `${a.admin ? ADMIN_TAG : ''}${a.guest ? '<span class="adm-flag guest">Invité</span>' : ''}${a.ban ? '<span class="adm-flag ban">Banni</span>' : ''}${a.mute ? '<span class="adm-flag mute">Muet</span>' : ''}`;
   },
@@ -5786,9 +7264,9 @@ const AdminUI = {
         <button class="btn btn-ghost" type="button" data-adm="refresh">Actualiser</button></div>
       ${sanction(a.ban, 'Banni')}${sanction(a.mute, 'Muet dans le tchat')}
       <dl class="adm-facts">
-        <div><dt>Solde</dt><dd>${money(st.balance)}</dd></div><div><dt>Niveau</dt><dd>${a.level} (${Math.floor(st.xp || 0).toLocaleString('fr-FR')} XP)</dd></div>
+        <div><dt>Solde</dt><dd>${money(st.balance)}</dd></div><div><dt>Niveau</dt><dd>${a.level} (${Math.floor(st.xp || 0).toLocaleString(LOC)} XP)</dd></div>
         <div><dt>Parties</dt><dd>${st.gamesPlayed || 0} (${st.gamesWon || 0} gagnées)</dd></div><div><dt>Gains / pertes</dt><dd><span class="pos">${money(st.totalWon)}</span> / <span class="neg">${money(st.totalLost)}</span></dd></div>
-        <div><dt>Clics</dt><dd>${(st.totalClicks || 0).toLocaleString('fr-FR')}</dd></div><div><dt>Total misé</dt><dd>${money(c.wagered)}</dd></div>
+        <div><dt>Clics</dt><dd>${(st.totalClicks || 0).toLocaleString(LOC)}</dd></div><div><dt>Total misé</dt><dd>${money(c.wagered)}</dd></div>
         <div><dt>Gagné au clicker</dt><dd>${money(((st.clicker || {}).clickEarned || 0) + ((st.clicker || {}).autoEarned || 0))}</dd></div><div><dt>Plus gros gain</dt><dd>${money(c.bestWin)}</dd></div>
         <div><dt>Objectifs récupérés</dt><dd>${Object.keys(st.goals || {}).length} / ${GOALS.length}</dd></div>
       </dl>
@@ -5916,7 +7394,7 @@ function renderBoard() {
   const list = Net.online.filter(u => u.username !== user).map(u => ({ ...u }));
   if (user) list.push({ username: user, balance: S.balance, badge: S.equippedBadge, admin: !!Cloud.admin, me: true });
   list.sort((a, b) => b.balance - a.balance);
-  const row = (p, i) => `<li class="${p.me ? 'me' : ''}"><span class="rank">${i + 1}</span><span class="who${p.admin ? ' is-admin' : ''}" title="${esc(p.username)}">${p.admin ? ADMIN_TAG + ' ' : ''}${p.badge ? `<span class="tag sm">${esc(p.badge)}</span> ` : ''}${esc(p.username)}</span><span class="amt">${COMPACT.format(p.balance)}\u00a0$</span></li>`;
+  const row = (p, i) => `<li class="${p.me ? 'me' : ''}"><span class="rank">${i + 1}</span><span class="who${p.admin ? ' is-admin' : ''}" title="${esc(p.username)}">${p.admin ? ADMIN_TAG + ' ' : ''}${p.badge ? `<span class="tag sm">${esc(p.badge)}</span> ` : ''}${esc(p.username)}</span><span class="amt">${cmoney(p.balance)}</span></li>`;
   const myIdx = list.findIndex(p => p.me);
   let html = list.slice(0, 8).map(row).join('');
   if (myIdx >= 8) html += `<li class="lb-gap" aria-hidden="true">…</li>` + row(list[myIdx], myIdx);
@@ -6071,6 +7549,7 @@ function buildNav() {
     if (e.target.closest('#logout-btn')) setMenu(false);
     if (e.target.closest('#me-fast')) FastMode.toggle();
     if (e.target.closest('#me-bg')) BgFx.toggle();
+    if (e.target.closest('#me-lang')) setLang(LANG === 'fr' ? 'en' : 'fr');
     if (e.target.closest('#me-search')) { setMenu(false); Jump.open(); }
     if (e.target.closest('#me-claim')) { setMenu(false); showAuth(); authTab('register'); authStatus('Choisissez un pseudo et un mot de passe : votre partie d’invité est transférée sur ce compte.'); }
   });
@@ -6241,7 +7720,7 @@ function renderStats() {
   $('#hist').innerHTML = S.history.length
     ? S.history.map(h => {
         const n = r2(h.win - h.bet);
-        const time = new Date(h.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        const time = new Date(h.t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
         return `<li><span>${esc(h.g)}</span><span class="h-mult">${h.mult > 0 ? fmtX(h.mult) : ''}</span><span class="h-time">${time}</span><span class="h-net ${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${money(n)}</span></li>`;
       }).join('')
     : '<li class="muted-sm">Aucun pari pour l’instant : lancez une partie pour remplir l’historique.</li>';
@@ -6283,6 +7762,13 @@ document.addEventListener('DOMContentLoaded', () => {
   Coin.init();
   Clicker.init();
   Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init();
+  I18N.init(); Intro.init();
+  if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
+    const c = window.confirm.bind(window), p = window.prompt.bind(window);
+    window.confirm = msg => c(I18N.tr(msg) || msg);
+    window.prompt = (msg, d) => p(I18N.tr(msg) || msg, d);
+  }
+  $('#me-lang').textContent = LANG === 'fr' ? 'English version' : 'Version française';
   $('#arcade-cards').addEventListener('click', e => { const b = e.target.closest('[data-go-view]'); if (b) go(b.dataset.goView); });
   $('#view-pass').addEventListener('click', e => { const b = e.target.closest('[data-pass-claim]'); if (b) { const [tr, l] = b.dataset.passClaim.split(':'); Pass.claim(tr, Number(l)); } if (e.target.closest('#pass-claim-all')) Pass.claimAll(); });
   setInterval(() => { if (currentView === 'salle') { renderSeasonUI(); renderHome(); } if (currentView === 'jeux') filterGames(); }, 30000);
@@ -6302,7 +7788,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   go(location.hash.slice(1));
   window.addEventListener('hashchange', () => go(location.hash.slice(1)));
-  autoLogin();
+  if (Intro.accepted()) autoLogin(); else Intro.show(() => autoLogin()); // écran d'accueil avant la première connexion
   renderAll();
   Net.init();
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
