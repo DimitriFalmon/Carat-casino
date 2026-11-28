@@ -2205,6 +2205,8 @@ const Srv = {
     if (!res || !res.ok) {
       if (opts.hold) this.release();
       if (res && res.code === 'auth') { Cloud.active = false; Cloud.resume(); }
+      // partie déjà réglée par le serveur, ou réponse perdue en route : on reprend l'état réel du serveur
+      if (res && (res.code === 'nogame' || (res.code === 'timeout' && /^(mines|hilo|bj|scratch|coffre|taquin|tir)_/.test(ev)))) { this.resync(ev); return null; }
       if (!opts.quiet) toast((res && res.msg) || 'Action refusée.', 'error');
       return null;
     }
@@ -2239,6 +2241,20 @@ const Srv = {
     checkAchievements();
     Goals.check(); Pass.badge(); Malus.render(); Boost.tick();
     markDirty();
+  },
+  /* Remet l'affichage d'un jeu d'accord avec le serveur (seulement le jeu concerné) */
+  async resync(ev) {
+    const game = String(ev || '').split('_')[0];
+    if (game === 'mines' && Mines.active) Mines.reset();
+    if (game === 'hilo' && Hilo.active) Hilo.reset();
+    if (game === 'bj' && BJ.active) BJ.reset();
+    if (game === 'scratch' && Scratch.card) Scratch.reset();
+    if (game === 'taquin') Taquin.queue = [];
+    if (game === 'coffre') Coffre.cur = [];
+    toast('Cette partie avait déjà été réglée par le serveur (connexion interrompue ou trop lente) : l’affichage est remis à jour.', 'info');
+    const res = await Net.request('sync', {}, 12000);
+    if (res && res.ok && res.st) this.apply(res.st);
+    Hilo.render(); BJ.render(); Mines.preview(); Coffre.render(); Taquin.render(); Tir.render();
   },
   hold() { this.holds++; },
   release(st) { // fin d'une animation : on affiche le résultat, puis ce qui a été mis de côté
@@ -3343,7 +3359,7 @@ const Hilo = {
     this.busy = false;
     if (!res) return this.render();
     this.card = res.card; this.hist.push(res.card);
-    if (!res.ok || !res.streak) return this.finish(false);
+    if (!res.win) return this.finish(false);
     this.mult = res.mult; this.streak = res.streak;
     setResult($('#hilo-msg'), `Bien vu : ${this.streak} bonne${this.streak > 1 ? 's' : ''} réponse${this.streak > 1 ? 's' : ''} de suite.`, 'win');
     this.render();
@@ -4947,8 +4963,8 @@ const Taquin = {
       const res = await Net.request('taquin_move', { tile }, 10000);
       if (!res.ok) { // désaccord avec le serveur : on reprend sa version
         this.queue = [];
-        toast(res.msg || 'Mouvement refusé.', 'error');
-        if (Net.ready()) Cloud.resume();
+        if (res.code === 'nogame' || res.code === 'timeout') Srv.resync('taquin_move');
+        else { toast(res.msg || 'Mouvement refusé.', 'error'); Srv.resync('taquin_move'); }
         break;
       }
       if (res.done) { this.queue = []; Srv.apply(res.st); this.finish(res); }
@@ -4999,6 +5015,8 @@ Invisible pour les joueurs ⇒ Invisible to players
 En mode invisible, vous n’apparaissez plus dans la liste des joueurs connectés, le classement, l’activité des jeux ni les mises affichées. Les autres administrateurs vous voient toujours, et vos messages dans le tchat restent visibles. ⇒ In invisible mode, you no longer appear in the list of online players, the ranking, the game activity or the displayed bets. Other administrators can still see you, and your chat messages stay visible.
 Mode invisible ⇒ Invisible mode
 Salle de jeux ⇒ Game room
+Cette partie avait déjà été réglée par le serveur (connexion interrompue ou trop lente) : l’affichage est remis à jour. ⇒ This game had already been settled by the server (connection interrupted or too slow): the display has been refreshed.
+Le serveur ne répond pas, réessayez. ⇒ The server isn’t responding, try again.
 La course est lancée ⇒ The race is on
 Entrer chez Carat ⇒ Enter Carat
 Aucun défi ouvert pour l’instant. Lancez le vôtre ⇒ No open challenges yet. Start your own
@@ -7153,7 +7171,7 @@ const Net = {
     return new Promise(resolve => {
       if (!this.ready()) return resolve({ ok: false, msg: 'Serveur injoignable.' });
       this.socket.timeout(ms).emit(ev, data, (err, res) =>
-        resolve(err ? { ok: false, msg: 'Le serveur ne répond pas, réessayez.' } : (res || { ok: false })));
+        resolve(err ? { ok: false, code: 'timeout', msg: 'Le serveur ne répond pas, réessayez.' } : (res || { ok: false })));
     });
   },
   /* Aligne l'horloge locale sur celle du serveur (meilleur aller-retour sur 3 essais) */
