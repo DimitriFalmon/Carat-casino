@@ -1101,6 +1101,23 @@ button.cf-slot{cursor:pointer;transition:border-color var(--t-ui) ease,transform
 .adm-list .act .where{color:var(--ink)}
 .adm-list .act .game{color:var(--brass)}
 @media (max-width:900px){ .adm-server .adm-facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.adm-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px;padding-top:8px}
+.adm-days span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:var(--faint)}
+.adm-days i{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brass);opacity:.85}
+.adm-days span.today i{background:var(--jade)}
+.adm-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.adm-bars li{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.adm-bars b{display:block;height:6px;border-radius:3px;background:var(--brass)}
+.adm-bars em{font-style:normal;color:var(--muted);text-align:right;font-size:12px}
+.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table th{text-align:right;font-weight:500;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.adm-table th:first-child,.adm-table td:first-child{text-align:left}
+.adm-table td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.adm-table-wrap{overflow-x:auto}
+.adm-linked{display:flex;flex-wrap:wrap;gap:6px}
+.adm-linked button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+.adm-linked button:hover{border-color:var(--brass)}
+@media (max-width:620px){ .adm-bars li{grid-template-columns:100px minmax(0,1fr) 56px} .adm-days span small{display:none} }
 .online .who[data-adm-open]{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 @media (max-width:1060px){ .adm-grid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:620px){ .adm-facts{grid-template-columns:repeat(2,minmax(0,1fr))} .adm-search,.adm-row{flex-wrap:wrap} }
@@ -1213,6 +1230,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
       </ul>
       <h3>Jouer sainement</h3>
       <p>Carat est un simple divertissement. Les jeux d’argent réels peuvent créer une dépendance et sont interdits aux mineurs. Si vous ou un proche êtes concerné, en France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé). Restez respectueux dans le tchat : la triche ou l’exploitation de bugs peut entraîner la suppression du compte.</p>
+      <p class="muted-sm">Pour la modération, le site enregistre votre temps de jeu, vos parties, le type d’appareil utilisé et une empreinte chiffrée de votre connexion, qui permet de repérer les comptes multiples sans jamais conserver votre adresse IP.</p>
       <button type="button" class="btn btn-brass btn-cta intro-ok" data-intro-ok>J’ai compris, j’accepte</button>
     </div>
     <div class="intro-body" data-lang-block="en">
@@ -1229,6 +1247,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
       </ul>
       <h3>Play responsibly</h3>
       <p>Carat is just entertainment. Real-money gambling can be addictive and is not for minors. If you or someone close to you is affected, contact a local support service, for example GamCare on 0808 8020 133 in the UK or 1-800-GAMBLER in the US. Be respectful in the chat: cheating or exploiting bugs can lead to your account being deleted.</p>
+      <p class="muted-sm">For moderation, the site records your playing time, your games, the type of device you use and an encrypted fingerprint of your connection, which helps spot multiple accounts without ever storing your IP address.</p>
       <button type="button" class="btn btn-brass btn-cta intro-ok" data-intro-ok>I understand and accept</button>
     </div>
   </div>
@@ -1955,7 +1974,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
           <div class="panel">
             <h3 class="panel-title">Joueurs</h3>
             <form class="adm-search" id="adm-search"><input class="input" id="adm-q" placeholder="Rechercher un pseudo" autocomplete="off" spellcheck="false"><button class="btn btn-brass" type="submit">Rechercher</button></form>
-            <div class="filters" style="margin:12px 0 8px"><button type="button" class="filter" data-adm-list="online">En ligne</button><button type="button" class="filter" data-adm-list="top">Plus gros soldes</button><button type="button" class="filter" data-adm-list="level">Plus hauts niveaux</button><button type="button" class="filter" data-adm-list="banned">Sanctionnés</button></div>
+            <div class="filters" style="margin:12px 0 8px"><button type="button" class="filter" data-adm-list="online">En ligne</button><button type="button" class="filter" data-adm-list="top">Plus gros soldes</button><button type="button" class="filter" data-adm-list="level">Plus hauts niveaux</button><button type="button" class="filter" data-adm-list="active">Plus actifs</button><button type="button" class="filter" data-adm-list="banned">Sanctionnés</button></div>
             <ul class="adm-list" id="adm-results"><li class="empty">Recherchez un joueur ou choisissez une liste.</li></ul>
           </div>
           <div class="panel stack">
@@ -5015,6 +5034,8 @@ Invisible pour les joueurs ⇒ Invisible to players
 En mode invisible, vous n’apparaissez plus dans la liste des joueurs connectés, le classement, l’activité des jeux ni les mises affichées. Les autres administrateurs vous voient toujours, et vos messages dans le tchat restent visibles. ⇒ In invisible mode, you no longer appear in the list of online players, the ranking, the game activity or the displayed bets. Other administrators can still see you, and your chat messages stay visible.
 Mode invisible ⇒ Invisible mode
 Salle de jeux ⇒ Game room
+Plus actifs ⇒ Most active
+Pour la modération, le site enregistre votre temps de jeu, vos parties, le type d’appareil utilisé et une empreinte chiffrée de votre connexion, qui permet de repérer les comptes multiples sans jamais conserver votre adresse IP. ⇒ For moderation, the site records your playing time, your games, the type of device you use and an encrypted fingerprint of your connection, which helps spot multiple accounts without ever storing your IP address.
 Cette partie avait déjà été réglée par le serveur (connexion interrompue ou trop lente) : l’affichage est remis à jour. ⇒ This game had already been settled by the server (connection interrupted or too slow): the display has been refreshed.
 Le serveur ne répond pas, réessayez. ⇒ The server isn’t responding, try again.
 La course est lancée ⇒ The race is on
@@ -7301,13 +7322,14 @@ const AdminUI = {
     box.innerHTML = this.list.length ? this.list.map(a => `<li data-adm-pick="${esc(a.key)}" class="${this.cur && this.cur.key === a.key ? 'on' : ''}">
       <span class="who"><i class="adm-dot${a.online ? ' on' : ''}" title="${a.online ? 'En ligne' : 'Hors ligne'}"></i>${esc(a.username)}${this.flags(a)}</span><span class="amt">${money(a.balance)}</span>
       ${a.view !== undefined ? `<span class="act" data-noi18n><span class="where">${esc(L('Sur', 'On'))} : ${esc(this.view(a.view) || '—')} · ${esc(L('depuis', 'for'))} ${esc(this.dur(Date.now() - (a.viewAt || a.since)))}</span>${a.activity.map(x => `<span class="game">${esc(this.activity(x))}</span>`).join('')}</span>
-      <small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · connecté depuis ${this.dur(Date.now() - a.since)}${a.devices > 1 ? ` · ${a.devices} appareils` : ''}</small>`
-      : `<small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · vu le ${this.fmtDate(a.lastSeen)}</small>`}</li>`).join('')
+      <small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · connecté depuis ${this.dur(Date.now() - a.since)}${a.devices > 1 ? ` · ${a.devices} appareils` : ''}</small>
+      <small data-noi18n>${esc(L(`Aujourd’hui : ${this.dur(a.todayMs)} de jeu · dernière action ${a.lastAction ? 'il y a ' + this.dur(Date.now() - a.lastAction) : 'aucune'}`, `Today: ${this.dur(a.todayMs)} played · last action ${a.lastAction ? this.dur(Date.now() - a.lastAction) + ' ago' : 'none'}`))}</small>`
+      : `<small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · vu le ${this.fmtDate(a.lastSeen)}</small>${a.playMs ? `<small data-noi18n>${esc(L(`Temps de jeu total : ${this.dur(a.playMs)}`, `Total playing time: ${this.dur(a.playMs)}`))}</small>` : ''}`}</li>`).join('')
       : '<li class="empty">Aucun joueur trouvé.</li>';
   },
   async search(q) { const r = await this.req('search', { q }); if (r) { this.list = r.list; this.listKind = ''; this.renderList(); } },
   async load(kind) {
-    const r = kind === 'online' ? await this.req('online') : kind === 'banned' ? await this.req('banned') : await this.req('top', { by: kind === 'level' ? 'level' : 'balance' });
+    const r = kind === 'online' ? await this.req('online') : kind === 'banned' ? await this.req('banned') : await this.req('top', { by: { level: 'level', active: 'playMs' }[kind] || 'balance' });
     if (r) { this.list = r.list; this.listKind = kind; this.renderList(); }
   },
   async open(target) { const r = await this.req('get', { target }); if (r) { this.cur = r.account; this.render(); this.renderList(); } },
@@ -7374,6 +7396,7 @@ const AdminUI = {
         <div><dt>Gagné au clicker</dt><dd>${money(((st.clicker || {}).clickEarned || 0) + ((st.clicker || {}).autoEarned || 0))}</dd></div><div><dt>Plus gros gain</dt><dd>${money(c.bestWin)}</dd></div>
         <div><dt>Objectifs récupérés</dt><dd>${Object.keys(st.goals || {}).length} / ${GOALS.length}</dd></div>
       </dl>
+      ${this.activityBox(a)}
       <div class="adm-box"><h4>Solde</h4><div class="adm-row"><input class="input" id="adm-amount" type="number" min="0" step="any" placeholder="Montant en $"><button class="btn btn-ghost" type="button" data-adm="balance" data-mode="set">Fixer à</button><button class="btn btn-go" type="button" data-adm="balance" data-mode="add">Ajouter</button><button class="btn btn-red" type="button" data-adm="balance" data-mode="remove">Retirer</button></div></div>
       ${isMe ? '' : `<div class="adm-box danger"><h4>Sanctions</h4>
         <div class="adm-row"><select class="input" id="adm-dur"><option value="60">1 heure</option><option value="1440">24 heures</option><option value="10080">7 jours</option><option value="43200">30 jours</option><option value="0">Définitivement</option></select><input class="input" id="adm-reason" maxlength="200" placeholder="Motif, affiché au joueur"></div>
@@ -7394,6 +7417,47 @@ const AdminUI = {
         <div class="btn-row"><button class="btn btn-red" type="button" data-adm="delete">Supprimer le compte</button></div></div>`}
       <div class="adm-box"><h4>Dernières parties</h4><ul class="adm-mini">${(st.history || []).slice(0, 12).map(h => { const n = r2(h.win - h.bet); return `<li><span>${esc(h.g)} · ${this.fmtDate(h.t)}</span><span class="muted-sm">mise ${money(h.bet)}</span><span class="${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${money(n)}</span></li>`; }).join('') || '<li><span class="muted-sm">Aucune partie.</span></li>'}</ul></div>`;
     this.renderItemField();
+  },
+  /* Statistiques du joueur : temps de jeu, jeux, appareils, comptes liés */
+  activityBox(a) {
+    const x = a.stats; if (!x) return '';
+    const ago = ts => ts ? L(`il y a ${this.dur(Date.now() - ts)}`, `${this.dur(Date.now() - ts)} ago`) : '—';
+    const avg = x.sessions ? x.playMs / x.sessions : 0;
+    const facts = [
+      [L('Première visite', 'First visit'), this.fmtDate(x.firstSeen)],
+      [L('Dernière visite', 'Last visit'), ago(x.lastSeen)],
+      [L('Dernière action', 'Last action'), ago(x.lastAction)],
+      [L('Temps de jeu total', 'Total playing time'), this.dur(x.playMs)],
+      [L('Aujourd’hui', 'Today'), this.dur(x.today)],
+      [L('7 derniers jours', 'Last 7 days'), this.dur(x.week)],
+      [L('Sessions', 'Sessions'), `${x.sessions} · ${L('moyenne', 'avg')} ${this.dur(avg)}`],
+      [L('Jours actifs', 'Active days'), String(x.activeDays)],
+      [L('Langue du navigateur', 'Browser language'), x.lang ? x.lang.toUpperCase() : '—']
+    ];
+    const maxDay = Math.max(1, ...x.days.map(d => d.ms)), today = x.days[x.days.length - 1].day;
+    const days = x.days.map(d => `<span class="${d.day === today ? 'today' : ''}" title="${esc(d.day)} : ${esc(this.dur(d.ms))}"><i style="height:${Math.max(2, Math.round(d.ms / maxDay * 70))}px"></i><small>${Number(d.day.slice(8))}</small></span>`).join('');
+    const views = Object.entries(x.views).sort((p, q) => q[1] - p[1]).slice(0, 8), maxV = views.length ? views[0][1] : 1;
+    const games = Object.entries(x.games).sort((p, q) => q[1].n - p[1].n);
+    const gameName = g => (LANG === 'en' && I18N.tr(g)) || g;
+    return `<div class="adm-box"><h4>${esc(L('Activité', 'Activity'))}</h4>
+        <dl class="adm-facts" data-noi18n>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(L('Temps de jeu des 14 derniers jours', 'Playing time over the last 14 days'))}</p>
+        <div class="adm-days">${days}</div>
+        ${views.length ? `<p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(L('Temps passé par page', 'Time spent per page'))}</p><ul class="adm-bars">${views.map(([v, ms]) => `<li><span>${esc(this.view(v) || v)}</span><b style="width:${Math.max(2, Math.round(ms / maxV * 100))}%"></b><em data-noi18n>${esc(this.dur(ms))}</em></li>`).join('')}</ul>` : ''}
+      </div>
+      <div class="adm-box"><h4>${esc(L('Parties par jeu (depuis l’inscription)', 'Games per game (since sign-up)'))}</h4>
+        ${games.length ? `<div class="adm-table-wrap"><table class="adm-table" data-noi18n><thead><tr><th>${esc(L('Jeu', 'Game'))}</th><th>${esc(L('Parties', 'Games'))}</th><th>${esc(L('Gagnées', 'Won'))}</th><th>${esc(L('Misé', 'Wagered'))}</th><th>${esc(L('Rendu', 'Returned'))}</th><th>${esc(L('Résultat', 'Result'))}</th></tr></thead><tbody>
+          ${games.map(([g, v]) => { const n = r2(v.back - v.bet); return `<tr><td>${esc(gameName(g))}</td><td>${v.n.toLocaleString(LOC)}</td><td>${v.n ? Math.round(v.wins / v.n * 100) : 0} %</td><td>${money(v.bet)}</td><td>${money(v.back)}</td><td class="${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${money(n)}</td></tr>`; }).join('')}
+        </tbody></table></div>` : `<p class="muted-sm" data-noi18n>${esc(L('Aucune partie enregistrée pour l’instant.', 'No games recorded yet.'))}</p>`}
+      </div>
+      <div class="adm-box"><h4>${esc(L('Appareils et connexions', 'Devices and connections'))}</h4>
+        <ul class="adm-mini" data-noi18n>${Object.entries(x.devices).sort((p, q) => q[1] - p[1]).map(([d, t]) => `<li><span>${esc(d)}</span><span></span><span class="muted-sm">${esc(ago(t))}</span></li>`).join('') || `<li><span class="muted-sm">—</span></li>`}</ul>
+        <p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(L('Dernières sessions', 'Recent sessions'))}</p>
+        <ul class="adm-mini" data-noi18n>${x.sessionLog.map(z => `<li><span>${esc(this.fmtDate(z.start))}</span><span class="muted-sm">${esc(z.dev)}</span><span>${esc(this.dur(z.end - z.start))}</span></li>`).join('') || `<li><span class="muted-sm">—</span></li>`}</ul>
+        <p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(x.linked.length ? L(`Comptes utilisés depuis la même connexion internet (${x.networks} connexion${x.networks > 1 ? 's' : ''} connue${x.networks > 1 ? 's' : ''}) :`, `Accounts used from the same internet connection (${x.networks} known connection${x.networks > 1 ? 's' : ''}):`) : L('Aucun autre compte depuis les mêmes connexions internet.', 'No other account from the same internet connections.'))}</p>
+        ${x.linked.length ? `<div class="adm-linked">${x.linked.map(o => `<button type="button" data-adm-pick="${esc(o.key)}">${esc(o.username)}${o.guest ? ' · ' + esc(L('invité', 'guest')) : ''}</button>`).join('')}</div>` : ''}
+        <p class="hint" style="margin:0" data-noi18n>${esc(L('Plusieurs personnes d’une même famille, d’un même lycée ou d’un même Wi-Fi public partagent aussi une connexion : un lien n’est pas une preuve de triche.', 'Several people from the same family, school or public Wi-Fi also share a connection: a link is not proof of cheating.'))}</p>
+      </div>`;
   },
   async act(op, btn) {
     const a = this.cur; if (!a) return;
