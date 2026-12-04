@@ -1263,6 +1263,14 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
   html.lay-noel .foot{padding-left:248px}
 }
 @media (max-width:620px){ .adv-today{grid-template-columns:auto minmax(0,1fr)} .adv-gift{grid-column:1/-1;align-items:flex-start;text-align:left} .home-advent::before,.adv-panel::before{display:none} }
+/* En-tête classique : les rubriques passent sur une seconde ligne pleine largeur, pour que tout tienne */
+@media (min-width:1321px){
+  html:not(.lay-noel) .topbar-in{flex-wrap:wrap;max-width:1320px;row-gap:0;padding-bottom:4px}
+  html:not(.lay-noel) .brand{margin-right:auto}
+  html:not(.lay-noel) .topnav{order:10;flex:1 1 100%;justify-content:center;margin:2px 0 0;padding:6px 4px 4px;border-top:1px solid var(--hair);border-radius:0}
+  html:not(.lay-noel) .tn-btn svg{display:block}
+  html:not(.lay-noel) .tn-ind{top:6px}
+}
 @media (prefers-reduced-motion:reduce){ html.lay-noel .garland,.adv-today.ready .adv-day{animation:none} }
 .preview-tag{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:9px 16px;border-radius:999px;background:#7A1E26;color:#FFF3D6;font-size:13px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.5)}
 .preview-tag a{color:#F4DDA0;margin-left:8px}
