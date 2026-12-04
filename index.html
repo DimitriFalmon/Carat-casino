@@ -1091,6 +1091,33 @@ button.cf-slot{cursor:pointer;transition:border-color var(--t-ui) ease,transform
 .adm-log{max-height:360px;overflow:auto}
 .adm-mini li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;font-size:13px;padding:6px 0;border-top:1px solid var(--hair)}
 .adm-mini li:first-child{border-top:0}
+.adm-server{display:flex;flex-direction:column;gap:14px}
+.adm-server .adm-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.adm-facts small{display:block;color:var(--faint);font-size:11px;font-weight:400;margin-top:2px}
+.adm-inv{display:inline-flex;align-items:center;gap:8px}
+.adm-inv.on{color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+.adm-flag.inv{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.adm-list .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.adm-list .act .where{color:var(--ink)}
+.adm-list .act .game{color:var(--brass)}
+@media (max-width:900px){ .adm-server .adm-facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.adm-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px;padding-top:8px}
+.adm-days span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:10px;color:var(--faint)}
+.adm-days i{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brass);opacity:.85}
+.adm-days span.today i{background:var(--jade)}
+.adm-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.adm-bars li{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.adm-bars b{display:block;height:6px;border-radius:3px;background:var(--brass)}
+.adm-bars em{font-style:normal;color:var(--muted);text-align:right;font-size:12px}
+.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table th{text-align:right;font-weight:500;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.adm-table th:first-child,.adm-table td:first-child{text-align:left}
+.adm-table td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.adm-table-wrap{overflow-x:auto}
+.adm-linked{display:flex;flex-wrap:wrap;gap:6px}
+.adm-linked button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+.adm-linked button:hover{border-color:var(--brass)}
+@media (max-width:620px){ .adm-bars li{grid-template-columns:100px minmax(0,1fr) 56px} .adm-days span small{display:none} }
 .online .who[data-adm-open]{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 @media (max-width:1060px){ .adm-grid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:620px){ .adm-facts{grid-template-columns:repeat(2,minmax(0,1fr))} .adm-search,.adm-row{flex-wrap:wrap} }
@@ -1174,6 +1201,99 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
 .hh-sub{margin-top:12px}
 /* écran de connexion : nom en laiton */
 .auth-brand{background:radial-gradient(ellipse 120% 90% at 30% 110%,#1F4A3A 0%,#143127 45%,#0D1E18 100%)}
+/* ---------- Saison de Noël ---------- */
+.garland{display:none}
+html.lay-noel .garland{display:block;position:absolute;left:0;right:0;bottom:-8px;height:14px;pointer-events:none;z-index:2;
+  background:radial-gradient(circle at 12px 9px,#E04848 0 3.5px,transparent 4.5px) 0 0/72px 14px repeat-x,radial-gradient(circle at 36px 9px,#E9C46A 0 3.5px,transparent 4.5px) 0 0/72px 14px repeat-x,radial-gradient(circle at 60px 9px,#3FBF7F 0 3.5px,transparent 4.5px) 0 0/72px 14px repeat-x;
+  filter:drop-shadow(0 0 5px rgba(233,196,106,.75));animation:garland 1.8s steps(2) infinite}
+html.lay-noel .garland::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(255,255,255,.22)}
+@keyframes garland{50%{filter:drop-shadow(0 0 1px rgba(233,196,106,.2)) brightness(.65)}}
+html.lay-noel .panel,html.lay-noel .lobby-card,html.lay-noel .tile-card,html.lay-noel .home-tiles{border-radius:20px}
+html.lay-noel .home-hero{padding:26px 28px;border-radius:24px;border:1px solid rgba(233,196,106,.3);background:radial-gradient(ellipse at 100% 0%,rgba(217,74,74,.2),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(63,191,127,.14),transparent 60%),var(--panel)}
+html.lay-noel .home-tiles{border:0;background:transparent;gap:12px}
+html.lay-noel .tile-card{border:1px solid var(--line-soft);background:color-mix(in srgb,var(--panel) 90%,transparent)}
+html.lay-noel .tile-card + .tile-card{border-left:1px solid var(--line-soft)}
+html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
+.home-advent,.adv-panel{position:relative;overflow:hidden;border:1px solid rgba(233,196,106,.45)!important;background:linear-gradient(135deg,rgba(217,74,74,.16),transparent 55%),color-mix(in srgb,var(--panel) 92%,transparent)!important}
+.home-advent::before,.adv-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#E04848 0 18px,#F4EFE3 18px 26px,#3FBF7F 26px 44px,#F4EFE3 44px 52px);opacity:.75;pointer-events:none}
+.home-advent > *,.adv-panel > *{position:relative}
+.adv-today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.adv-day{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font-family:var(--display);font-size:32px;font-weight:600;background:linear-gradient(160deg,#C8323C,#8E1E26);color:#FFF3D6;box-shadow:inset 0 0 0 2px rgba(233,196,106,.65),0 10px 24px -12px rgba(200,50,60,.8)}
+.adv-today.ready .adv-day{animation:advPulse 1.6s ease-in-out infinite}
+.adv-today.done .adv-day{background:linear-gradient(160deg,#2F7F56,#174A31)}
+@keyframes advPulse{50%{transform:scale(1.06) rotate(-2deg)}}
+.adv-txt small,.adv-gift small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.adv-txt b{display:block;font-family:var(--display);font-weight:600;font-size:19px;margin:3px 0}
+.adv-txt > span{color:var(--muted);font-size:14px}
+.adv-txt .bar{margin:12px 0 5px}
+.adv-prog{font-size:12px;color:var(--faint)}
+.adv-gift{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;min-width:150px}
+.adv-gift b{font-family:var(--display);font-size:22px;font-weight:600;color:var(--brass)}
+.adv-gift span{font-size:12px;color:var(--muted)}
+.adv-gift .btn{margin-top:10px}
+.adv-gift em{margin-top:10px;font-style:normal;color:var(--jade);font-weight:800}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
+.adv-cell{position:relative;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#1C3326,#122219);border:1px solid var(--line)}
+.adv-cell.locked{opacity:.55}
+.adv-cell.missed{opacity:.3;filter:grayscale(.8)}
+.adv-cell.today{border-color:var(--brass);box-shadow:0 0 0 2px rgba(233,196,106,.35);background:linear-gradient(160deg,#8E1E26,#5A1218)}
+.adv-cell.open{background:linear-gradient(160deg,#2F7F56,#174A31);border-color:rgba(127,227,176,.5)}
+.adv-cell.special:not(.open):not(.missed){border-color:rgba(233,196,106,.75)}
+.adv-n{font-family:var(--display);font-weight:600;font-size:20px;text-align:center;line-height:1.1}
+.adv-n small{display:block;font-size:10px;font-family:var(--font);color:var(--muted);font-weight:700}
+.adv-ok,.adv-star{position:absolute;top:6px;right:9px;font-style:normal;font-size:12px;color:var(--brass);font-weight:800}
+
+
+@media (min-width:1321px){
+  /* un flou d'arrière-plan sur l'en-tête empêcherait le menu fixe de prendre toute la hauteur */
+  html.lay-noel .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 95%,transparent)}
+  html.lay-noel .topnav{position:fixed;left:0;top:calc(var(--tb) + 6px);bottom:0;width:220px;flex-direction:column;align-items:stretch;gap:4px;padding:22px 12px;margin:0;border:0;border-right:1px solid var(--line-soft);border-radius:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:30}
+  html.lay-noel .tn-btn{justify-content:flex-start;gap:12px;padding:12px 14px;font-size:15px;border-radius:12px;color:var(--muted)}
+  html.lay-noel .tn-btn svg{display:block!important;width:19px;height:19px}
+  html.lay-noel .tn-btn:hover{background:rgba(255,255,255,.03)}
+  html.lay-noel .tn-btn[aria-current="page"]{background:linear-gradient(90deg,rgba(217,74,74,.24),rgba(217,74,74,.04));color:var(--ink);box-shadow:inset 3px 0 0 #E04848}
+  html.lay-noel .tn-ind{display:none}
+  html.lay-noel .tn-btn .nav-count{margin-left:auto}
+  html.lay-noel body .shell{margin-left:248px!important;margin-right:28px!important;max-width:1180px}
+  html.lay-noel body.lb-open .shell{margin-right:262px!important}
+  html.lay-noel .lb{left:auto;right:12px}
+  html.lay-noel .foot{padding-left:248px}
+}
+@media (max-width:620px){ .adv-today{grid-template-columns:auto minmax(0,1fr)} .adv-gift{grid-column:1/-1;align-items:flex-start;text-align:left} .home-advent::before,.adv-panel::before{display:none} }
+@media (prefers-reduced-motion:reduce){ html.lay-noel .garland,.adv-today.ready .adv-day{animation:none} }
+.preview-tag{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:9px 16px;border-radius:999px;background:#7A1E26;color:#FFF3D6;font-size:13px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.preview-tag a{color:#F4DDA0;margin-left:8px}
+@media (max-width:1320px){ .preview-tag{bottom:calc(84px + env(safe-area-inset-bottom,0px))} }
+.season-countdown{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 20px;border-radius:var(--r-panel);border:1px solid rgba(230,190,98,.5);background:radial-gradient(ellipse at 50% 0%,rgba(230,190,98,.14),transparent 70%),color-mix(in srgb,var(--panel) 92%,transparent)}
+.season-countdown[hidden]{display:none}
+.sc-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--brass)}
+.sc-time{font-family:var(--display);font-weight:600;font-size:clamp(40px,9vw,72px);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sc-sub{font-size:13px;color:var(--muted);max-width:60ch}
+.season-countdown.now .sc-time{color:var(--brass);animation:scBlink 1s steps(2) infinite}
+@keyframes scBlink{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){ .season-countdown.now .sc-time{animation:none} }
+/* ---------- La Descente : piste de luge en 3D ---------- */
+.luge-stage{padding:14px}
+.luge-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0A1626;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.luge-wrap.running{cursor:none;box-shadow:0 0 0 2px rgba(233,196,106,.35)}
+#luge-canvas{display:block;width:100%}
+.luge-hud{position:absolute;left:12px;right:12px;top:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+.luge-hud > span{padding:6px 12px;border-radius:999px;background:rgba(4,10,20,.6);color:#FFF3D6;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.luge-hud .lh-mult{font-family:var(--display);font-weight:600;font-size:clamp(20px,4vw,30px);color:#C9D8E6}
+.luge-hud .lh-mult.up{color:#F4DDA0}
+.luge-wrap:not(.running) .luge-hud{visibility:hidden}
+.luge-touch{position:absolute;left:0;right:0;bottom:10px;display:none;justify-content:space-between;padding:0 10px;pointer-events:none}
+.luge-touch button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(4,10,20,.45);color:#fff;font-size:24px;font-weight:800;touch-action:none}
+@media (hover:none),(pointer:coarse){ .luge-wrap.running .luge-touch{display:flex} }
+.luge-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin:0}
+.luge-table div{padding:8px 10px;border-radius:10px;background:var(--panel-2);text-align:center}
+.luge-table dt{font-size:11px;color:var(--faint);font-weight:700}
+.luge-table dd{margin:2px 0 0;font-family:var(--display);font-weight:600;color:var(--brass)}
+.hchip.lost{opacity:.55}
+.luge-keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.luge-keys kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);font:700 12px/1.2 var(--font,inherit);color:var(--ink);text-align:center}
+.season-countdown.noel{border-color:rgba(224,72,72,.55);background:radial-gradient(ellipse at 50% 0%,rgba(224,72,72,.2),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(63,191,127,.14),transparent 70%),color-mix(in srgb,var(--panel) 92%,transparent)}
+.season-countdown.noel .sc-label{color:#F4DDA0}
 </style>
 </head>
 <body>
@@ -1203,6 +1323,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
       </ul>
       <h3>Jouer sainement</h3>
       <p>Carat est un simple divertissement. Les jeux d’argent réels peuvent créer une dépendance et sont interdits aux mineurs. Si vous ou un proche êtes concerné, en France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé). Restez respectueux dans le tchat : la triche ou l’exploitation de bugs peut entraîner la suppression du compte.</p>
+      <p class="muted-sm">Pour la modération, le site enregistre votre temps de jeu, vos parties, le type d’appareil utilisé et une empreinte chiffrée de votre connexion, qui permet de repérer les comptes multiples sans jamais conserver votre adresse IP.</p>
       <button type="button" class="btn btn-brass btn-cta intro-ok" data-intro-ok>J’ai compris, j’accepte</button>
     </div>
     <div class="intro-body" data-lang-block="en">
@@ -1219,6 +1340,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
       </ul>
       <h3>Play responsibly</h3>
       <p>Carat is just entertainment. Real-money gambling can be addictive and is not for minors. If you or someone close to you is affected, contact a local support service, for example GamCare on 0808 8020 133 in the UK or 1-800-GAMBLER in the US. Be respectful in the chat: cheating or exploiting bugs can lead to your account being deleted.</p>
+      <p class="muted-sm">For moderation, the site records your playing time, your games, the type of device you use and an encrypted fingerprint of your connection, which helps spot multiple accounts without ever storing your IP address.</p>
       <button type="button" class="btn btn-brass btn-cta intro-ok" data-intro-ok>I understand and accept</button>
     </div>
   </div>
@@ -1269,6 +1391,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
 
 <!-- ===== En-tête ===== -->
 <header class="topbar" id="topbar">
+  <div class="garland" aria-hidden="true"></div>
   <div class="topbar-in">
     <a class="brand" href="#salle" aria-label="Carat, accueil">
       <span class="brand-mark" id="brand-mark"></span>
@@ -1294,6 +1417,7 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
         <button type="button" id="me-fast">Mode rapide : désactivé</button>
         <button type="button" data-me-go="stats">Statistiques et compte</button>
         <button type="button" id="me-bg">Fond animé : activé</button>
+        <button type="button" id="me-inv" data-admin-only hidden>Mode invisible : désactivé</button>
         <button type="button" id="me-lang" data-noi18n></button>
         <button type="button" class="me-search" id="me-search">Rechercher une page ou un jeu</button>
         <p class="net" id="net-side" data-state="connecting"><span class="dot"></span><span class="net-text">Connexion au serveur…</span></p>
@@ -1332,6 +1456,15 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
         <div><p class="hh-kicker" id="hh-kicker">Bonsoir</p><h2 id="h-salle">Salle de jeux</h2><p class="hh-sub" id="home-hello">9 jeux, des duels entre joueurs et un loto tiré chaque soir.</p></div>
         <button class="btn btn-brass btn-cta" type="button" id="home-resume" hidden></button>
       </header>
+      <div class="season-countdown" id="season-countdown" hidden aria-live="off">
+        <span class="sc-label" id="sc-label">Nouvelle saison dans</span>
+        <span class="sc-time" id="sc-time" data-noi18n>00:00:00</span>
+        <span class="sc-sub" id="sc-sub"></span>
+      </div>
+      <div class="panel home-advent" id="home-advent" hidden>
+        <div class="panel-head"><h3 class="panel-title">Calendrier de l’Avent</h3><button class="link-more" type="button" onclick="go('avent')">Voir le calendrier →</button></div>
+        <div id="home-advent-today"></div>
+      </div>
       <div class="home-tiles" id="home-tiles"></div>
       <div class="panel season-banner" id="season-banner" hidden>
         <span class="sb-emblem" id="sb-emblem"></span>
@@ -1535,7 +1668,50 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
       <div id="hall-list" class="stack"></div>
     </section>
 
-    <!-- ===== Grattage ===== -->
+    <!-- ===== Calendrier de l'Avent ===== -->
+    <section class="view" id="view-avent" aria-labelledby="h-avent">
+      <header class="view-head">
+        <h2 id="h-avent">Calendrier de l’Avent</h2>
+        <p>Chaque jour, un nouveau défi, le même pour tous les joueurs. Réussissez-le pour ouvrir la case du jour et recevoir votre cadeau. Plus vous enchaînez les jours, plus les cadeaux grossissent, et les cases du 24 et du 25 décembre cachent une surprise.</p>
+      </header>
+      <div class="panel adv-panel" id="adv-today"></div>
+      <p class="muted-sm" id="adv-streak"></p>
+      <div class="panel"><h3 class="panel-title">Les cases de la saison</h3><div class="adv-grid" id="adv-grid"></div></div>
+    </section>
+
+    <!-- ===== La Descente ===== -->
+    <section class="view" id="view-descente" aria-labelledby="h-descente">
+      <header class="view-head">
+        <h2 id="h-descente">La Descente</h2>
+        <p>Jeu de saison. Dévalez la piste en luge et faites du slalom entre les sapins : plus vous tenez longtemps, plus le multiplicateur grimpe. Encaissez quand vous voulez, mais au premier sapin touché, la mise est perdue.</p>
+      </header>
+      <div class="game-grid">
+        <div class="panel luge-stage">
+          <div class="luge-wrap" id="luge-wrap">
+            <canvas id="luge-canvas" aria-label="Piste de luge"></canvas>
+            <div class="luge-hud" aria-live="off"><span class="lh-mult" id="luge-mult" data-noi18n>0,50×</span><span id="luge-gain" data-noi18n></span><span id="luge-time" data-noi18n></span></div>
+            <div class="luge-touch"><button type="button" data-steer="-1" aria-label="Gauche">◀</button><button type="button" data-steer="1" aria-label="Droite">▶</button></div>
+          </div>
+          <p class="result-line center" id="luge-msg"></p>
+          <div class="recent"><span class="muted-sm">Dernières descentes</span><div class="crash-history" id="luge-hist"></div></div>
+        </div>
+        <div class="panel stack">
+          <div class="field"><span>Mise</span><div data-bet="descente" data-min="1" data-value="10.00"></div></div>
+          <div class="field">
+            <label for="luge-auto">Encaissement automatique à</label>
+            <div class="suffix"><input id="luge-auto" class="input" type="number" inputmode="decimal" min="0" step="0.1" value="0"><span>×</span></div>
+            <small class="hint">Laissez 0 pour encaisser vous-même.</small>
+          </div>
+          <button class="btn btn-brass btn-lg" id="luge-go" type="button">Lancer la luge</button>
+          <button class="btn btn-go btn-lg" id="luge-cash" type="button" hidden>Encaisser</button>
+          <div class="luge-keys"><kbd>←</kbd><kbd>→</kbd> <span>pour tourner</span> · <kbd>Espace</kbd> <span>pour encaisser</span></div>
+          <p class="hint">Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint.</p>
+          <div><h3 class="panel-title">Multiplicateur selon le temps tenu</h3><dl class="luge-table" id="luge-table"></dl></div>
+        </div>
+      </div>
+    </section>
+
+<!-- ===== Grattage ===== -->
     <section class="view" id="view-grattage" aria-labelledby="h-grattage">
       <header class="view-head">
         <h2 id="h-grattage">Grattage</h2>
@@ -1934,12 +2110,17 @@ svg .d{fill:currentColor;stroke:none;opacity:.22}
         <h2 id="h-admin">Administration</h2>
         <p>Gérez les comptes des joueurs : solde, sanctions, objets et remises à zéro. Chaque action est vérifiée par le serveur, prévient le joueur concerné et s’inscrit dans le journal.</p>
       </header>
+      <div class="panel adm-server">
+        <div class="panel-head" style="margin:0"><h3 class="panel-title">Serveur</h3><div class="btn-row"><button class="btn btn-ghost adm-inv" type="button" id="adm-inv">Mode invisible : désactivé</button><button class="btn btn-ghost" type="button" data-adm-tool="server">Actualiser</button></div></div>
+        <dl class="adm-facts" id="adm-server"><div><dt>Chargement…</dt><dd>—</dd></div></dl>
+        <p class="hint" style="margin:0">En mode invisible, vous n’apparaissez plus dans la liste des joueurs connectés, le classement, l’activité des jeux ni les mises affichées. Les autres administrateurs vous voient toujours, et vos messages dans le tchat restent visibles.</p>
+      </div>
       <div class="adm-grid">
         <div class="stack">
           <div class="panel">
             <h3 class="panel-title">Joueurs</h3>
             <form class="adm-search" id="adm-search"><input class="input" id="adm-q" placeholder="Rechercher un pseudo" autocomplete="off" spellcheck="false"><button class="btn btn-brass" type="submit">Rechercher</button></form>
-            <div class="filters" style="margin:12px 0 8px"><button type="button" class="filter" data-adm-list="online">En ligne</button><button type="button" class="filter" data-adm-list="top">Plus gros soldes</button><button type="button" class="filter" data-adm-list="level">Plus hauts niveaux</button><button type="button" class="filter" data-adm-list="banned">Sanctionnés</button></div>
+            <div class="filters" style="margin:12px 0 8px"><button type="button" class="filter" data-adm-list="online">En ligne</button><button type="button" class="filter" data-adm-list="top">Plus gros soldes</button><button type="button" class="filter" data-adm-list="level">Plus hauts niveaux</button><button type="button" class="filter" data-adm-list="active">Plus actifs</button><button type="button" class="filter" data-adm-list="banned">Sanctionnés</button></div>
             <ul class="adm-list" id="adm-results"><li class="empty">Recherchez un joueur ou choisissez une liste.</li></ul>
           </div>
           <div class="panel stack">
@@ -2007,7 +2188,7 @@ const SERVER_URL = 'https://casino-server-7b6q.onrender.com';
 const START_BALANCE = 150;
 // Version du pass : quand elle change, le pass de tous les joueurs repart de zéro (même valeur dans saisons.js)
 const PASS_VERSION = 2;
-const PASS_THEMES = ['or_massif', 'banquise', 'magma'];
+const PASS_THEMES = ['or_massif', 'banquise', 'magma', 'feerie'];
 function resetPassState(st) { // XP, paliers récupérés et objets du pass ; l'argent déjà reçu reste acquis
   const titles = Array.isArray(st.passTitles) ? st.passTitles : [];
   st.xp = 0; st.xpDay = null; st.passClaimed = {}; st.passTitles = []; st.boostItems = {};
@@ -2020,6 +2201,16 @@ function resetPassState(st) { // XP, paliers récupérés et objets du pass ; l'
 }
 var SEASON_INFO = null; // saison en cours, envoyée par le serveur (copie gardée sur l'appareil)
 try { SEASON_INFO = JSON.parse(localStorage.getItem('emeraude_season') || 'null'); } catch {}
+/* Aperçu de la saison de Noël avant son lancement : ajouter ?apercu=noel à l'adresse du site.
+   Seul l'affichage change sur cet appareil : la partie, le serveur et les autres joueurs ne sont pas concernés. */
+const PREVIEW_NOEL = /[?&]apercu=noel\b/.test(location.search) && {
+  name: 'Noël enchanté', tagline: 'La neige tombe sur le club : un défi et un cadeau vous attendent chaque jour.', emblem: 'sapin', layout: 'noel', fx: 'snow', advent: true,
+  theme: { '--brass': '#E9C46A', '--brass-hi': '#F4DDA0', '--brass-ink': '#2A1A04', '--jade': '#3FBF7F', '--red': '#E04848', '--bg': '#06100C', '--felt': '#0B1711', '--panel': '#0F1D16', '--panel-2': '#15281E', '--line': '#24402F', '--line-soft': '#1A3024', '--glow': '#0F2A1C', '--glow-a': 'rgba(217,74,74,.08)', '--glow-b': 'rgba(63,191,127,.06)' },
+  artFilter: 'none', rules: { startBalance: 250, xpGames: { 'Descente': 2, 'Course': 1.5 }, gameBonus: { game: 'Descente', pct: 10, weekend: true }, clickMult: 1.25, boostPrice: 0.9, upgradePrice: 1 },
+  seasonGames: ['descente'], featured: 'descente'
+};
+const withPreview = info => !PREVIEW_NOEL ? info : { ...(info || { num: 1, startAt: Date.now(), hall: [] }), endAt: (info && info.endAt) || Date.now() + 30 * 86400000, config: (c => ({ ...c, ...PREVIEW_NOEL, rules: { ...PREVIEW_NOEL.rules, startBalance: (c.rules && c.rules.startBalance) || 150 } }))((info && info.config) || { prestigeLevel: 20, maxLevel: 50, pass: [] }) };
+if (PREVIEW_NOEL) SEASON_INFO = withPreview(SEASON_INFO);
 function seasonStartBalance() { return (SEASON_INFO && SEASON_INFO.config && SEASON_INFO.config.rules && SEASON_INFO.config.rules.startBalance) || START_BALANCE; }
 const GOAL_MIN_BET = 10; // mise minimale pour faire avancer les objectifs de jeux
 const COIN_PAYOUT = 1.95; // pile ou face : 2,5 % d'avantage maison
@@ -2189,6 +2380,8 @@ const Srv = {
     if (!res || !res.ok) {
       if (opts.hold) this.release();
       if (res && res.code === 'auth') { Cloud.active = false; Cloud.resume(); }
+      // partie déjà réglée par le serveur, ou réponse perdue en route : on reprend l'état réel du serveur
+      if (res && (res.code === 'nogame' || (res.code === 'timeout' && /^(mines|hilo|bj|scratch|coffre|taquin|tir|descente)_/.test(ev)))) { this.resync(ev); return null; }
       if (!opts.quiet) toast((res && res.msg) || 'Action refusée.', 'error');
       return null;
     }
@@ -2221,8 +2414,23 @@ const Srv = {
     if (S.coinSkin !== before.skin) Clicker.renderSkin();
     if (S.equippedBadge !== before.badge) renderUser();
     checkAchievements();
-    Goals.check(); Pass.badge(); Malus.render(); Boost.tick();
+    Goals.check(); Pass.badge(); Advent.badge(); Malus.render(); Boost.tick();
     markDirty();
+  },
+  /* Remet l'affichage d'un jeu d'accord avec le serveur (seulement le jeu concerné) */
+  async resync(ev) {
+    const game = String(ev || '').split('_')[0];
+    if (game === 'mines' && Mines.active) Mines.reset();
+    if (game === 'hilo' && Hilo.active) Hilo.reset();
+    if (game === 'bj' && BJ.active) BJ.reset();
+    if (game === 'scratch' && Scratch.card) Scratch.reset();
+    if (game === 'taquin') Taquin.queue = [];
+    if (game === 'coffre') Coffre.cur = [];
+    if (game === 'descente' && Sled.run) { Sled.run = null; Sled.lock(false); }
+    toast('Cette partie avait déjà été réglée par le serveur (connexion interrompue ou trop lente) : l’affichage est remis à jour.', 'info');
+    const res = await Net.request('sync', {}, 12000);
+    if (res && res.ok && res.st) this.apply(res.st);
+    Hilo.render(); BJ.render(); Mines.preview(); Coffre.render(); Taquin.render(); Tir.render();
   },
   hold() { this.holds++; },
   release(st) { // fin d'une animation : on affiche le résultat, puis ce qui a été mis de côté
@@ -2404,7 +2612,7 @@ const Cloud = {
   heritage: [],
   admin: false, blocked: false,
   adopt(res) {
-    this.token = res.token; this.username = res.username; this.guest = !!res.guest; this.admin = !!res.admin; this.blocked = false;
+    this.token = res.token; this.username = res.username; this.guest = !!res.guest; this.admin = !!res.admin; this.invisible = !!res.invisible; this.blocked = false;
     this.heritage = Array.isArray(res.heritage) ? res.heritage : [];
     store.set(KEYS.token, res.token); store.set(KEYS.tokenUser, res.username);
     this.active = true; this.replaced = false;
@@ -2454,7 +2662,7 @@ const Cloud = {
       }
       return false;
     }
-    this.active = true; this.replaced = false; this.admin = !!res.admin;
+    this.active = true; this.replaced = false; this.admin = !!res.admin; this.invisible = !!res.invisible;
     this.heritage = Array.isArray(res.heritage) ? res.heritage : [];
     const same = user && user.toLowerCase() === res.username.toLowerCase();
     startSession(res.username, res.state, !!res.guest, res); // la partie du serveur fait toujours foi
@@ -3327,7 +3535,7 @@ const Hilo = {
     this.busy = false;
     if (!res) return this.render();
     this.card = res.card; this.hist.push(res.card);
-    if (!res.ok || !res.streak) return this.finish(false);
+    if (!res.win) return this.finish(false);
     this.mult = res.mult; this.streak = res.streak;
     setResult($('#hilo-msg'), `Bien vu : ${this.streak} bonne${this.streak > 1 ? 's' : ''} réponse${this.streak > 1 ? 's' : ''} de suite.`, 'win');
     this.render();
@@ -3978,6 +4186,13 @@ ${glint(60, 28, .7)}${glint(282, 24, .5)}${glint(186, 120, .4, '#fff')}`,
   { light: '#A8CCFF', li: .3, defs: `<radialGradient id="lo-bl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><radialGradient id="lo-glass" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#9CC8FF" stop-opacity=".06"/><stop offset="1" stop-color="#CFE6FF" stop-opacity=".35"/></radialGradient><linearGradient id="lo-tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3A0"/><stop offset="1" stop-color="#D9A845"/></linearGradient>` });
 
   /* ---------- Grattage : la carte à moitié grattée ---------- */
+  A.descente = `<svg viewBox="0 0 320 150" aria-hidden="true"><defs><linearGradient id="a-sl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1A2A"/><stop offset="1" stop-color="#16324A"/></linearGradient></defs><rect width="320" height="150" fill="url(#a-sl-sky)"/>
+    <g fill="#fff" opacity=".7"><circle cx="30" cy="20" r="1.5"/><circle cx="90" cy="40" r="1.2"/><circle cx="160" cy="15" r="1.6"/><circle cx="240" cy="30" r="1.3"/><circle cx="290" cy="60" r="1.5"/><circle cx="60" cy="70" r="1"/></g>
+    <path d="M0 50 320 135V150H0z" fill="#EAF4FA"/>
+    ${[[230, 1.2], [270, .9], [40, .8]].map(([x, k]) => { const y = 50 + 85 * x / 320; return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-3" y="-10" width="6" height="10" fill="#5A3A22"/><path d="M-16-6h32L0-34zM-12-20h24L0-44z" fill="#1E6B45"/></g>`; }).join('')}
+    <g transform="translate(120 90) rotate(15)"><rect x="-24" y="-12" width="42" height="9" rx="2" fill="#C8323C"/><path d="M-26-1h44q10 0 8-10" fill="none" stroke="#E9C46A" stroke-width="3"/><circle cx="-6" cy="-20" r="8" fill="#2B4A6B"/><path d="M-13-26h14l-5-12z" fill="#E04848"/><circle cx="-4" cy="-38" r="3" fill="#fff"/></g>
+    <text x="300" y="38" text-anchor="end" font-family="Unbounded, Archivo, sans-serif" font-weight="600" font-size="26" fill="#E9C46A">3,42×</text></svg>`;
+
   A.grattage = scene('gr', '#163024', '#08130D', `
 ${shadow('gr', 160, 140, 90, 7)}
 <g transform="translate(92 14) rotate(-5)"><rect x="4" y="6" width="140" height="120" rx="12" fill="#000" opacity=".4"/><rect width="140" height="120" rx="12" fill="url(#gr-card)" stroke="url(#gr-au)" stroke-width="2.5"/>
@@ -4180,12 +4395,13 @@ const MAX_LEVEL = 50;
 const levelCost = L => { const k = L - 1; return 150 + 40 * k + 3 * k * k; }; // XP pour passer du niveau L au niveau L + 1
 const xpForLevel = L => { if (L <= 1) return 0; const n = L - 1; return 150 * n + 20 * n * (n - 1) + (n - 1) * n * (2 * n - 1) / 2; };
 // XP d'une partie selon le jeu : les jeux très courts (une bille, un lancer) rapportent moins qu'une vraie manche
-const XP_WEIGHT = { 'Plinko': 0.3, 'Pile ou face': 0.5, 'Machine à sous': 0.6, 'Roue de la fortune': 0.7, 'Grattage': 0.8, 'Mines': 1, 'Hilo': 1, 'Duel': 1, 'Blackjack': 1.2, 'Aviateur': 1.5, 'Course': 1.5 };
+const XP_WEIGHT = { 'Descente': 1.2, 'Plinko': 0.3, 'Pile ou face': 0.5, 'Machine à sous': 0.6, 'Roue de la fortune': 0.7, 'Grattage': 0.8, 'Mines': 1, 'Hilo': 1, 'Duel': 1, 'Blackjack': 1.2, 'Aviateur': 1.5, 'Course': 1.5 };
 const XP_DAILY_CAP = 4000;     // XP des parties par jour à taux plein, ensuite réduite
 const XP_OVER_CAP = 0.25;      // au-delà du plafond, l'XP des parties est divisée par 4
 const XP_DAILY_MAX = 6000;     // et elle s'arrête à 6 000 XP de parties par jour (les objectifs comptent toujours)
 const XP_GOAL = 250, XP_DAILY_GOAL = 400, XP_TICKET = 10;
 const EMBLEMS = {
+  sapin: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l7 10h-4l8 10h-5l9 12H9l9-12h-5l8-10h-4z" fill="#2F7F56" stroke="#0F3A24" stroke-width="1.2" stroke-linejoin="round"/><rect x="21" y="36" width="6" height="7" fill="#6B4226"/><path d="M24 1.5l1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.4-2.6 1.4.5-3-2.2-2 3-.4z" fill="var(--brass)"/><circle cx="19" cy="22" r="1.8" fill="#E04848"/><circle cx="29" cy="28" r="1.8" fill="var(--brass)"/><circle cx="22" cy="32" r="1.8" fill="#E04848"/><circle cx="27" cy="17" r="1.6" fill="#8FD8E8"/></svg>',
   couronne: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 5 14l11 9 8-14 8 14 11-9-3 20z" fill="var(--brass)" stroke="#5A3E0C" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="35" width="32" height="5" rx="1.5" fill="var(--brass)" stroke="#5A3E0C" stroke-width="1.5"/><circle cx="24" cy="25" r="2.5" fill="#C81E38"/></svg>',
   flocon: '<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="var(--brass)" stroke-width="2.4" stroke-linecap="round"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M24 4l-4 4m4-4 4 4M24 44l-4-4m4 4 4-4M6.7 14l1.4 5.5M6.7 14l5.5-1.4M41.3 34l-1.4-5.5M41.3 34l-5.5 1.4M6.7 34l5.5 1.4M6.7 34l1.4-5.5M41.3 14l-5.5-1.4M41.3 14l-1.4 5.5"/></svg>',
   flamme: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c3 9 13 13 13 25a13 13 0 0 1-26 0c0-7 4-10 6-14 1 5 4 7 4 7 0-7 1-12 3-18z" fill="var(--brass)" stroke="#5A1E0C" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 26c2 4 6 6 6 10a6 6 0 0 1-12 0c0-3 3-5 6-10z" fill="#FFE2A8"/></svg>',
@@ -4203,8 +4419,9 @@ const Season = {
     if (!info || !info.num) return;
     const prev = SEASON_INFO && SEASON_INFO.num;
     if (info.serverNow) Net.offset = Net.offset || (info.serverNow - Date.now());
-    SEASON_INFO = info;
     store.set(KEYS.season2, JSON.stringify(info));
+    SEASON_INFO = info = withPreview(info);
+    if (prev && info.num < prev) { location.reload(); return; } // relance d'une saison : simple rechargement
     if (changed || (prev && prev !== info.num)) {
       toast(`La saison ${prev || ''} est terminée. Bienvenue dans la saison ${info.num} : ${info.config.name}. Vos titres d’Héritage sont conservés.`, 'success');
       setTimeout(() => location.reload(), 3500);
@@ -4361,7 +4578,9 @@ const Pass = {
   }
 };
 
+function applySeasonLayout() { const c = SEASON_INFO && SEASON_INFO.config; document.documentElement.classList.toggle('lay-noel', !!(c && c.layout === 'noel')); }
 function renderSeasonUI() {
+  applySeasonLayout();
   const c = Season.cfg(), box = $('#season-banner');
   XP.render(); Pass.badge();
   if (!box) return;
@@ -4469,7 +4688,7 @@ const Jump = {
   list() {
     const hubName = id => { const h = hubOf(id); return h.id === 'profil' ? 'Profil' : h.label; };
     const extra = { pass: 'xp niveau récompenses saison', objectifs: 'missions défis', pantheon: 'classement saisons héritage titres', boutique: 'thèmes titres boosts handicaps', social: 'tchat transferts envoyer argent', stats: 'statistiques compte mot de passe historique', clicker: 'diamant cliquer revenus', jeux: 'tous les jeux casino' };
-    return VIEWS.filter(v => !['arcade', 'secours'].includes(v.id) && (v.id !== 'admin' || Cloud.admin) && !(LOBBY.find(g => g.id === v.id && g.seasonal) && !Season.has(v.id)))
+    return VIEWS.filter(v => !['arcade', 'secours'].includes(v.id) && (v.id !== 'admin' || Cloud.admin) && !(v.id === 'avent' && !Advent.active()) && !(LOBBY.find(g => g.id === v.id && g.seasonal) && !Season.has(v.id)))
       .map(v => ({ id: v.id, label: v.label, where: v.id === 'salle' ? 'Tableau de bord' : hubName(v.id), icon: v.icon, keys: `${v.label} ${hubName(v.id)} ${extra[v.id] || ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') }));
   },
   open() {
@@ -4505,9 +4724,33 @@ const Jump = {
   }
 };
 
+/* ---------- Compte à rebours de fin de saison, sur l'accueil (dernières 24 heures) ---------- */
+const Countdown = {
+  tick() {
+    const box = $('#season-countdown'); if (!box) return;
+    const left = SEASON_INFO ? Season.timeLeft() : Infinity;
+    box.hidden = !(left < 24 * 3600000) || !!PREVIEW_NOEL;
+    if (box.hidden) return;
+    const t = Math.max(0, Math.floor(left / 1000)), p = n => String(n).padStart(2, '0');
+    const nx = SEASON_INFO.next || {}, noel = nx.layout === 'noel', hm = new Date(SEASON_INFO.endAt).toLocaleTimeString(LOC, { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
+    $('#sc-time').textContent = `${p(Math.floor(t / 3600))}:${p(Math.floor(t / 60) % 60)}:${p(t % 60)}`;
+    box.classList.toggle('now', t === 0);
+    box.classList.toggle('noel', noel);
+    $('#sc-label').textContent = t === 0 ? L('Changement de saison en cours…', 'Season change in progress…')
+      : noel ? L(`Lancement de la saison ${nx.name || 'de Noël'} dans`, `${I18N.tr ? (I18N.tr(nx.name) || nx.name) : nx.name} season starts in`) : L('Nouvelle saison dans', 'New season in');
+    $('#sc-sub').textContent = t === 0 ? L('Le site va se recharger dans un instant.', 'The site will reload in a moment.')
+      : SEASON_INFO.relaunch ? L(`À ${hm} (heure de Paris), la neige tombe sur le club : nouveau design, calendrier de l’Avent et La Descente en luge. Tout le monde repart de zéro au même moment.`,
+                                 `At ${hm} (Paris time), snow falls on the club: new design, Advent calendar and The Sled Run. Everyone starts from zero at the same moment.`)
+      : L(`La saison ${Season.num()} se termine à ${hm} (heure de Paris) : classement final, titres d’Héritage, puis remise à zéro.`,
+          `Season ${Season.num()} ends at ${hm} (Paris time): final ranking, Legacy titles, then a reset.`);
+  },
+  init() { this.tick(); setInterval(() => this.tick(), 1000); }
+};
+
 /* ---------- Accueil : tableau de bord ---------- */
 function renderHome() {
   if (!$('#home-tiles')) return;
+  Advent.render();
   const h = new Date().getHours();
   $('#h-salle').textContent = 'Salle de jeux';
   $('#hh-kicker').textContent = `${h < 6 || h >= 18 ? 'Bonsoir' : 'Bonjour'}${user ? `, ${user}` : ''}`;
@@ -4590,10 +4833,18 @@ const BgFx = {
       ctx.globalAlpha = a; ctx.fillStyle = this.gold;
       ctx.beginPath(); ctx.arc(d.x * w - this.px * 10, d.y * h, d.sz, 0, Math.PI * 2); ctx.fill();
     }
-    for (let i = 0; i < this.notes.length; i++) { // billets qui tombent en tournoyant
+    const snow = document.documentElement.classList.contains('lay-noel');
+    for (let i = 0; i < this.notes.length; i++) { // billets qui tombent en tournoyant (neige pendant la saison de Noël)
       const n = this.notes[i];
-      n.y += n.vy * dt; n.rot += n.vr * dt; n.flip += n.vf * dt;
+      n.y += n.vy * dt * (snow ? 0.7 : 1); n.rot += n.vr * dt; n.flip += n.vf * dt;
       if (n.y > h + 40) { this.notes[i] = this.note(false); continue; }
+      if (snow) {
+        const sx = n.x + Math.sin(t * 0.0008 + n.ph) * n.sway * 1.4 - this.px * 30 * n.depth, r = 1 + n.depth * 2.6;
+        ctx.globalAlpha = 0.25 + n.depth * 0.5; ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(sx, n.y, r, 0, Math.PI * 2); ctx.fill();
+        if (n.depth > 0.75) { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; ctx.globalAlpha *= 0.6; ctx.beginPath(); for (let k = 0; k < 3; k++) { const a = n.rot + k * Math.PI / 3; ctx.moveTo(sx - Math.cos(a) * r * 2.6, n.y - Math.sin(a) * r * 2.6); ctx.lineTo(sx + Math.cos(a) * r * 2.6, n.y + Math.sin(a) * r * 2.6); } ctx.stroke(); }
+        continue;
+      }
       const x = n.x + Math.sin(t * 0.0009 + n.ph) * n.sway - this.px * 30 * n.depth;
       const fx = Math.cos(n.flip); // le billet se retourne : on le voit de face puis par la tranche
       ctx.save();
@@ -4931,8 +5182,8 @@ const Taquin = {
       const res = await Net.request('taquin_move', { tile }, 10000);
       if (!res.ok) { // désaccord avec le serveur : on reprend sa version
         this.queue = [];
-        toast(res.msg || 'Mouvement refusé.', 'error');
-        if (Net.ready()) Cloud.resume();
+        if (res.code === 'nogame' || res.code === 'timeout') Srv.resync('taquin_move');
+        else { toast(res.msg || 'Mouvement refusé.', 'error'); Srv.resync('taquin_move'); }
         break;
       }
       if (res.done) { this.queue = []; Srv.apply(res.st); this.finish(res); }
@@ -4977,7 +5228,98 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `Salle de jeux ⇒ Game room
+const I18N_DICT = `Acheter 5 améliorations du clicker ⇒ Buy 5 clicker upgrades
+Atelier du Père Noël ⇒ Santa’s workshop
+Boules de Noël ⇒ Christmas baubles
+Cadeau ⇒ Gift
+Calendrier de l’Avent ⇒ Advent calendar
+Case ouverte ⇒ Box opened
+Champion de luge ⇒ Sled champion
+Chaque jour, un nouveau défi, le même pour tous les joueurs. Réussissez-le pour ouvrir la case du jour et recevoir votre cadeau. Plus vous enchaînez les jours, plus les cadeaux grossissent, et les cases du 24 et du 25 décembre cachent une surprise. ⇒ Every day brings a new challenge, the same for every player. Complete it to open the day’s box and receive your gift. The more days in a row you complete, the bigger the gifts, and the boxes for December 24 and 25 hide a surprise.
+Cliquer 1 000 fois sur le diamant ⇒ Click the diamond 1,000 times
+Coffre à jouets ⇒ Toy chest
+Connectez-vous pour ouvrir les cases. ⇒ Sign in to open the boxes.
+Course de rennes ⇒ Reindeer race
+Croupier en pull ⇒ Dealer in a jumper
+Dernières descentes ⇒ Latest runs
+Défi du jour ⇒ Today’s challenge
+ESPRIT DE NOËL ⇒ CHRISTMAS SPIRIT
+FLOCON ⇒ SNOWFLAKE
+Flair de renne ⇒ Reindeer instinct
+Féerie ⇒ Wonderland
+Gagner 2 500 $ de bénéfice aux jeux ⇒ Make $2,500 profit from games
+Gagner 4 mains de blackjack ⇒ Win 4 blackjack hands
+Grand train ⇒ High living
+Hotte bien remplie ⇒ Full sack
+Il mène l’attelage. ⇒ Leads the sleigh team.
+Jouer 25 parties (mise de 10 $ ou plus) ⇒ Play 25 games (bet of $10 or more)
+Jouets neufs ⇒ New toys
+LUTIN ⇒ ELF
+La Descente ⇒ The Sled Run
+La neige tombe sur le club : un défi et un cadeau vous attendent chaque jour. ⇒ Snow is falling on the club: a challenge and a gift await you every day.
+Le calendrier n’est ouvert que pendant la saison de Noël. ⇒ The calendar is only open during the Christmas season.
+Les cases de la saison ⇒ This season’s boxes
+Lutin ⇒ Elf
+Lâcher 40 billes au Plinko ⇒ Drop 40 balls in Plinko
+Mains chaudes ⇒ Hot hands
+Mine de cadeaux ⇒ Gift mine
+Miser 5 000 $ au total ⇒ Bet $5,000 in total
+Noël enchanté ⇒ Enchanted Christmas
+Ouvrir 2 coffres-forts ⇒ Open 2 safes
+Ouvrir la case ⇒ Open the box
+Parier sur 6 courses de chevaux ⇒ Bet on 6 horse races
+Piste de luge ⇒ Sled slope
+Puzzle sous le sapin ⇒ Puzzle under the tree
+PÈRE NOËL ⇒ SANTA
+RENNE ⇒ REINDEER
+Renne en chef ⇒ Lead reindeer
+Récompense Prestige de la saison Noël enchanté. ⇒ Prestige reward from the Enchanted Christmas season.
+Résoudre 2 taquins ⇒ Solve 2 slide puzzles
+Réussir 12 prédictions au Hilo ⇒ Make 12 correct guesses in Hilo
+Réussissez les défis plusieurs jours de suite pour faire grossir les cadeaux. ⇒ Complete the challenges several days in a row to make the gifts grow.
+Thème « Féerie » ⇒ “Wonderland” theme
+Tir aux boules de neige ⇒ Snowball shooting
+Titre « Flocon » ⇒ “Snowflake” title
+Titre « Père Noël » ⇒ “Santa” title
+Toucher 15 cibles au Tir de précision ⇒ Hit 15 targets in Target shooting
+Toujours dans les bons coups. ⇒ Always in on the action.
+Tournée des tables ⇒ Table tour
+Traîneau volant ⇒ Flying sleigh
+Trouver 20 diamants aux Mines ⇒ Find 20 diamonds in Mines
+Voir le calendrier → ⇒ See the calendar →
+janv. ⇒ Jan
+Encaisser 3 descentes à 2× ou plus ⇒ Cash out 3 sled runs at 2× or more
+Slalom des sapins ⇒ Tree slalom
+Tenir 30 secondes sur la piste de La Descente ⇒ Last 30 seconds on The Sled Run track
+Jeu de saison : slalom en luge entre les sapins, plus vous tenez, plus vous gagnez, jusqu’à ×50. ⇒ Seasonal game: sled slalom between the trees, the longer you last, the more you win, up to ×50.
+Jeu de saison. Dévalez la piste en luge et faites du slalom entre les sapins : plus vous tenez longtemps, plus le multiplicateur grimpe. Encaissez quand vous voulez, mais au premier sapin touché, la mise est perdue. ⇒ Seasonal game. Race down the slope on a sled and slalom between the trees: the longer you last, the higher the multiplier climbs. Cash out whenever you like, but hit a single tree and the bet is lost.
+Lancer la luge ⇒ Launch the sled
+Laissez 0 pour encaisser vous-même. ⇒ Leave 0 to cash out yourself.
+pour tourner ⇒ to steer
+pour encaisser ⇒ to cash out
+Espace ⇒ Space
+Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint. ⇒ On a phone: put your finger on the left or right of the slope. The slope speeds up and the trees get closer over time. Maximum bet: $10,000. Leaving the page during a run cashes out at the multiplier reached.
+Multiplicateur selon le temps tenu ⇒ Multiplier by time survived
+Gauche ⇒ Left
+Droite ⇒ Right
+Nouvelle saison dans ⇒ New season in
+Descente interrompue (page fermée) : mise perdue. ⇒ Sled run interrupted (page closed): bet lost.
+Aucune descente en cours. ⇒ No sled run in progress.
+Cette descente est déjà terminée. ⇒ This sled run is already over.
+La Descente n’est pas disponible cette saison. ⇒ The Sled Run is not available this season.
+Le calendrier de l’Avent n’est pas ouvert. ⇒ The Advent calendar is not open.
+La case du jour est déjà ouverte. ⇒ Today’s box is already open.
+Le défi du jour n’est pas encore réussi. ⇒ Today’s challenge is not complete yet.
+Serveur ⇒ Server
+Invisible ⇒ Invisible
+Invisible pour les joueurs ⇒ Invisible to players
+En mode invisible, vous n’apparaissez plus dans la liste des joueurs connectés, le classement, l’activité des jeux ni les mises affichées. Les autres administrateurs vous voient toujours, et vos messages dans le tchat restent visibles. ⇒ In invisible mode, you no longer appear in the list of online players, the ranking, the game activity or the displayed bets. Other administrators can still see you, and your chat messages stay visible.
+Mode invisible ⇒ Invisible mode
+Salle de jeux ⇒ Game room
+Plus actifs ⇒ Most active
+Pour la modération, le site enregistre votre temps de jeu, vos parties, le type d’appareil utilisé et une empreinte chiffrée de votre connexion, qui permet de repérer les comptes multiples sans jamais conserver votre adresse IP. ⇒ For moderation, the site records your playing time, your games, the type of device you use and an encrypted fingerprint of your connection, which helps spot multiple accounts without ever storing your IP address.
+Cette partie avait déjà été réglée par le serveur (connexion interrompue ou trop lente) : l’affichage est remis à jour. ⇒ This game had already been settled by the server (connection interrupted or too slow): the display has been refreshed.
+Le serveur ne répond pas, réessayez. ⇒ The server isn’t responding, try again.
 La course est lancée ⇒ The race is on
 Entrer chez Carat ⇒ Enter Carat
 Aucun défi ouvert pour l’instant. Lancez le vôtre ⇒ No open challenges yet. Start your own
@@ -6032,6 +6374,7 @@ const FR_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juill
 const frDate = s => { const m = String(s).match(/^(\d{1,2}) ([a-zéû]+)(?: (\d{4}))? à (\d{1,2}:\d{2})$/); if (!m || FR_MONTHS.indexOf(m[2]) < 0) return s; const d = new Date(Number(m[3] || new Date().getFullYear()), FR_MONTHS.indexOf(m[2]), Number(m[1])); return `${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} at ${m[4]}`; };
 const frItem = s => String(s).replace(/^titre d’Héritage /, 'Legacy title ').replace(/^titre /, 'title ').replace(/^thème /, 'theme ').replace(/^gemme /, 'gem ');
 const I18N_PATTERNS = t => [
+  [/^Niveau (\d+) · (\d+) parties? · connecté depuis (.+?)( · (\d+) appareils)?$/, (m, l, g, d, x, n) => `Level ${l} · ${g} ${pl(g, 'game', 'games')} · online for ${enDur(d)}${n ? ` · ${n} devices` : ''}`],
   [/^Bonjour, (.+)$/, 'Good morning, $1'], [/^Bonsoir, (.+)$/, 'Good evening, $1'],
   [/^Bon retour, (.+)\. Vous êtes administrateur\.$/, 'Welcome back, $1. You are an administrator.'],
   [/^Compte créé : (.+) ont été crédités\.$/, 'Account created: $1 credited.'],
@@ -6412,7 +6755,7 @@ const TopHour = {
 /* ---------- Grosses victoires (tous les joueurs) ---------- */
 const GAME_AT = {
   'Aviateur': 'à l’Aviateur', 'Machine à sous': 'à la machine à sous', 'Course': 'à la course de chevaux', 'Plinko': 'au Plinko',
-  'Mines': 'aux Mines', 'Blackjack': 'au blackjack', 'Hilo': 'au Hilo', 'Roue de la fortune': 'à la roue de la fortune', 'Pile ou face': 'à pile ou face', 'Grattage': 'au Grattage', 'Duel': 'en duel'
+  'Mines': 'aux Mines', 'Blackjack': 'au blackjack', 'Hilo': 'au Hilo', 'Roue de la fortune': 'à la roue de la fortune', 'Pile ou face': 'à pile ou face', 'Grattage': 'au Grattage', 'Duel': 'en duel', 'Descente': 'à la Descente'
 };
 const gameAt = g => GAME_AT[g] || `à ${g}`;
 const BigWins = {
@@ -6438,6 +6781,503 @@ const BigWins = {
 };
 
 /* ---------- Salle de jeux ---------- */
+const Luge = (() => {
+  const HZ = 60;                       // pas de simulation : 60 par seconde
+  const EDGE = 0.9;                    // bords de la piste (de -0,9 à 0,9)
+  const ACC = 0.0042, DAMP = 0.86;     // direction : accélération et frottement
+  const HIT = 0.13;                    // distance de choc entre la luge et un sapin
+  const AHEAD = 110;                   // la piste est préparée 110 m devant la luge
+  const MAX_MULT = 50;                 // arrivée : ×50
+  const MAX_BET = 10000;
+
+  function rng(seed) { // mulberry32 : entiers uniquement
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const speed = tick => Math.min(16 + 0.6 * (tick / HZ), 48);              // mètres par seconde
+  const multAt = tick => { const t = tick / HZ; return Math.min(MAX_MULT, Math.floor((0.5 + 0.04 * t + 0.0015 * t * t) * 100) / 100); };
+  let FINISH = 0; while (multAt(FINISH) < MAX_MULT) FINISH += HZ / 4;      // tick de l'arrivée (environ 2 min 45)
+  while (FINISH > 0 && multAt(FINISH - 1) >= MAX_MULT) FINISH--;
+
+  function create(seed) {
+    const r = rng(seed);
+    const s = { tick: 0, x: 0, vx: 0, z: 0, crashed: false, hitTree: null, rows: [], nextZ: 28, k: 0, c: 0 };
+    function spawn() {
+      while (s.nextZ < s.z + AHEAD) {
+        const d = Math.min(1, s.k / 80);                                  // difficulté de 0 à 1
+        const w = 0.62 - 0.34 * d;                                         // couloir toujours libre
+        const gap = 10 - 3.5 * d;                                            // mètres jusqu'à la rangée suivante
+        const secs = gap / speed(s.tick + (s.nextZ - s.z) / speed(s.tick) * HZ);
+        const shift = Math.min(0.55, 1.1 * secs);
+        s.c += (r() * 2 - 1) * shift;
+        const lo = -EDGE + w / 2, hi = EDGE - w / 2;
+        if (s.c < lo) s.c = lo; if (s.c > hi) s.c = hi;
+        const n = 3 + Math.floor(d * 4) + (r() < 0.4 ? 1 : 0), trees = [];
+        for (let i = 0; i < n; i++) {
+          for (let tries = 0; tries < 8; tries++) {
+            const x = (r() * 2 - 1) * 1.02;
+            const tz = s.nextZ + (r() * 2 - 1) * 1.5;
+            if (x > s.c - w / 2 - HIT && x < s.c + w / 2 + HIT) continue;  // jamais dans le couloir
+            trees.push({ x, z: tz, h: 0.8 + r() * 0.5 });
+            break;
+          }
+        }
+        s.rows.push({ z: s.nextZ, c: s.c, w, trees });
+        s.nextZ += gap; s.k++;
+      }
+    }
+    function step(input) { // input : -1 gauche, 0 tout droit, 1 droite
+      if (s.crashed) return;
+      s.vx = s.vx * DAMP + input * ACC;
+      s.x += s.vx;
+      if (s.x > EDGE) { s.x = EDGE; s.vx = 0; }
+      if (s.x < -EDGE) { s.x = -EDGE; s.vx = 0; }
+      const z0 = s.z;
+      s.z += speed(s.tick) / HZ;
+      s.tick++;
+      spawn();
+      for (const row of s.rows) {
+        if (row.z - 3 > s.z) break;
+        for (const t of row.trees) {
+          if (t.z > z0 && t.z <= s.z) {
+            const dx = s.x - t.x;
+            if (dx < HIT && dx > -HIT) { s.crashed = true; s.hitTree = t; return; }
+          }
+        }
+      }
+      while (s.rows.length && s.rows[0].z < s.z - 12) s.rows.shift();
+    }
+    spawn();
+    s.step = step;
+    return s;
+  }
+
+  /* Rejoue une descente : inputs = [[tick, -1|0|1], ...] triés par tick */
+  function replay(seed, inputs, ticks) {
+    const s = create(seed);
+    let i = 0, cur = 0;
+    const list = Array.isArray(inputs) ? inputs : [];
+    while (s.tick < ticks && !s.crashed) {
+      while (i < list.length && Array.isArray(list[i]) && Number(list[i][0]) <= s.tick) { const v = Number(list[i][1]); cur = v > 0 ? 1 : v < 0 ? -1 : 0; i++; }
+      s.step(cur);
+    }
+    return { crashed: s.crashed, tick: s.tick };
+  }
+
+  return { HZ, EDGE, HIT, MAX_MULT, MAX_BET, FINISH, speed, multAt, create, replay };
+})();
+
+/* ---------- Calendrier de l'Avent (saison de Noël) : un défi par jour, compté et récompensé par le serveur ---------- */
+const ADVENT_POOL = [ // même liste que regles.js sur le serveur
+  { id: 'a_games', title: 'Tournée des tables', desc: 'Jouer 25 parties (mise de 10 $ ou plus)', key: 'games', goal: 25 },
+  { id: 'a_wins', title: 'Mains chaudes', desc: 'Gagner 10 parties', key: 'wins', goal: 10 },
+  { id: 'a_profit', title: 'Hotte bien remplie', desc: 'Gagner 2 500 $ de bénéfice aux jeux', key: 'profit', goal: 2500, fmt: 'money' },
+  { id: 'a_wager', title: 'Grand train', desc: 'Miser 5 000 $ au total', key: 'wager', goal: 5000, fmt: 'money' },
+  { id: 'a_clicks', title: 'Atelier du Père Noël', desc: 'Cliquer 1 000 fois sur le diamant', key: 'clicks', goal: 1000 },
+  { id: 'a_upgrades', title: 'Jouets neufs', desc: 'Acheter 5 améliorations du clicker', key: 'upgrades', goal: 5 },
+  { id: 'a_crash', title: 'Traîneau volant', desc: 'Encaisser 3 fois à 2× ou plus à l’Aviateur', key: 'crash2', goal: 3 },
+  { id: 'a_gems', title: 'Mine de cadeaux', desc: 'Trouver 20 diamants aux Mines', key: 'gems', goal: 20 },
+  { id: 'a_bj', title: 'Croupier en pull', desc: 'Gagner 4 mains de blackjack', key: 'bjwins', goal: 4 },
+  { id: 'a_plinko', title: 'Boules de Noël', desc: 'Lâcher 40 billes au Plinko', key: 'plinko', goal: 40 },
+  { id: 'a_hilo', title: 'Flair de renne', desc: 'Réussir 12 prédictions au Hilo', key: 'hilo', goal: 12 },
+  { id: 'a_race', title: 'Course de rennes', desc: 'Parier sur 6 courses de chevaux', key: 'races', goal: 6 },
+  { id: 'a_tir', title: 'Tir aux boules de neige', desc: 'Toucher 15 cibles au Tir de précision', key: 'tirhits', goal: 15 },
+  { id: 'a_coffre', title: 'Coffre à jouets', desc: 'Ouvrir 2 coffres-forts', key: 'coffre', goal: 2 },
+  { id: 'a_taquin', title: 'Puzzle sous le sapin', desc: 'Résoudre 2 taquins', key: 'taquin', goal: 2 },
+  { id: 'a_sled', title: 'Champion de luge', desc: 'Tenir 30 secondes sur la piste de La Descente', key: 'sled30', goal: 1 },
+  { id: 'a_sled2', title: 'Slalom des sapins', desc: 'Encaisser 3 descentes à 2× ou plus', key: 'sled2', goal: 3 }
+];
+const ADVENT_BASE = 1500, ADVENT_XP = 300;
+const Advent = {
+  readyN: 0, wasReady: false, busy: false,
+  active() { const c = Season.cfg(); return !!(c && c.advent); },
+  days() { // tous les jours de la saison, à l'heure de Paris
+    if (!SEASON_INFO) return [];
+    const fmt = t => new Date(t).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' });
+    const out = [], end = fmt(SEASON_INFO.endAt - 1000);
+    for (let t = SEASON_INFO.startAt; out.length < 40; t += 86400000) { const d = fmt(t); if (!out.includes(d)) out.push(d); if (d === end) break; }
+    return out;
+  },
+  pick(day) { return ADVENT_POOL[dayHash('avent:' + day) % ADVENT_POOL.length]; },
+  st() { // copie envoyée par le serveur ; la progression repart de zéro chaque jour
+    const day = parisDay(), a = S.advent && typeof S.advent === 'object' ? S.advent : { day, prog: 0, done: {}, streak: 0, last: '' };
+    return a.day === day ? a : { ...a, day, prog: 0 };
+  },
+  special(day) { return day.endsWith('-12-24') ? 24 : day.endsWith('-12-25') ? 25 : 0; },
+  reward(day) {
+    const a = this.st(), yest = new Date(Date.parse(day + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+    const streak = a.last === yest ? a.streak + 1 : 1, sp = this.special(day);
+    return { streak, money: r2(ADVENT_BASE * Math.min(3, 1 + 0.2 * (streak - 1)) * (sp ? 3 : 1)), boost: sp === 24 ? 10 : sp === 25 ? 50 : 0, title: sp === 25 ? 'ESPRIT DE NOËL' : '' };
+  },
+  ready() { if (!user || !this.active()) return false; const a = this.st(); return !(a.done || {})[a.day] && a.prog >= this.pick(a.day).goal; },
+  async claim() {
+    if (this.busy || !this.ready()) return;
+    this.busy = true;
+    const res = await Srv.act('advent_claim');
+    this.busy = false;
+    if (!res) return;
+    toast(L(`Case du ${Number(res.day.slice(8))} ouverte : +${money(res.money)}${res.boost ? `, un boost ×${res.boost} en réserve` : ''}${res.title ? ` et le titre ${res.title}` : ''} !`,
+            `Box ${Number(res.day.slice(8))} opened: +${money(res.money)}${res.boost ? `, a ×${res.boost} boost in reserve` : ''}${res.title ? ` and the ${res.title} title` : ''}!`), 'success');
+    celebrate(); this.badge(); this.render(); if (typeof renderShop === 'function') renderShop();
+  },
+  badge() {
+    const ok = this.ready();
+    if (ok && !this.wasReady && user) toast(L(`Défi de Noël réussi : ${this.pick(parisDay()).title}. Ouvrez la case du jour pour récupérer votre cadeau.`, `Christmas challenge complete: ${I18N.tr ? (I18N.tr(this.pick(parisDay()).title) || this.pick(parisDay()).title) : this.pick(parisDay()).title}. Open today’s box to collect your gift.`), 'success');
+    this.wasReady = ok; this.readyN = ok ? 1 : 0;
+    $$('[data-count="avent"]').forEach(el => { el.textContent = this.readyN || ''; el.hidden = !this.readyN; });
+    if (typeof hubCounts === 'function') hubCounts();
+    if (currentView === 'avent' || currentView === 'salle') this.render();
+  },
+  fmt(g, v) { return g.fmt === 'money' ? money(v) : NUM.format(v).replace(/[.,]00$/, ''); },
+  today() { // bloc du défi du jour (page du calendrier et accueil)
+    if (!user) return `<p class="muted-sm">${L('Connectez-vous pour ouvrir les cases.', 'Sign in to open the boxes.')}</p>`;
+    const a = this.st(), g = this.pick(a.day), done = (a.done || {})[a.day], ok = a.prog >= g.goal, r = this.reward(a.day);
+    const pct = Math.min(100, (a.prog / g.goal) * 100);
+    return `<div class="adv-today${done ? ' done' : ok ? ' ready' : ''}">
+      <span class="adv-day">${Number(a.day.slice(8))}</span>
+      <div class="adv-txt"><small>Défi du jour</small><b>${esc(g.title)}</b><span>${esc(g.desc)}</span>
+        <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><span class="adv-prog" data-noi18n>${this.fmt(g, Math.min(a.prog, g.goal))} ${L('sur', 'of')} ${this.fmt(g, g.goal)}</span></div>
+      <div class="adv-gift"><small>Cadeau</small><b>${money(r.money)}</b>${r.boost ? `<span data-noi18n>+ boost ×${r.boost}</span>` : ''}${r.title ? `<span data-noi18n>+ ${L('titre', 'title')} ${esc(r.title)}</span>` : ''}<span data-noi18n>+${ADVENT_XP} XP</span>
+        ${done ? '<em>Case ouverte</em>' : `<button class="btn btn-brass" type="button" data-adv-claim ${ok ? '' : 'disabled'}>Ouvrir la case</button>`}</div></div>`;
+  },
+  render() {
+    const box = $('#adv-grid');
+    if (box) {
+      const a = user ? this.st() : null, today = parisDay();
+      $('#adv-today').innerHTML = this.active() ? this.today() : `<p class="muted-sm">${L('Le calendrier n’est ouvert que pendant la saison de Noël.', 'The calendar is only open during the Christmas season.')}</p>`;
+      $('#adv-streak').textContent = a && a.streak && a.last ? L(`Série : ${a.streak} jour${a.streak > 1 ? 's' : ''} d’affilée (cadeau ×${Math.min(3, 1 + 0.2 * a.streak).toFixed(1).replace('.', ',')} demain si vous continuez)`, `Streak: ${a.streak} day${a.streak > 1 ? 's' : ''} in a row (×${Math.min(3, 1 + 0.2 * a.streak).toFixed(1)} gift tomorrow if you keep going)`) : L('Réussissez les défis plusieurs jours de suite pour faire grossir les cadeaux.', 'Complete the challenges several days in a row to make the gifts grow.');
+      box.innerHTML = this.days().map(d => {
+        const sp = this.special(d), st = a && (a.done || {})[d] ? 'open' : d === today ? 'today' : d < today ? 'missed' : 'locked';
+        const m = d.slice(5, 7) === '01' ? `<small>${L('janv.', 'Jan')}</small>` : '';
+        return `<div class="adv-cell ${st}${sp ? ' special' : ''}" title="${d}" data-noi18n><span class="adv-n">${Number(d.slice(8))}${m}</span>${st === 'open' ? '<i class="adv-ok">✓</i>' : sp ? '<i class="adv-star">★</i>' : ''}</div>`;
+      }).join('');
+    }
+    const home = $('#home-advent');
+    if (home) { home.hidden = !this.active() || !user; if (!home.hidden) $('#home-advent-today').innerHTML = this.today(); }
+  }
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-adv-claim]')) Advent.claim(); });
+
+/* ---------- La Descente (jeu de la saison de Noël) : luge en 3D entre les sapins ----------
+   La piste vient d'une graine tirée par le serveur ; le site n'envoie que les coups de volant
+   et le serveur rejoue la descente (même code Luge) pour décider s'il y a eu un choc. */
+const Sled = {
+  cv: null, ctx: null, w: 0, h: 0, dpr: 1,
+  after: null,      // fin de la dernière descente, affichée quelques secondes
+  run: null,        // descente en cours : { sim, seed, bet, inputs, cur, acc, last, auto, done }
+  demo: null,       // descente de démonstration quand personne ne joue
+  steer: { l: false, r: false, touch: 0 },
+  hist: [], raf: 0, shake: 0, burst: [], spray: [], flakes: [], msgT: 0, overlay: '',
+  TRACK: 10,        // demi-largeur de la piste en mètres (1 unité de simulation = 10 m)
+  init() {
+    this.cv = $('#luge-canvas'); this.ctx = this.cv.getContext('2d');
+    try { this.hist = JSON.parse(localStorage.getItem('carat_luge_hist') || '[]').slice(0, 12); } catch { this.hist = []; }
+    this.flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), d: 0.3 + Math.random() * 0.7 }));
+    $('#luge-go').addEventListener('click', () => this.start());
+    $('#luge-cash').addEventListener('click', () => this.cash());
+    const key = (e, on) => {
+      if (currentView !== 'descente' || e.target.closest('input,textarea,select')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'arrowleft' || k === 'a' || k === 'q') { this.steer.l = on; e.preventDefault(); }
+      else if (k === 'arrowright' || k === 'd') { this.steer.r = on; e.preventDefault(); }
+      else if (on && (k === ' ' || k === 'enter') && !e.repeat) { e.preventDefault(); this.run ? this.cash() : this.start(); }
+    };
+    document.addEventListener('keydown', e => key(e, true));
+    document.addEventListener('keyup', e => key(e, false));
+    window.addEventListener('blur', () => { this.steer.l = this.steer.r = false; this.steer.touch = 0; });
+    const wrap = $('#luge-wrap');
+    const touch = e => { const r = wrap.getBoundingClientRect(); this.steer.touch = e.clientX - r.left < r.width / 2 ? -1 : 1; };
+    wrap.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; touch(e); try { wrap.setPointerCapture(e.pointerId); } catch {} });
+    wrap.addEventListener('pointermove', e => { if (this.steer.touch) touch(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => wrap.addEventListener(t, () => { this.steer.touch = 0; }));
+    $$('[data-steer]').forEach(b => {
+      const v = Number(b.dataset.steer);
+      b.addEventListener('pointerdown', e => { e.preventDefault(); this.steer.touch = v; });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => { if (this.steer.touch === v) this.steer.touch = 0; }));
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && this.run && !this.run.done) this.cash(true); });
+    window.addEventListener('pagehide', () => { if (this.run && !this.run.done) this.cash(true); });
+    window.addEventListener('resize', () => { if (currentView === 'descente') this.resize(); });
+    this.renderHist(); this.renderTable(); this.setMsg(L('Misez, puis lancez la luge.', 'Place a bet, then launch the sled.'), '');
+  },
+  input() { const v = (this.steer.r ? 1 : 0) - (this.steer.l ? 1 : 0); return v || this.steer.touch; },
+  resize() {
+    const r = this.cv.parentElement.getBoundingClientRect();
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.w = Math.max(280, Math.round(r.width)); this.h = Math.round(Math.min(560, Math.max(300, this.w * 0.62)));
+    this.cv.width = this.w * this.dpr; this.cv.height = this.h * this.dpr; this.cv.style.height = this.h + 'px';
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+  },
+  setMsg(text, kind) { setResult($('#luge-msg'), text, kind); },
+  autoAt() { const v = parseFloat(String($('#luge-auto').value).replace(',', '.')); return Number.isFinite(v) && v >= 1.01 ? v : 0; },
+  render() { this.loop(); },
+  loop() { // une seule boucle d'animation, seulement quand la page est affichée
+    if (this.raf) return;
+    let last = performance.now();
+    const frame = now => {
+      this.raf = 0;
+      if (currentView !== 'descente' || document.hidden) return;
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      this.update(now, dt);
+      this.draw(now, dt);
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  },
+  update(now, dt) {
+    const r = this.run;
+    if (r && !r.done) {
+      r.acc += now - r.last; r.last = now;
+      let n = Math.floor(r.acc / (1000 / Luge.HZ));
+      r.acc -= n * (1000 / Luge.HZ);
+      while (n-- > 0 && !r.done) {
+        const v = this.input();
+        if (v !== r.cur) { r.cur = v; r.inputs.push([r.sim.tick, v]); }
+        r.sim.step(v);
+        if (r.sim.crashed) { this.crash(); break; }
+        const m = Luge.multAt(r.sim.tick);
+        if ((r.auto && m >= r.auto) || r.sim.tick >= Luge.FINISH) { this.cash(); break; }
+      }
+      if (!r.done) this.hud();
+    } else if (!r && !(this.after && now < this.after.until)) { // démonstration : un pilote automatique dévale la piste en boucle
+      if (!this.demo || this.demo.crashed || this.demo.tick > 50 * Luge.HZ) this.demo = Luge.create(1 + Math.floor(Math.random() * 1e9));
+      const s = this.demo, steps = Math.round(dt * Luge.HZ);
+      for (let i = 0; i < steps; i++) {
+        const row = s.rows.find(x => x.z > s.z + 2), t = row ? row.c : 0, p = s.x + s.vx * 8;
+        s.step(p < t - 0.04 ? 1 : p > t + 0.04 ? -1 : 0);
+      }
+    }
+  },
+  hud() {
+    const r = this.run, m = Luge.multAt(r.sim.tick), secs = r.sim.tick / Luge.HZ;
+    $('#luge-mult').textContent = fmtX(m);
+    $('#luge-mult').classList.toggle('up', m >= 1);
+    $('#luge-gain').textContent = money(r2(r.bet * m));
+    $('#luge-time').textContent = `${secs.toFixed(1).replace('.', LANG === 'fr' ? ',' : '.')} s`;
+    $('#luge-cash').textContent = L(`Encaisser ${money(r2(r.bet * m))}`, `Cash out ${money(r2(r.bet * m))}`);
+  },
+  lock(on) {
+    lockBet('descente', on); $('#luge-auto').disabled = on;
+    $('#luge-go').hidden = on; $('#luge-cash').hidden = !on;
+    $('#luge-wrap').classList.toggle('running', on);
+  },
+  async start() {
+    if (this.run || this.starting) return;
+    const bet = readBet('descente'); if (bet == null) return;
+    if (bet > Luge.MAX_BET) { toast(L(`Mise maximum à La Descente : ${money(Luge.MAX_BET)}.`, `Maximum bet on The Sled Run: ${money(Luge.MAX_BET)}.`), 'error'); return; }
+    this.starting = true;
+    const res = await Srv.act('descente_start', { amount: bet });
+    this.starting = false;
+    if (!res) return;
+    this.resize();
+    this.run = { sim: Luge.create(res.seed), seed: res.seed, bet: res.bet, inputs: [], cur: 0, acc: 0, last: performance.now(), auto: this.autoAt(), done: false };
+    this.burst = []; this.spray = []; this.shake = 0; this.after = null;
+    this.lock(true); this.hud();
+    this.flash(L('Partez !', 'Go!'));
+    this.setMsg(L('Dirigez la luge entre les sapins. Encaissez quand vous voulez.', 'Steer the sled between the trees. Cash out whenever you like.'), '');
+    Goals.check && Goals.check();
+    this.loop();
+  },
+  flash(text) { this.overlay = text; this.msgT = performance.now(); },
+  async finish(crashed, quiet) {
+    const r = this.run; if (!r || r.done) return;
+    r.done = true;
+    this.after = { sim: r.sim, until: performance.now() + (crashed ? 2600 : 1800) };
+    const payload = { seed: r.seed, ticks: r.sim.tick, inputs: r.inputs, crashed };
+    const res = await Srv.act('descente_end', payload, { quiet });
+    this.lock(false);
+    this.run = null;
+    if (!res) { this.setMsg(L('Réponse du serveur perdue : votre solde sera remis à jour.', 'Server reply lost: your balance will be refreshed.'), 'lose'); return; }
+    const lost = res.crashed;
+    this.hist.unshift({ m: lost ? 0 : res.mult, s: res.secs }); this.hist.length = Math.min(this.hist.length, 12);
+    try { localStorage.setItem('carat_luge_hist', JSON.stringify(this.hist)); } catch {}
+    this.renderHist();
+    if (lost) {
+      this.setMsg(res.desync && !crashed
+        ? L(`Le serveur a vu la luge toucher un sapin à ${String(res.secs).replace('.', ',')} s : mise perdue.`, `The server saw the sled hit a tree at ${res.secs} s: bet lost.`)
+        : L(`Sapin ! Vous avez tenu ${String(res.secs).replace('.', ',')} s (${fmtX(res.reached)}) : mise de ${money(res.bet)} perdue.`, `Tree! You lasted ${res.secs} s (${fmtX(res.reached)}): ${money(res.bet)} bet lost.`), 'lose');
+    } else {
+      const fin = res.mult >= Luge.MAX_MULT;
+      this.setMsg(fin ? L(`Ligne d’arrivée ! ×${Luge.MAX_MULT} : ${money(res.got)}.`, `Finish line! ×${Luge.MAX_MULT}: ${money(res.got)}.`)
+        : L(`Encaissé à ${fmtX(res.mult)} après ${String(res.secs).replace('.', ',')} s : ${money(res.got)}.`, `Cashed out at ${fmtX(res.mult)} after ${res.secs} s: ${money(res.got)}.`), res.got >= res.bet ? 'win' : 'push');
+      if (res.mult >= 5) celebrate();
+      this.flash(fmtX(res.mult));
+    }
+  },
+  cash(quiet) { if (this.run && !this.run.done) this.finish(false, quiet); },
+  crash() {
+    const r = this.run, s = r.sim;
+    this.shake = 1;
+    const p = this.project(s.x * this.TRACK, 0.6, s.z, s);
+    if (p) for (let i = 0; i < 60; i++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 260; this.burst.push({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: 1, r: 1.5 + Math.random() * 3.5 }); }
+    this.flash(L('Sapin !', 'Tree!'));
+    this.finish(true);
+  },
+  abandon() { if (this.run && !this.run.done) this.cash(); },
+  renderHist() {
+    const el = $('#luge-hist'); if (!el) return;
+    el.innerHTML = this.hist.length ? this.hist.map(h => `<span class="hchip${h.m >= 5 ? ' moon' : h.m >= 2 ? ' hi' : ''}${h.m ? '' : ' lost'}" title="${String(h.s).replace('.', ',')} s">${h.m ? fmtX(h.m) : '✕'}</span>`).join('') : `<span class="muted-sm">${L('Aucune descente pour l’instant.', 'No runs yet.')}</span>`;
+  },
+  renderTable() {
+    const el = $('#luge-table'); if (!el) return;
+    el.innerHTML = [10, 20, 30, 45, 60, 90].map(s => `<div><dt>${s} s</dt><dd>${fmtX(Luge.multAt(s * Luge.HZ))}</dd></div>`).join('') + `<div><dt>${L('Arrivée', 'Finish')}</dt><dd>${fmtX(Luge.MAX_MULT)}</dd></div>`;
+  },
+
+  /* ----- Dessin en perspective ----- */
+  bend(z) { return Math.sin(z * 0.012) * 9 + Math.sin(z * 0.031 + 1.3) * 3; },   // virages (décor seulement)
+  hill(z) { return Math.sin(z * 0.02 + 0.5) * 1.6; },                               // bosses (décor seulement)
+  cam(s) {
+    const z = s.z - 9;
+    return { x: s.x * this.TRACK * 0.6 + this.bend(s.z), y: 3.6 + this.hill(s.z), z, sz: s.z };
+  },
+  project(X, Y, Z, s, cam) {
+    cam = cam || this.cam(s);
+    const dz = Z - cam.z; if (dz < 0.6) return null;
+    const f = this.h * 1.15, hy = this.h * 0.34;
+    const wx = X + this.bend(Z), wy = Y + this.hill(Z) - (Z - cam.sz) * 0.06;       // la piste descend vers l'horizon
+    return { x: this.w / 2 + (wx - cam.x) * f / dz, y: hy + (cam.y - wy) * f / dz, k: f / dz, dz };
+  },
+  draw(now, dt) {
+    const ctx = this.ctx, W = this.w, H = this.h; if (!W) { this.resize(); return; }
+    const shown = this.after && now < this.after.until;
+    const s = this.run ? this.run.sim : shown ? this.after.sim : this.demo; if (!s) return;
+    const cam = this.cam(s), live = !!this.run || shown;
+    ctx.save();
+    if (this.shake > 0) { ctx.translate((Math.random() - 0.5) * 14 * this.shake, (Math.random() - 0.5) * 10 * this.shake); this.shake = Math.max(0, this.shake - dt * 2.5); }
+    // ciel de nuit
+    const hy = H * 0.34;
+    let g = ctx.createLinearGradient(0, 0, 0, hy + 30);
+    g.addColorStop(0, '#050B18'); g.addColorStop(0.7, '#14284A'); g.addColorStop(1, '#2C4A6E');
+    ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, hy + 50);
+    ctx.fillStyle = '#F4EFD8'; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(W * 0.8 - cam.x * 0.4, hy * 0.38, Math.max(10, W * 0.03), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#FFFFFF';
+    for (let i = 0; i < 40; i++) { const x = ((i * 97.3 - cam.x * 0.6) % W + W) % W, y = (i * 37.7) % (hy * 0.8); ctx.globalAlpha = 0.25 + (i % 5) * 0.12; ctx.fillRect(x, y, 1.4, 1.4); }
+    ctx.globalAlpha = 1;
+    // montagnes
+    const mount = (base, amp, col, par, seed) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-20, hy + 30); for (let x = -20; x <= W + 20; x += 16) { const u = (x + cam.x * par) * 0.01 + seed; ctx.lineTo(x, base - Math.abs(Math.sin(u) * amp + Math.sin(u * 2.3) * amp * 0.4)); } ctx.lineTo(W + 20, hy + 30); ctx.fill(); };
+    mount(hy + 8, H * 0.14, '#1C3350', 2, 1); mount(hy + 14, H * 0.09, '#2A4A6A', 4, 7);
+    // neige
+    g = ctx.createLinearGradient(0, hy, 0, H);
+    g.addColorStop(0, '#9FB8CF'); g.addColorStop(0.35, '#D9E6F0'); g.addColorStop(1, '#F4F8FB');
+    ctx.fillStyle = g; ctx.fillRect(-20, hy, W + 40, H - hy + 20);
+    // piste : bandes de neige damée, du plus loin au plus proche
+    const STEP = 4, z0 = Math.floor(cam.z / STEP) * STEP + STEP, zMax = cam.z + 120;
+    const edges = [];
+    for (let z = zMax; z >= z0; z -= STEP) {
+      const a = this.project(-this.TRACK, 0, z, s, cam), b = this.project(this.TRACK, 0, z, s, cam);
+      const c = this.project(-this.TRACK, 0, z - STEP, s, cam), d = this.project(this.TRACK, 0, z - STEP, s, cam);
+      if (!a || !b || !c || !d) continue;
+      const band = Math.floor(z / STEP) % 2 === 0, fog = Math.min(1, (z - cam.z) / 120);
+      ctx.fillStyle = band ? `rgb(${232 - fog * 40},${240 - fog * 30},${248 - fog * 22})` : `rgb(${222 - fog * 34},${232 - fog * 26},${244 - fog * 20})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(d.x, d.y); ctx.lineTo(c.x, c.y); ctx.fill();
+      // traces de luge et bords
+      ctx.strokeStyle = `rgba(150,175,200,${0.35 * (1 - fog)})`; ctx.lineWidth = Math.max(1, a.k * 0.05);
+      ctx.beginPath(); ctx.moveTo(a.x + (b.x - a.x) * 0.48, a.y); ctx.lineTo(c.x + (d.x - c.x) * 0.48, c.y); ctx.moveTo(a.x + (b.x - a.x) * 0.52, a.y); ctx.lineTo(c.x + (d.x - c.x) * 0.52, c.y); ctx.stroke();
+      if (Math.floor(z / STEP) % 3 === 0) edges.push(z);
+    }
+    // objets : sapins de la piste, sapins du décor, piquets, luge ; triés du plus loin au plus proche
+    const items = [];
+    for (const row of s.rows) {
+      if (row.z < s.z - 2 || row.z > zMax) continue;
+      for (const t of row.trees) items.push({ z: t.z, x: t.x * this.TRACK, h: t.h, kind: 'tree', ref: t });
+      const rr = this.deco(row.z);
+      items.push({ z: row.z + rr[0] * 3, x: -this.TRACK - 2.5 - rr[1] * 9, h: 0.9 + rr[2] * 0.6, kind: 'tree' });
+      items.push({ z: row.z + rr[3] * 3, x: this.TRACK + 2.5 + rr[4] * 9, h: 0.9 + rr[5] * 0.6, kind: 'tree' });
+      if (rr[6] > 0.5) items.push({ z: row.z + 4, x: (rr[6] > 0.75 ? -1 : 1) * (this.TRACK + 12 + rr[7] * 10), h: 1.3, kind: 'tree' });
+    }
+    for (const z of edges.filter(z => z > s.z - 2)) { items.push({ z, x: -this.TRACK - 0.3, kind: 'pole', red: Math.floor(z / 12) % 2 === 0 }); items.push({ z, x: this.TRACK + 0.3, kind: 'pole', red: Math.floor(z / 12) % 2 === 1 }); }
+    items.push({ z: s.z, x: s.x * this.TRACK, kind: 'sled' });
+    items.sort((a, b) => b.z - a.z);
+    for (const it of items) {
+      const p = this.project(it.x, 0, it.z, s, cam); if (!p || p.x < -200 || p.x > W + 200) continue;
+      const fog = Math.min(1, Math.max(0, (p.dz - 40) / 80));
+      if (it.kind === 'tree') this.tree(ctx, p, it.h, fog, !!it.ref && it.ref === s.hitTree);
+      else if (it.kind === 'pole') { ctx.fillStyle = it.red ? '#D23B3B' : '#2B5D9C'; ctx.globalAlpha = 1 - fog; ctx.fillRect(p.x - p.k * 0.06, p.y - p.k * 1.1, Math.max(1.5, p.k * 0.12), p.k * 1.1); ctx.globalAlpha = 1; }
+      else this.sledArt(ctx, p, s, now, dt);
+    }
+    // gerbe de neige du choc
+    this.burst = this.burst.filter(b => (b.life -= dt * 1.2) > 0);
+    ctx.fillStyle = '#FFFFFF';
+    for (const b of this.burst) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 420 * dt; ctx.globalAlpha = b.life; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    // flocons, étirés avec la vitesse
+    const sp = Luge.speed(s.tick) / 48;
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineCap = 'round';
+    for (const f of this.flakes) {
+      f.y += dt * (0.08 + sp * 0.9) * f.d; f.x += dt * (0.02 - s.vx * 6) * f.d;
+      if (f.y > 1) { f.y = 0; f.x = Math.random(); } if (f.x < 0) f.x += 1; if (f.x > 1) f.x -= 1;
+      ctx.globalAlpha = 0.35 + f.d * 0.5; ctx.lineWidth = 1 + f.d * 2;
+      ctx.beginPath(); ctx.moveTo(f.x * W, f.y * H); ctx.lineTo(f.x * W + s.vx * 30 * f.d, f.y * H - (2 + sp * 18) * f.d); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // vignette de vitesse
+    g = ctx.createRadialGradient(W / 2, H * 0.55, H * 0.35, W / 2, H * 0.55, W * 0.75);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(4,10,20,${0.25 + sp * 0.35})`);
+    ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.restore();
+    // texte au centre (Partez !, Sapin !, gain)
+    const age = (now - this.msgT) / 1000;
+    if (this.overlay && age < 1.4) {
+      ctx.save(); ctx.globalAlpha = Math.min(1, (1.4 - age) * 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `600 ${Math.round(Math.min(W * 0.1, 64) * (1 + Math.max(0, 0.25 - age)))}px Unbounded, Archivo, sans-serif`;
+      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(6,16,12,.7)'; ctx.strokeText(this.overlay, W / 2, H * 0.3);
+      ctx.fillStyle = '#F4DDA0'; ctx.fillText(this.overlay, W / 2, H * 0.3); ctx.restore();
+    }
+    if (!live) {
+      ctx.save(); ctx.fillStyle = 'rgba(4,10,20,.42)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#FFF3D6';
+      ctx.font = `600 ${Math.round(Math.min(W * 0.055, 30))}px Unbounded, Archivo, sans-serif`; ctx.fillText(L('La Descente', 'The Sled Run'), W / 2, H * 0.44);
+      ctx.font = `600 ${Math.round(Math.min(W * 0.032, 15))}px Archivo, sans-serif`; ctx.fillStyle = 'rgba(255,243,214,.8)';
+      ctx.fillText(L('← → pour tourner · Espace pour lancer et encaisser', '← → to steer · Space to launch and cash out'), W / 2, H * 0.44 + Math.min(W * 0.06, 34));
+      ctx.restore();
+    }
+  },
+  deco(z) { let h = Math.floor(z * 1000) >>> 0; const out = []; for (let i = 0; i < 8; i++) { h = Math.imul(h ^ (h >>> 13), 2246822519) + 0x9E3779B9 >>> 0; out.push((h >>> 8) / 16777216); } return out; },
+  tree(ctx, p, h, fog, hit) {
+    const k = p.k, x = p.x, y = p.y, ht = 4.4 * h * k, wd = k * (0.85 + h * 0.2);
+    if (ht < 2) return;
+    ctx.globalAlpha = 1 - fog * 0.85;
+    ctx.fillStyle = 'rgba(40,70,100,.22)'; ctx.beginPath(); ctx.ellipse(x, y, wd * 1.1, wd * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4A2E1A'; ctx.fillRect(x - wd * 0.12, y - ht * 0.2, wd * 0.24, ht * 0.2);
+    const tiers = 3;
+    for (let i = 0; i < tiers; i++) {
+      const top = y - ht * (0.42 + i * 0.22) - ht * 0.18, base = y - ht * (0.14 + i * 0.22), ww = wd * (1 - i * 0.24);
+      ctx.fillStyle = hit ? '#7A2A22' : i % 2 ? '#1F5A3A' : '#1A4D32';
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + ww, base); ctx.lineTo(x - ww, base); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#F2F7FB';
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + ww * 0.42, top + (base - top) * 0.42); ctx.lineTo(x + ww * 0.12, top + (base - top) * 0.36); ctx.lineTo(x - ww * 0.18, top + (base - top) * 0.46); ctx.lineTo(x - ww * 0.42, top + (base - top) * 0.42); ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  },
+  sledArt(ctx, p, s, now, dt) {
+    const k = p.k, x = p.x, y = p.y, tilt = Math.max(-0.35, Math.min(0.35, s.vx * 12));
+    // poudreuse soulevée dans les virages
+    if (this.run && !s.crashed && Math.abs(s.vx) > 0.004 && Math.random() < 0.8) this.spray.push({ x: x - Math.sign(s.vx) * k * 0.5, y: y - k * 0.1, vx: -s.vx * 9000 * (0.5 + Math.random()), vy: -40 - Math.random() * 80, life: 0.6 });
+    this.spray = this.spray.filter(q => (q.life -= dt) > 0);
+    ctx.fillStyle = '#FFFFFF';
+    for (const q of this.spray) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 300 * dt; ctx.globalAlpha = q.life; ctx.beginPath(); ctx.arc(q.x, q.y, 2 + (0.6 - q.life) * 5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); const u = k * 0.5;
+    ctx.fillStyle = 'rgba(40,70,100,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, u * 1.5, u * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#E9C46A'; ctx.lineWidth = Math.max(2, u * 0.12); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-u * 1.1, -u * 0.08); ctx.lineTo(u * 1.1, -u * 0.08); ctx.quadraticCurveTo(u * 1.45, -u * 0.1, u * 1.3, -u * 0.45); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-u * 1.1, -u * 0.08); ctx.quadraticCurveTo(-u * 1.45, -u * 0.1, -u * 1.3, -u * 0.45); ctx.stroke();
+    ctx.fillStyle = '#B8262E'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-u * 1.05, -u * 0.55, u * 2.1, u * 0.42, u * 0.12) : ctx.rect(-u * 1.05, -u * 0.55, u * 2.1, u * 0.42); ctx.fill();
+    ctx.fillStyle = '#1D3B6A'; ctx.beginPath(); ctx.ellipse(0, -u * 0.95, u * 0.55, u * 0.5, 0, 0, Math.PI * 2); ctx.fill();          // manteau
+    ctx.fillStyle = '#D9443C'; ctx.fillRect(-u * 0.45, -u * 1.38, u * 0.9, u * 0.16);                                                  // écharpe
+    const fl = Math.sin(now * 0.02) * u * 0.12; ctx.beginPath(); ctx.moveTo(u * 0.3, -u * 1.3); ctx.lineTo(u * 0.95, -u * 1.18 + fl); ctx.lineTo(u * 0.9, -u * 1.02 + fl); ctx.lineTo(u * 0.25, -u * 1.18); ctx.fill();
+    ctx.fillStyle = '#F2C9A0'; ctx.beginPath(); ctx.arc(0, -u * 1.62, u * 0.3, 0, Math.PI * 2); ctx.fill();                          // tête
+    ctx.fillStyle = '#C8323C'; ctx.beginPath(); ctx.moveTo(-u * 0.32, -u * 1.7); ctx.quadraticCurveTo(0, -u * 2.35, u * 0.5, -u * 2.05); ctx.lineTo(u * 0.32, -u * 1.7); ctx.fill(); // bonnet
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-u * 0.34, -u * 1.78, u * 0.68, u * 0.12); ctx.beginPath(); ctx.arc(u * 0.52, -u * 2.05, u * 0.11, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+};
+
 const LOBBY = [
   { id: 'crash', name: 'Aviateur', icon: 'crash', rtp: '97 %', desc: 'Encaissez avant que l’avion ne s’écrase. Manche partagée en direct.' },
   { id: 'slots', name: 'Machine à sous', icon: 'slots', rtp: '96,5 %', desc: 'Trois rouleaux, cinq lignes, jusqu’à ×2 000 la ligne.' },
@@ -6447,6 +7287,7 @@ const LOBBY = [
   { id: 'blackjack', name: 'Blackjack', icon: 'card', rtp: '99 %', desc: 'Battez le croupier sans dépasser 21.' },
   { id: 'hilo', name: 'Hilo', icon: 'hilo', rtp: '99 %', desc: 'La carte suivante sera-t-elle plus haute ou plus basse ?' },
   { id: 'roue-fortune', name: 'Roue de la fortune', icon: 'wheel2', rtp: '97 à 98 %', desc: 'Trois niveaux de risque, jusqu’à ×29,4.' },
+  { id: 'descente', name: 'La Descente', icon: 'race', rtp: L('selon votre adresse', 'skill-based'), seasonal: true, desc: 'Jeu de saison : slalom en luge entre les sapins, plus vous tenez, plus vous gagnez, jusqu’à ×50.' },
   { id: 'grattage', name: 'Grattage', icon: 'ticket', rtp: '95 %', seasonal: true, desc: 'Jeu de saison : grattez 9 cases, trois symboles identiques pour gagner, jusqu’à ×500.' },
   { id: 'duel', name: 'Duels', icon: 'duel', rtp: '100 %', desc: 'Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle tout.' },
   { id: 'pile-face', name: 'Pile ou face', icon: 'coin', rtp: '97,5 %', desc: 'Une chance sur deux, gain ×1,95.' },
@@ -6463,7 +7304,7 @@ const FastMode = {
   render() { $('#fast-toggle').setAttribute('aria-pressed', String(!!S.fast)); const m = $('#me-fast'); if (m) m.textContent = `Mode rapide : ${S.fast ? 'activé' : 'désactivé'}`; }
 };
 const GAME_CATS = [['tous', 'Tous'], ['multi', 'Multijoueur'], ['chance', 'Chance'], ['cartes', 'Cartes'], ['strategie', 'Stratégie']];
-const GAME_CAT = { crash: 'multi', course: 'multi', duel: 'multi', loto: 'multi', slots: 'chance', plinko: 'chance', 'roue-fortune': 'chance', 'pile-face': 'chance', grattage: 'chance', blackjack: 'cartes', hilo: 'cartes', mines: 'strategie' };
+const GAME_CAT = { descente: 'strategie', crash: 'multi', course: 'multi', duel: 'multi', loto: 'multi', slots: 'chance', plinko: 'chance', 'roue-fortune': 'chance', 'pile-face': 'chance', grattage: 'chance', blackjack: 'cartes', hilo: 'cartes', mines: 'strategie' };
 let gameFilter = 'tous';
 function filterGames() {
   const q = ($('#game-search').value || '').trim().toLowerCase();
@@ -7020,6 +7861,8 @@ const THEMES = [
     vars: { '--bg': '#0C0904', '--felt': '#151006', '--panel': '#1A1408', '--panel-2': '#241C0B', '--line': '#3D3014', '--line-soft': '#2C230F', '--brass': '#F5CF6B', '--brass-hi': '#FBE3A0', '--glow': '#2A1F08', '--glow-a': 'rgba(245,207,107,.12)', '--glow-b': 'rgba(245,207,107,.06)' } },
   { id: 'banquise', name: 'Banquise', desc: 'Récompense Prestige de la saison Émeraude glacée.', price: null, pass: true,
     vars: { '--bg': '#061018', '--felt': '#0B1822', '--panel': '#0E1B26', '--panel-2': '#142636', '--line': '#22394D', '--line-soft': '#1A2C3C', '--brass': '#A8E6F5', '--brass-hi': '#D2F4FB', '--brass-ink': '#03212B', '--glow': '#0E2433' } },
+  { id: 'feerie', name: 'Féerie', desc: 'Récompense Prestige de la saison Noël enchanté.', price: null, pass: true,
+    vars: { '--bg': '#100608', '--felt': '#180A0D', '--panel': '#1C0D10', '--panel-2': '#281317', '--line': '#4A2028', '--line-soft': '#34171C', '--brass': '#F2D27A', '--brass-hi': '#F8E4A8', '--brass-ink': '#2A1A04', '--jade': '#4FD08A', '--glow': '#3A1018' } },
   { id: 'magma', name: 'Magma', desc: 'Récompense Prestige de la saison Rubis ardent.', price: null, pass: true,
     vars: { '--bg': '#120605', '--felt': '#1A0907', '--panel': '#1D0B09', '--panel-2': '#29100D', '--line': '#4A1D17', '--line-soft': '#351511', '--brass': '#FF8A3D', '--brass-hi': '#FFB27A', '--brass-ink': '#2B0D02', '--glow': '#3A120A' } },
   { id: 'vert', name: 'Tapis vert', desc: 'Un tapis de jeu vert et doré.', price: 0,
@@ -7070,7 +7913,7 @@ const Net = {
             username: u.username.slice(0, 24),
             balance: Number(u.balance) || 0,
             badge: typeof u.badge === 'string' ? u.badge.slice(0, 20) : '',
-            admin: u.admin === true
+            admin: u.admin === true, invisible: u.invisible === true
           }))
         : [];
       renderOnline(); renderBoard(); this.setStatus(s.connected ? 'on' : this.state);
@@ -7082,6 +7925,7 @@ const Net = {
     s.on('loto_win', d => Loto.onWin(d));
     // administration : messages, annonces, expulsion
     s.on('admin_notice', d => d && toast(String(d.text || '').slice(0, 300), 'info'));
+    s.on('admin_invisible', d => { Cloud.invisible = !!(d && d.on); AdminUI.renderInvisible(); renderBoard(); });
     s.on('announce', d => d && toast(`Annonce : ${String(d.text || '').slice(0, 300)}`, 'success'));
     s.on('chat_clear', () => { $('#chat-box').innerHTML = '<p class="empty">Le tchat a été vidé par un administrateur.</p>'; });
     s.on('heritage', d => { Cloud.heritage = Array.isArray(d && d.heritage) ? d.heritage : []; renderShop(); Pantheon.render(); });
@@ -7130,7 +7974,7 @@ const Net = {
     return new Promise(resolve => {
       if (!this.ready()) return resolve({ ok: false, msg: 'Serveur injoignable.' });
       this.socket.timeout(ms).emit(ev, data, (err, res) =>
-        resolve(err ? { ok: false, msg: 'Le serveur ne répond pas, réessayez.' } : (res || { ok: false })));
+        resolve(err ? { ok: false, code: 'timeout', msg: 'Le serveur ne répond pas, réessayez.' } : (res || { ok: false })));
     });
   },
   /* Aligne l'horloge locale sur celle du serveur (meilleur aller-retour sur 3 essais) */
@@ -7145,7 +7989,7 @@ const Net = {
     }
     if (best) this.offset = best.offset;
   },
-  join() { if (user) this.emit('user_join', {}); }, // le serveur connaît déjà le compte, le solde et le titre
+  join() { if (user) { this.emit('user_join', {}); this.emit('presence', { view: currentView }); } }, // le serveur connaît déjà le compte, le solde et le titre
   leave() {
     if (!this.socket) return;
     this.manual = true;
@@ -7171,6 +8015,7 @@ const Net = {
    qui vérifie le statut d'administrateur à chaque action.
    ===================================================================== */
 const ADMIN_TAG = '<span class="tag sm admin" title="Administrateur">ADMIN</span>';
+const INV_TAG = '<span class="adm-flag inv" title="Invisible pour les joueurs">Invisible</span>';
 const AdminUI = {
   cur: null, list: [], listKind: '',
   async req(op, data = {}) {
@@ -7179,7 +8024,67 @@ const AdminUI = {
     if (!r || !r.ok) { toast((r && r.msg) || 'Action refusée.', 'error'); return null; }
     return r;
   },
+  view(id) { const v = VIEWS.find(x => x.id === id); return v ? (id === 'salle' ? L('Accueil', 'Home') : v.label) : ''; },
+  dur(ms) {
+    const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mn = m % 60;
+    if (m < 1) return L('moins d’une minute', 'under a minute');
+    return d ? `${d} ${L('j', 'd')} ${h} h` : h ? `${h} h ${String(mn).padStart(2, '0')}` : `${mn} min`;
+  },
+  activity(x) {
+    const n = (k, one, many) => `${k} ${k > 1 ? many : one}`;
+    switch (x.g) {
+      case 'crash': return `${L('Aviateur', 'Aviator')} : ${money(x.amount)}${x.cashedAt ? L(` encaissé à ${fmtX(x.cashedAt)}`, ` cashed out at ${fmtX(x.cashedAt)}`) : L(' en jeu', ' in play')}`;
+      case 'course': return `${L('Course', 'Race')} : ${money(x.amount)} ${L('sur', 'on')} ${(HORSES[x.horse] || {}).name || '?'}`;
+      case 'mines': return `Mines : ${money(x.amount)}, ${L(n(x.found, 'diamant', 'diamants'), n(x.found, 'gem', 'gems'))}`;
+      case 'hilo': return `Hilo : ${money(x.amount)}, ${L(`série de ${x.streak}`, `streak of ${x.streak}`)}`;
+      case 'blackjack': return `Blackjack : ${money(x.amount)}`;
+      case 'grattage': return `${L('Grattage', 'Scratch card')} : ${money(x.amount)}`;
+      case 'tir': return L('Tir de précision en cours', 'Target shooting in progress');
+      case 'descente': return `${L('La Descente', 'The Sled Run')} : ${money(x.amount)} ${L('en jeu', 'in play')}${x.since ? ` · ${Math.round((Date.now() - x.since) / 1000)} s` : ''}`;
+      case 'coffre': return `${L('Coffre-fort', 'Safe')} : ${L(n(x.tries, 'essai', 'essais'), n(x.tries, 'try', 'tries'))}`;
+      case 'taquin': return `${L('Taquin', 'Sliding puzzle')} : ${L(n(x.moves, 'mouvement', 'mouvements'), n(x.moves, 'move', 'moves'))}`;
+      case 'duel': return `${L(n(x.n, 'défi ouvert', 'défis ouverts'), n(x.n, 'open challenge', 'open challenges'))} : ${money(x.amount)}`;
+      default: return x.g;
+    }
+  },
+  renderInvisible() {
+    const on = !!Cloud.invisible, txt = on ? L('Mode invisible : activé', 'Invisible mode: on') : L('Mode invisible : désactivé', 'Invisible mode: off');
+    ['#adm-inv', '#me-inv'].forEach(sel => { const b = $(sel); if (b) { b.textContent = txt; b.classList.toggle('on', on); } });
+  },
+  async toggleInvisible() {
+    const r = await this.req('invisible', { on: !Cloud.invisible });
+    if (!r) return;
+    Cloud.invisible = r.invisible; this.renderInvisible(); renderBoard();
+    toast(r.invisible ? L('Mode invisible activé : les joueurs ne vous voient plus en ligne.', 'Invisible mode on: players no longer see you online.') : L('Mode invisible désactivé : vous êtes de nouveau visible.', 'Invisible mode off: you are visible again.'), 'success');
+    this.tool('logs');
+  },
+  async loadServer() {
+    const r = await this.req('server'); if (!r) return;
+    const i = r.info, mb = b => `${Math.round(b / 1048576)} ${L('Mo', 'MB')}`;
+    const phase = p => ({ betting: L('mises ouvertes', 'betting open'), running: L('en cours', 'running'), crashed: L('terminée', 'over'), finished: L('terminée', 'over') }[p] || p);
+    const facts = [
+      [L('Joueurs en ligne', 'Players online'), i.online, L(`${i.guestsOnline} invités · ${i.invisible} invisibles · ${i.sockets} connexions`, `${i.guestsOnline} guests · ${i.invisible} invisible · ${i.sockets} connections`)],
+      [L('Comptes', 'Accounts'), i.accountsTotal.toLocaleString(LOC), L(`${i.accountsLoaded} en mémoire`, `${i.accountsLoaded} in memory`)],
+      [L('Stockage', 'Storage'), i.storage === 'MongoDB' ? 'MongoDB' : L('Fichier local', 'Local file'), i.storage === 'MongoDB' ? L('permanent', 'permanent') : L('effacé au redémarrage', 'wiped on restart')],
+      [L('Démarré depuis', 'Up for'), this.dur(i.now - i.startedAt), L(`Node ${i.node}`, `Node ${i.node}`)],
+      [L('Mémoire', 'Memory'), mb(i.rss), L(`dont ${mb(i.heap)} pour les données`, `${mb(i.heap)} of it for data`)],
+      [L('Saison', 'Season'), i.season ? `${i.season.num}${i.season.name ? ' · ' + i.season.name : ''}` : '—', i.season ? L(`fin dans ${this.dur(i.season.endAt - i.now)}`, `ends in ${this.dur(i.season.endAt - i.now)}`) : ''],
+      [L('Aviateur', 'Aviator'), i.crash ? L(`${i.crash.bets} mise${i.crash.bets > 1 ? 's' : ''}`, `${i.crash.bets} bet${i.crash.bets > 1 ? 's' : ''}`) : '—', i.crash ? `${phase(i.crash.phase)} · ${money(i.crash.total)}` : ''],
+      [L('Course', 'Race'), i.race ? L(`${i.race.bets} pari${i.race.bets > 1 ? 's' : ''}`, `${i.race.bets} bet${i.race.bets > 1 ? 's' : ''}`) : '—', i.race ? `${phase(i.race.phase)} · ${money(i.race.total)}` : ''],
+      [L('Duels ouverts', 'Open duels'), i.duels, money(i.duelsTotal)],
+      [L('Loto du soir', 'Tonight’s lottery'), i.loto ? money(i.loto.pot) : '—', i.loto ? L(`${i.loto.tickets} tickets · ${i.loto.players} joueurs`, `${i.loto.tickets} tickets · ${i.loto.players} players`) : ''],
+      [L('Gains (1 h)', 'Wins (1 h)'), i.winsHour, L('parties gagnantes', 'winning games')],
+      [L('Administrateurs', 'Administrators'), i.admins.length, i.admins.join(', ')]
+    ];
+    $('#adm-server').innerHTML = facts.map(([k, v, sub]) => `<div data-noi18n><dt>${esc(k)}</dt><dd>${esc(String(v))}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
+  },
   init() {
+    $('#adm-inv').addEventListener('click', () => this.toggleInvisible());
+    setInterval(() => { // tableau de bord en direct tant que la page est ouverte
+      if (currentView !== 'admin' || document.hidden || !Cloud.admin) return;
+      this.loadServer();
+      if (this.listKind === 'online') this.load('online');
+    }, 5000);
     $('#adm-search').addEventListener('submit', e => { e.preventDefault(); this.search($('#adm-q').value.trim()); });
     $('#view-admin').addEventListener('click', e => {
       const l = e.target.closest('[data-adm-list]'); if (l) return this.load(l.dataset.admList);
@@ -7189,26 +8094,30 @@ const AdminUI = {
     });
     $('#view-admin').addEventListener('change', e => { if (e.target.id === 'adm-kind') this.renderItemField(); });
   },
-  show() { if (!this.shown) { this.shown = true; this.load('online'); this.tool('logs'); } },
+  show() { this.renderInvisible(); this.loadServer(); if (!this.shown) { this.shown = true; this.tool('logs'); } this.load('online'); },
   fmtDate(ts) { return ts ? new Date(ts).toLocaleString(LOC, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; },
   flags(a) {
-    return `${a.admin ? ADMIN_TAG : ''}${a.guest ? '<span class="adm-flag guest">Invité</span>' : ''}${a.ban ? '<span class="adm-flag ban">Banni</span>' : ''}${a.mute ? '<span class="adm-flag mute">Muet</span>' : ''}`;
+    return `${a.admin ? ADMIN_TAG : ''}${a.invisible ? INV_TAG : ''}${a.guest ? '<span class="adm-flag guest">Invité</span>' : ''}${a.ban ? '<span class="adm-flag ban">Banni</span>' : ''}${a.mute ? '<span class="adm-flag mute">Muet</span>' : ''}`;
   },
   renderList() {
     const box = $('#adm-results');
     $$('[data-adm-list]').forEach(b => b.classList.toggle('on', b.dataset.admList === this.listKind));
     box.innerHTML = this.list.length ? this.list.map(a => `<li data-adm-pick="${esc(a.key)}" class="${this.cur && this.cur.key === a.key ? 'on' : ''}">
       <span class="who"><i class="adm-dot${a.online ? ' on' : ''}" title="${a.online ? 'En ligne' : 'Hors ligne'}"></i>${esc(a.username)}${this.flags(a)}</span><span class="amt">${money(a.balance)}</span>
-      <small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · vu le ${this.fmtDate(a.lastSeen)}</small></li>`).join('')
+      ${a.view !== undefined ? `<span class="act" data-noi18n><span class="where">${esc(L('Sur', 'On'))} : ${esc(this.view(a.view) || '—')} · ${esc(L('depuis', 'for'))} ${esc(this.dur(Date.now() - (a.viewAt || a.since)))}</span>${a.activity.map(x => `<span class="game">${esc(this.activity(x))}</span>`).join('')}</span>
+      <small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · connecté depuis ${this.dur(Date.now() - a.since)}${a.devices > 1 ? ` · ${a.devices} appareils` : ''}</small>
+      <small data-noi18n>${esc(L(`Aujourd’hui : ${this.dur(a.todayMs)} de jeu · dernière action ${a.lastAction ? 'il y a ' + this.dur(Date.now() - a.lastAction) : 'aucune'}`, `Today: ${this.dur(a.todayMs)} played · last action ${a.lastAction ? this.dur(Date.now() - a.lastAction) + ' ago' : 'none'}`))}</small>`
+      : `<small>Niveau ${a.level} · ${a.games} partie${a.games > 1 ? 's' : ''} · vu le ${this.fmtDate(a.lastSeen)}</small>${a.playMs ? `<small data-noi18n>${esc(L(`Temps de jeu total : ${this.dur(a.playMs)}`, `Total playing time: ${this.dur(a.playMs)}`))}</small>` : ''}`}</li>`).join('')
       : '<li class="empty">Aucun joueur trouvé.</li>';
   },
   async search(q) { const r = await this.req('search', { q }); if (r) { this.list = r.list; this.listKind = ''; this.renderList(); } },
   async load(kind) {
-    const r = kind === 'online' ? await this.req('online') : kind === 'banned' ? await this.req('banned') : await this.req('top', { by: kind === 'level' ? 'level' : 'balance' });
+    const r = kind === 'online' ? await this.req('online') : kind === 'banned' ? await this.req('banned') : await this.req('top', { by: { level: 'level', active: 'playMs' }[kind] || 'balance' });
     if (r) { this.list = r.list; this.listKind = kind; this.renderList(); }
   },
   async open(target) { const r = await this.req('get', { target }); if (r) { this.cur = r.account; this.render(); this.renderList(); } },
   async tool(name, btn) {
+    if (name === 'server') return this.loadServer();
     if (name === 'logs') {
       const r = await this.req('logs'); if (!r) return;
       $('#adm-log').innerHTML = r.log.length ? r.log.map(l => `<li><time>${this.fmtDate(l.at)}</time><b>${esc(l.action)}${l.target ? ` : ${esc(l.target)}` : ''}</b><span>par ${esc(l.admin)}${l.detail ? ` · ${esc(l.detail)}` : ''}</span></li>`).join('') : '<li><span>Aucune action pour l’instant.</span></li>';
@@ -7270,6 +8179,7 @@ const AdminUI = {
         <div><dt>Gagné au clicker</dt><dd>${money(((st.clicker || {}).clickEarned || 0) + ((st.clicker || {}).autoEarned || 0))}</dd></div><div><dt>Plus gros gain</dt><dd>${money(c.bestWin)}</dd></div>
         <div><dt>Objectifs récupérés</dt><dd>${Object.keys(st.goals || {}).length} / ${GOALS.length}</dd></div>
       </dl>
+      ${this.activityBox(a)}
       <div class="adm-box"><h4>Solde</h4><div class="adm-row"><input class="input" id="adm-amount" type="number" min="0" step="any" placeholder="Montant en $"><button class="btn btn-ghost" type="button" data-adm="balance" data-mode="set">Fixer à</button><button class="btn btn-go" type="button" data-adm="balance" data-mode="add">Ajouter</button><button class="btn btn-red" type="button" data-adm="balance" data-mode="remove">Retirer</button></div></div>
       ${isMe ? '' : `<div class="adm-box danger"><h4>Sanctions</h4>
         <div class="adm-row"><select class="input" id="adm-dur"><option value="60">1 heure</option><option value="1440">24 heures</option><option value="10080">7 jours</option><option value="43200">30 jours</option><option value="0">Définitivement</option></select><input class="input" id="adm-reason" maxlength="200" placeholder="Motif, affiché au joueur"></div>
@@ -7290,6 +8200,47 @@ const AdminUI = {
         <div class="btn-row"><button class="btn btn-red" type="button" data-adm="delete">Supprimer le compte</button></div></div>`}
       <div class="adm-box"><h4>Dernières parties</h4><ul class="adm-mini">${(st.history || []).slice(0, 12).map(h => { const n = r2(h.win - h.bet); return `<li><span>${esc(h.g)} · ${this.fmtDate(h.t)}</span><span class="muted-sm">mise ${money(h.bet)}</span><span class="${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${money(n)}</span></li>`; }).join('') || '<li><span class="muted-sm">Aucune partie.</span></li>'}</ul></div>`;
     this.renderItemField();
+  },
+  /* Statistiques du joueur : temps de jeu, jeux, appareils, comptes liés */
+  activityBox(a) {
+    const x = a.stats; if (!x) return '';
+    const ago = ts => ts ? L(`il y a ${this.dur(Date.now() - ts)}`, `${this.dur(Date.now() - ts)} ago`) : '—';
+    const avg = x.sessions ? x.playMs / x.sessions : 0;
+    const facts = [
+      [L('Première visite', 'First visit'), this.fmtDate(x.firstSeen)],
+      [L('Dernière visite', 'Last visit'), ago(x.lastSeen)],
+      [L('Dernière action', 'Last action'), ago(x.lastAction)],
+      [L('Temps de jeu total', 'Total playing time'), this.dur(x.playMs)],
+      [L('Aujourd’hui', 'Today'), this.dur(x.today)],
+      [L('7 derniers jours', 'Last 7 days'), this.dur(x.week)],
+      [L('Sessions', 'Sessions'), `${x.sessions} · ${L('moyenne', 'avg')} ${this.dur(avg)}`],
+      [L('Jours actifs', 'Active days'), String(x.activeDays)],
+      [L('Langue du navigateur', 'Browser language'), x.lang ? x.lang.toUpperCase() : '—']
+    ];
+    const maxDay = Math.max(1, ...x.days.map(d => d.ms)), today = x.days[x.days.length - 1].day;
+    const days = x.days.map(d => `<span class="${d.day === today ? 'today' : ''}" title="${esc(d.day)} : ${esc(this.dur(d.ms))}"><i style="height:${Math.max(2, Math.round(d.ms / maxDay * 70))}px"></i><small>${Number(d.day.slice(8))}</small></span>`).join('');
+    const views = Object.entries(x.views).sort((p, q) => q[1] - p[1]).slice(0, 8), maxV = views.length ? views[0][1] : 1;
+    const games = Object.entries(x.games).sort((p, q) => q[1].n - p[1].n);
+    const gameName = g => (LANG === 'en' && I18N.tr(g)) || g;
+    return `<div class="adm-box"><h4>${esc(L('Activité', 'Activity'))}</h4>
+        <dl class="adm-facts" data-noi18n>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(L('Temps de jeu des 14 derniers jours', 'Playing time over the last 14 days'))}</p>
+        <div class="adm-days">${days}</div>
+        ${views.length ? `<p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(L('Temps passé par page', 'Time spent per page'))}</p><ul class="adm-bars">${views.map(([v, ms]) => `<li><span>${esc(this.view(v) || v)}</span><b style="width:${Math.max(2, Math.round(ms / maxV * 100))}%"></b><em data-noi18n>${esc(this.dur(ms))}</em></li>`).join('')}</ul>` : ''}
+      </div>
+      <div class="adm-box"><h4>${esc(L('Parties par jeu (depuis l’inscription)', 'Games per game (since sign-up)'))}</h4>
+        ${games.length ? `<div class="adm-table-wrap"><table class="adm-table" data-noi18n><thead><tr><th>${esc(L('Jeu', 'Game'))}</th><th>${esc(L('Parties', 'Games'))}</th><th>${esc(L('Gagnées', 'Won'))}</th><th>${esc(L('Misé', 'Wagered'))}</th><th>${esc(L('Rendu', 'Returned'))}</th><th>${esc(L('Résultat', 'Result'))}</th></tr></thead><tbody>
+          ${games.map(([g, v]) => { const n = r2(v.back - v.bet); return `<tr><td>${esc(gameName(g))}</td><td>${v.n.toLocaleString(LOC)}</td><td>${v.n ? Math.round(v.wins / v.n * 100) : 0} %</td><td>${money(v.bet)}</td><td>${money(v.back)}</td><td class="${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${money(n)}</td></tr>`; }).join('')}
+        </tbody></table></div>` : `<p class="muted-sm" data-noi18n>${esc(L('Aucune partie enregistrée pour l’instant.', 'No games recorded yet.'))}</p>`}
+      </div>
+      <div class="adm-box"><h4>${esc(L('Appareils et connexions', 'Devices and connections'))}</h4>
+        <ul class="adm-mini" data-noi18n>${Object.entries(x.devices).sort((p, q) => q[1] - p[1]).map(([d, t]) => `<li><span>${esc(d)}</span><span></span><span class="muted-sm">${esc(ago(t))}</span></li>`).join('') || `<li><span class="muted-sm">—</span></li>`}</ul>
+        <p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(L('Dernières sessions', 'Recent sessions'))}</p>
+        <ul class="adm-mini" data-noi18n>${x.sessionLog.map(z => `<li><span>${esc(this.fmtDate(z.start))}</span><span class="muted-sm">${esc(z.dev)}</span><span>${esc(this.dur(z.end - z.start))}</span></li>`).join('') || `<li><span class="muted-sm">—</span></li>`}</ul>
+        <p class="muted-sm" style="margin:6px 0 0" data-noi18n>${esc(x.linked.length ? L(`Comptes utilisés depuis la même connexion internet (${x.networks} connexion${x.networks > 1 ? 's' : ''} connue${x.networks > 1 ? 's' : ''}) :`, `Accounts used from the same internet connection (${x.networks} known connection${x.networks > 1 ? 's' : ''}):`) : L('Aucun autre compte depuis les mêmes connexions internet.', 'No other account from the same internet connections.'))}</p>
+        ${x.linked.length ? `<div class="adm-linked">${x.linked.map(o => `<button type="button" data-adm-pick="${esc(o.key)}">${esc(o.username)}${o.guest ? ' · ' + esc(L('invité', 'guest')) : ''}</button>`).join('')}</div>` : ''}
+        <p class="hint" style="margin:0" data-noi18n>${esc(L('Plusieurs personnes d’une même famille, d’un même lycée ou d’un même Wi-Fi public partagent aussi une connexion : un lien n’est pas une preuve de triche.', 'Several people from the same family, school or public Wi-Fi also share a connection: a link is not proof of cheating.'))}</p>
+      </div>`;
   },
   async act(op, btn) {
     const a = this.cur; if (!a) return;
@@ -7368,7 +8319,7 @@ function renderOnline() {
   const on = Net.online;
   $('#online-count').textContent = on.length ? `(${on.length})` : '';
   $('#online-list').innerHTML = on.length
-    ? on.map(u => `<li>${u.admin ? ADMIN_TAG : ''}${u.badge ? `<span class="tag sm">${esc(u.badge)}</span>` : ''}<span class="who${u.admin ? ' is-admin' : ''}"${Cloud.admin ? ` data-adm-open="${esc(u.username)}" title="Gérer ce compte"` : ''}>${esc(u.username)}</span><span class="amt">${money(u.balance)}</span></li>`).join('')
+    ? on.map(u => `<li>${u.admin ? ADMIN_TAG : ''}${u.invisible ? INV_TAG : ''}${u.badge ? `<span class="tag sm">${esc(u.badge)}</span>` : ''}<span class="who${u.admin ? ' is-admin' : ''}"${Cloud.admin ? ` data-adm-open="${esc(u.username)}" title="Gérer ce compte"` : ''}>${esc(u.username)}</span><span class="amt">${money(u.balance)}</span></li>`).join('')
     : '<li class="empty">Personne n’est connecté pour l’instant.</li>';
   $('#bj-players').innerHTML = on.length
     ? on.map(u => `<span class="p">${u.admin ? ADMIN_TAG + ' ' : ''}${u.badge ? `<span class="tag sm">${esc(u.badge)}</span> ` : ''}${esc(u.username)}</span>`).join('')
@@ -7392,9 +8343,9 @@ function renderOnline() {
 }
 function renderBoard() {
   const list = Net.online.filter(u => u.username !== user).map(u => ({ ...u }));
-  if (user) list.push({ username: user, balance: S.balance, badge: S.equippedBadge, admin: !!Cloud.admin, me: true });
+  if (user) list.push({ username: user, balance: S.balance, badge: S.equippedBadge, admin: !!Cloud.admin, invisible: !!(Cloud.admin && Cloud.invisible), me: true });
   list.sort((a, b) => b.balance - a.balance);
-  const row = (p, i) => `<li class="${p.me ? 'me' : ''}"><span class="rank">${i + 1}</span><span class="who${p.admin ? ' is-admin' : ''}" title="${esc(p.username)}">${p.admin ? ADMIN_TAG + ' ' : ''}${p.badge ? `<span class="tag sm">${esc(p.badge)}</span> ` : ''}${esc(p.username)}</span><span class="amt">${cmoney(p.balance)}</span></li>`;
+  const row = (p, i) => `<li class="${p.me ? 'me' : ''}"><span class="rank">${i + 1}</span><span class="who${p.admin ? ' is-admin' : ''}" title="${esc(p.username)}">${p.admin ? ADMIN_TAG + ' ' : ''}${p.invisible ? INV_TAG + ' ' : ''}${p.badge ? `<span class="tag sm">${esc(p.badge)}</span> ` : ''}${esc(p.username)}</span><span class="amt">${cmoney(p.balance)}</span></li>`;
   const myIdx = list.findIndex(p => p.me);
   let html = list.slice(0, 8).map(row).join('');
   if (myIdx >= 8) html += `<li class="lb-gap" aria-hidden="true">…</li>` + row(list[myIdx], myIdx);
@@ -7495,6 +8446,8 @@ const VIEWS = [
   { id: 'pass', label: 'Pass de saison', group: 'Saison', icon: 'star' },
   { id: 'pantheon', label: 'Panthéon', group: 'Saison', icon: 'columns' },
   { id: 'grattage', label: 'Grattage', group: 'Jeux', icon: 'ticket' },
+  { id: 'descente', label: 'La Descente', group: 'Jeux', icon: 'race' },
+  { id: 'avent', label: 'Calendrier de l’Avent', group: 'Progression', icon: 'star' },
   { id: 'boutique', label: 'Boutique', group: 'Compte', icon: 'bag' },
   { id: 'stats', label: 'Statistiques et compte', group: 'Profil', icon: 'bars' },
   { id: 'social', label: 'Tchat et transferts', group: 'Communauté', icon: 'chat' },
@@ -7506,7 +8459,7 @@ const HUBS = [
   { id: 'accueil', label: 'Accueil', icon: 'home', views: ['salle'] },
   { id: 'jeux', label: 'Casino', icon: 'grid', views: ['jeux'] },
   { id: 'gagner', label: 'Gagner', short: 'Gagner', icon: 'plus', views: ['clicker', 'tir', 'coffre', 'taquin'] },
-  { id: 'progression', label: 'Progression', short: 'Progrès', icon: 'star', views: ['pass', 'objectifs', 'pantheon'] },
+  { id: 'progression', label: 'Progression', short: 'Progrès', icon: 'star', views: ['pass', 'avent', 'objectifs', 'pantheon'] },
   { id: 'boutique', label: 'Boutique', icon: 'bag', views: ['boutique'] },
   { id: 'communaute', label: 'Communauté', short: 'Social', icon: 'chat', views: ['social'] },
   { id: 'admin', label: 'Admin', icon: 'shield', views: ['admin'], adminOnly: true }, // visible seulement pour les administrateurs
@@ -7550,6 +8503,7 @@ function buildNav() {
     if (e.target.closest('#me-fast')) FastMode.toggle();
     if (e.target.closest('#me-bg')) BgFx.toggle();
     if (e.target.closest('#me-lang')) setLang(LANG === 'fr' ? 'en' : 'fr');
+    if (e.target.closest('#me-inv')) AdminUI.toggleInvisible();
     if (e.target.closest('#me-search')) { setMenu(false); Jump.open(); }
     if (e.target.closest('#me-claim')) { setMenu(false); showAuth(); authTab('register'); authStatus('Choisissez un pseudo et un mot de passe : votre partie d’invité est transférée sur ce compte.'); }
   });
@@ -7587,9 +8541,11 @@ function goNow(id) {
   if (id === 'secours') id = 'clicker'; // ancien lien
   if (id === 'arcade') id = 'tir';       // les mini-jeux ont maintenant chacun leur onglet
   if (LOBBY.some(g => g.id === id && g.seasonal) && SEASON_INFO && !Season.has(id)) { toast('Ce jeu de saison n’est pas disponible ce mois-ci.', 'info'); id = 'salle'; }
+  if (id === 'avent' && SEASON_INFO && !Advent.active()) id = 'pass';
   if (!VIEWS.some(v => v.id === id)) id = 'salle';
   if (id === 'admin' && !Cloud.admin) id = 'salle'; // page réservée (le serveur vérifie de toute façon chaque action)
   currentView = id;
+  if (user) Net.emit('presence', { view: id }); // page ouverte, visible par les administrateurs
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
   const hub = hubOf(id);
   if (hub.views.includes(id)) NavMemory.set(hub.id, id);
@@ -7597,10 +8553,11 @@ function goNow(id) {
   const sub = $('#subtabs');
   if (hub.views.length > 1 && !isGameView(id) && hub.views.includes(id)) {
     sub.hidden = false;
-    const html = hub.views.map(v => { const vv = VIEWS.find(x => x.id === v); return `<button type="button" class="st-btn" role="tab" data-sub="${v}" aria-current="${v === id ? 'page' : 'false'}">${esc(vv.label)}${v === 'objectifs' || v === 'pass' ? `<span class="nav-count" data-count="${v}" hidden></span>` : ''}</button>`; }).join('');
-    if (sub.dataset.hub !== hub.id) { sub.innerHTML = html + '<span class="st-ind" id="st-ind"></span>'; sub.dataset.hub = hub.id; }
+    const html = hub.views.filter(v => v !== 'avent' || Advent.active()).map(v => { const vv = VIEWS.find(x => x.id === v); return `<button type="button" class="st-btn" role="tab" data-sub="${v}" aria-current="${v === id ? 'page' : 'false'}">${esc(vv.label)}${['objectifs', 'pass', 'avent'].includes(v) ? `<span class="nav-count" data-count="${v}" hidden></span>` : ''}</button>`; }).join('');
+    const key = hub.id + (Advent.active() ? '+a' : '');
+    if (sub.dataset.hub !== key) { sub.innerHTML = html + '<span class="st-ind" id="st-ind"></span>'; sub.dataset.hub = key; }
     else $$('#subtabs .st-btn').forEach(b => b.setAttribute('aria-current', b.dataset.sub === id ? 'page' : 'false'));
-    Goals.check(); Pass.badge();
+    Goals.check(); Pass.badge(); Advent.badge();
   } else { sub.hidden = true; sub.dataset.hub = ''; }
   requestAnimationFrame(placeIndicators);
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
@@ -7616,6 +8573,9 @@ function goNow(id) {
   if (id === 'taquin') Taquin.render();
   if (id !== 'tir') Tir.abandon();
   if (id === 'pantheon') Pantheon.render();
+  if (id === 'avent') Advent.render();
+  if (id === 'descente') { Sled.resize(); Sled.render(); }
+  if (id !== 'descente') Sled.abandon();
   if (id === 'admin') AdminUI.show();
   if (id === 'salle') { renderSeasonUI(); renderHome(); }
   if (id === 'plinko') Plinko.resize();
@@ -7687,6 +8647,7 @@ function renderUser() {
   $('#guest-btn').textContent = user && isGuest ? 'Continuer en invité' : 'Essayer en invité, sans créer de compte';
   $('#user-name').innerHTML = user ? `${Cloud.admin ? ADMIN_TAG : ''}${S.equippedBadge ? `<span class="tag sm">${esc(S.equippedBadge)}</span>` : ''}${esc(user)}` : 'Non connecté';
   $$('[data-admin-only]').forEach(el => { el.hidden = !Cloud.admin; });
+  if (typeof AdminUI !== 'undefined') AdminUI.renderInvisible();
   requestAnimationFrame(placeIndicators);
   $('#user-kind').textContent = !user ? '' : isGuest ? 'Invité, partie sur cet appareil' : 'Compte en ligne';
   $('#logout-btn').setAttribute('aria-label', !user ? 'Se connecter' : isGuest ? 'Créer un compte ou se connecter' : 'Se déconnecter');
@@ -7761,7 +8722,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
@@ -7769,6 +8730,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.prompt = (msg, d) => p(I18N.tr(msg) || msg, d);
   }
   $('#me-lang').textContent = LANG === 'fr' ? 'English version' : 'Version française';
+  if (PREVIEW_NOEL) document.body.insertAdjacentHTML('beforeend', `<div class="preview-tag" data-noi18n>${L('Aperçu de la saison de Noël : seul l’affichage change, sur cet appareil.', 'Christmas season preview: only the display changes, on this device.')} <a href="${location.pathname}">${L('Quitter l’aperçu', 'Leave preview')}</a></div>`);
   $('#arcade-cards').addEventListener('click', e => { const b = e.target.closest('[data-go-view]'); if (b) go(b.dataset.goView); });
   $('#view-pass').addEventListener('click', e => { const b = e.target.closest('[data-pass-claim]'); if (b) { const [tr, l] = b.dataset.passClaim.split(':'); Pass.claim(tr, Number(l)); } if (e.target.closest('#pass-claim-all')) Pass.claimAll(); });
   setInterval(() => { if (currentView === 'salle') { renderSeasonUI(); renderHome(); } if (currentView === 'jeux') filterGames(); }, 30000);
