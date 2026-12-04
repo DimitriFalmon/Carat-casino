@@ -932,6 +932,9 @@ button.cf-slot{cursor:pointer;transition:border-color var(--t-ui) ease,transform
   .bn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--faint);font-size:11px;font-weight:500;padding:6px 2px;border-radius:10px;cursor:pointer;position:relative;
     transition:color var(--t-ui) ease,transform var(--t-press) var(--ease-out)}
   .bn-btn:active{transform:scale(.94)}
+  .bn-btn{min-width:0}
+  .bn-btn > span:not(.nav-count){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (max-width:600px){ .bottomnav{padding-left:2px;padding-right:2px} .bn-btn{font-size:9.5px;letter-spacing:-.01em;padding:6px 0;gap:3px} .bn-btn svg{width:20px;height:20px} }
   .bn-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .bn-btn[aria-current="page"]{color:var(--ink)}
   .bn-btn[aria-current="page"] svg{color:var(--brass)}
@@ -1294,6 +1297,77 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
 .luge-keys kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);font:700 12px/1.2 var(--font,inherit);color:var(--ink);text-align:center}
 .season-countdown.noel{border-color:rgba(224,72,72,.55);background:radial-gradient(ellipse at 50% 0%,rgba(224,72,72,.2),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(63,191,127,.14),transparent 70%),color-mix(in srgb,var(--panel) 92%,transparent)}
 .season-countdown.noel .sc-label{color:#F4DDA0}
+/* ---------- Banque ---------- */
+.bank-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.bank-stats .tile-card{border:1px solid var(--line-soft);border-radius:var(--r-panel,16px);background:var(--panel)}
+.bank-list{display:flex;flex-direction:column;gap:10px}
+.bank-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2)}
+.bank-item.ready{border-color:rgba(63,191,127,.5)}
+.bank-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--brass);font-weight:800}
+.bank-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.bank-item.ready .bank-ic{color:var(--jade)}
+.bank-main b{font-family:var(--display);font-weight:600;font-size:18px}
+.bank-main small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.bank-main .bar{margin:8px 0 4px}
+.bank-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.bank-side b{font-family:var(--display);font-weight:600}
+.bank-side b.up{color:var(--jade)}
+.bank-side small{font-size:12px;color:var(--jade)}
+.bank-side .btn{margin-top:4px}
+.hint.warn{color:var(--brass)}
+@media (max-width:720px){ .bank-stats{grid-template-columns:minmax(0,1fr)} .bank-item{grid-template-columns:auto minmax(0,1fr)} .bank-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between} }
+/* ---------- Factions ---------- */
+.ftag{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:2px 7px;border-radius:7px;font:800 11px/1.3 var(--mono,monospace);letter-spacing:.06em;color:var(--fc);background:color-mix(in srgb,var(--fc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 55%,transparent);vertical-align:middle}
+.fa-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.fa-card{border-color:color-mix(in srgb,var(--fc) 50%,var(--line))!important;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--fc) 16%,transparent),transparent 60%),var(--panel)!important}
+.fa-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.fa-head .ftag{font-size:16px;padding:8px 10px;min-width:58px}
+.fa-head h3{font-family:var(--display);font-weight:600;font-size:24px;margin:0}
+.fa-motto{color:var(--muted);font-style:italic;margin:4px 0 0;font-size:14px}
+.fa-rankbig{text-align:right}.fa-rankbig small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.fa-rankbig b{font-family:var(--display);font-size:34px;font-weight:600;color:var(--fc)}.fa-rankbig sup{font-size:14px}
+.fa-pot{margin:18px 0 6px}.fa-pot small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:800}
+.fa-pot b{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);color:var(--brass)}
+.fa-tier{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;margin-bottom:14px}.fa-tier small{grid-column:2;font-size:12px;color:var(--muted)}
+.fa-tier-name{font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel-2);white-space:nowrap}
+.fa-tier-name.t1{color:#D9925A}.fa-tier-name.t2{color:#C9D3DE}.fa-tier-name.t3{color:#F2C94C}.fa-tier-name.t4{color:#9FE3E8}.fa-tier-name.t5{color:#B8A6FF}.fa-tier-name.t6{color:#FF7A9C}
+.fa-dep{display:flex;gap:8px;margin-top:10px}.fa-dep .input{flex:1;min-width:0}
+.fa-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fa-colors button{width:26px;height:26px;border-radius:50%;border:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 2px var(--panel),0 0 0 3px transparent}
+.fa-colors button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.fa-members,.fa-invites,.fa-log,.fa-rank{list-style:none;margin:0;padding:0}
+.fa-members li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--hair,var(--line-soft))}
+.fa-members li:first-child{border-top:0}
+.fa-dot{width:8px;height:8px;border-radius:50%;background:var(--line)}.fa-dot.on{background:var(--jade)}
+.fa-who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.fa-who small{color:var(--faint);font-weight:500}
+.fa-role{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--panel-2);color:var(--muted)}
+.fa-role.r-chef{color:var(--brass)}.fa-role.r-officier{color:var(--jade)}
+.fa-given{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fa-acts{grid-column:2/-1;display:flex;gap:12px;flex-wrap:wrap}
+.link-btn.danger{color:var(--red-hi,#F06464)}
+.fa-invites li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line-soft)}.fa-invites li:first-child{border-top:0}
+.fa-invites small{color:var(--faint);font-size:12px}.fa-invites .btn-row{margin-left:auto}
+.fa-inv-panel{border-color:rgba(63,191,127,.5)!important}
+.fa-exit{margin-top:14px}
+.fa-log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:6px 0;font-size:13px;border-top:1px solid var(--line-soft)}.fa-log li:first-child{border-top:0}
+.fa-log time{color:var(--faint);white-space:nowrap}
+.fa-rank li > button{width:100%;display:grid;grid-template-columns:28px auto minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:10px 8px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.fa-rank li > button:hover{background:var(--panel-2)}
+.fa-rank li.me > button{background:color-mix(in srgb,var(--brass) 10%,transparent)}
+.fa-pos{font-family:var(--display);font-weight:600;color:var(--faint);text-align:center}
+.fa-rank .p1 .fa-pos{color:#F2C94C}.fa-rank .p2 .fa-pos{color:#C9D3DE}.fa-rank .p3 .fa-pos{color:#D9925A}
+.fa-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fa-mem{font-size:12px;color:var(--faint)}
+.fa-rank b{font-variant-numeric:tabular-nums;color:var(--brass)}
+.fa-peek{padding:4px 8px 10px 46px}
+.fa-tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.fa-tiers div{padding:10px;border-radius:12px;background:var(--panel-2);border:1px solid transparent}
+.fa-tiers div.got{border-color:rgba(63,191,127,.45)}
+.fa-tiers dd{margin:6px 0 2px;font-family:var(--display);font-weight:600}
+.fa-tiers small{font-size:11px;color:var(--muted)}
+.fa-form-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
+@media (max-width:900px){ .fa-grid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:560px){ .fa-rank li > button{grid-template-columns:24px auto minmax(0,1fr) auto} .fa-rank .fa-tier-name,.fa-rank .fa-mem{display:none} .fa-head{grid-template-columns:auto minmax(0,1fr)} .fa-rankbig{grid-column:1/-1;text-align:left} }
 </style>
 </head>
 <body>
@@ -1666,6 +1740,41 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
       </header>
       <div class="panel"><h3 class="panel-title">Votre Héritage</h3><div class="heritage" id="heritage-list"></div></div>
       <div id="hall-list" class="stack"></div>
+    </section>
+
+    <!-- ===== Banque ===== -->
+    <section class="view" id="view-banque" aria-labelledby="h-banque">
+      <header class="view-head">
+        <h2 id="h-banque">Banque</h2>
+        <p>Placez votre argent dans le coffre-fort pour le faire fructifier. Chaque dépôt est bloqué 24 heures, puis rapporte des intérêts pour chaque journée complète passée au coffre, jusqu’à 7 jours.</p>
+      </header>
+      <div class="bank-stats">
+        <div class="tile-card"><span class="tc-label">Taux par jour</span><span class="tc-value" id="bank-rate" data-noi18n>2 %</span><span class="tc-sub" id="bank-rate-sub"></span></div>
+        <div class="tile-card"><span class="tc-label">Placé au coffre</span><span class="tc-value" id="bank-total" data-noi18n>0</span><span class="tc-sub">Compte dans le classement de fin de saison</span></div>
+        <div class="tile-card"><span class="tc-label">Valeur actuelle</span><span class="tc-value" id="bank-value" data-noi18n>0</span><span class="tc-sub">Dépôts : <b id="bank-slots" data-noi18n>0 / 5</b></span></div>
+      </div>
+      <div class="game-grid">
+        <div class="panel">
+          <h3 class="panel-title">Votre coffre-fort</h3>
+          <div class="bank-list" id="bank-list"></div>
+        </div>
+        <div class="panel stack">
+          <div class="field"><span>Montant à déposer</span><div data-bet="banque" data-min="100" data-value="1000.00"></div></div>
+          <button class="btn btn-brass btn-lg" id="bank-go" type="button">Déposer au coffre</button>
+          <p class="hint">Dépôt minimum : 100 $. Jusqu’à 5 dépôts en même temps. Le taux est fixé au moment du dépôt. Les factions à partir du palier Bronze donnent un meilleur taux à leurs membres.</p>
+          <div><h3 class="panel-title">Gain selon la durée</h3><dl class="luge-table" id="bank-table"></dl></div>
+          <p class="hint warn">Le coffre se vide à la fin de la saison comme le reste du solde : récupérez vos dépôts avant la fin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Factions ===== -->
+    <section class="view" id="view-factions" aria-labelledby="h-factions">
+      <header class="view-head">
+        <h2 id="h-factions">Factions</h2>
+        <p>Formez une équipe avec d’autres joueurs et remplissez ensemble la cagnotte de votre faction. L’objectif : devenir la faction la plus riche du site. Les trois premières de la saison gagnent un titre pour tous leurs membres.</p>
+      </header>
+      <div id="fa-body"></div>
     </section>
 
     <!-- ===== Calendrier de l'Avent ===== -->
@@ -2154,7 +2263,7 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
           <form class="panel stack" id="transfer-form">
             <h3 class="panel-title" style="margin:0">Envoyer de l’argent</h3>
             <div class="field"><label for="tr-target">Destinataire</label><input id="tr-target" class="input" list="tr-list" placeholder="Pseudo d’un joueur connecté" autocomplete="off"><datalist id="tr-list"></datalist></div>
-            <div class="field"><label for="tr-amount">Montant ($)</label><input id="tr-amount" class="input" type="number" inputmode="decimal" min="1" step="any" value="10"></div>
+            <div class="field"><label for="tr-amount">Montant ($)</label><input id="tr-amount" class="input" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
             <button class="btn btn-go btn-lg" type="submit">Envoyer les fonds</button>
           </form>
           <div class="panel">
@@ -2235,7 +2344,20 @@ const r2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 const floor2 = n => Math.floor(n * 100 + 1e-9) / 100;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NUM = new Intl.NumberFormat(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const money = n => { const v = Number.isFinite(+n) ? +n : 0; return LANG === 'en' ? (v < 0 ? '-$' : '$') + NUM.format(Math.abs(v)) : NUM.format(v) + '\u00a0$'; };
+/* Au-delà d'un milliard : lettres a, b, c… (1a = 1 milliard, 1b = 1 000 milliards, 1c = 1 million de milliards…) */
+const bigLetters = e => { let s = '', n = e; do { s = String.fromCharCode(97 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0); return s; };
+const bigUnit = v => { const a = Math.abs(v); if (!(a >= 1e9) || !Number.isFinite(a)) return null; let e = Math.floor(Math.log10(a) / 3) - 3; if (Math.abs(v) < Math.pow(1000, e + 3)) e--; return { div: Math.pow(1000, e + 3), s: bigLetters(e) }; };
+const bigNum = v => { const u = bigUnit(v); if (!u) return null; const x = Math.floor(Math.abs(v) / u.div * 100 + 1e-9) / 100; return (v < 0 ? '-' : '') + NUM.format(x) + u.s; };
+const money = n => { const v = Number.isFinite(+n) ? +n : 0, b = bigNum(v); if (b) return LANG === 'en' ? (v < 0 ? '-$' : '$') + b.replace(/^-/, '') : b + '\u00a0$'; return LANG === 'en' ? (v < 0 ? '-$' : '$') + NUM.format(Math.abs(v)) : NUM.format(v) + '\u00a0$'; };
+/* Montant tapé par le joueur : « 2,5a », « 1500000 », « 3b »… */
+function parseAmt(str) {
+  const t = String(str == null ? '' : str).trim().replace(/[\s\u00a0\u202f$]/g, '').replace(',', '.').toLowerCase();
+  const m = /^(\d*\.?\d+)([a-z]{0,2})$/.exec(t); if (!m) return NaN;
+  if (!m[2]) return parseFloat(m[1]);
+  let e = 0; for (const ch of m[2]) e = e * 26 + (ch.charCodeAt(0) - 96); e -= 1;
+  return parseFloat(m[1]) * Math.pow(1000, e + 3);
+}
+const amtInput = v => { const u = bigUnit(v); return u ? String(Math.floor(v / u.div * 1000 + 1e-9) / 1000) + u.s : r2(v).toFixed(2); };
 const fmtX = m => NUM.format(m) + '×';
 // « Réduire les animations » ne coupe que les effets décoratifs (confettis…) :
 // la durée des jeux est la même pour tous les joueurs.
@@ -2454,10 +2576,10 @@ function readBet(key) {
   if (!user) { showAuth(); return null; }
   const inp = $('#bet-' + key);
   const min = Number(inp.min) || 0.01;
-  const v = r2(parseFloat(String(inp.value).replace(',', '.')));
+  const v = r2(parseAmt(inp.value));
   if (!Number.isFinite(v) || v < min) { toast(`Mise minimum : ${money(min)}.`, 'error'); inp.focus(); return null; }
   if (v > S.balance + 1e-9) { toast(`Solde insuffisant : il vous reste ${money(S.balance)}.`, 'error'); return null; }
-  inp.value = v.toFixed(2);
+  inp.value = amtInput(v);
   return v;
 }
 function lockBet(key, on) {
@@ -3962,7 +4084,7 @@ const Loto = {
 
 /* ---------- Classement flottant ---------- */
 const COMPACT = new Intl.NumberFormat(LOC, { notation: 'compact', maximumFractionDigits: 1 });
-const cmoney = n => (LANG === 'en' ? '$' + COMPACT.format(n) : COMPACT.format(n) + '\u00a0$'); // montant court : « 48,3 k $ » ou « $48.3K »
+const cmoney = n => { const b = bigUnit(n) && (n < 0 ? '-' : '') + (Math.floor(Math.abs(n) / bigUnit(n).div * 10) / 10).toLocaleString(LOC) + bigUnit(n).s; return LANG === 'en' ? '$' + (b || COMPACT.format(n)) : (b || COMPACT.format(n)) + '\u00a0$'; }; // montant court : « 48,3 k $ » ou « $48.3K »
 const LB = {
   init() {
     let open = store.get('cyber_casino_lb');
@@ -5228,7 +5350,42 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `Acheter 5 améliorations du clicker ⇒ Buy 5 clicker upgrades
+const I18N_DICT = `Banque ⇒ Bank
+Factions ⇒ Factions
+Placez votre argent dans le coffre-fort pour le faire fructifier. Chaque dépôt est bloqué 24 heures, puis rapporte des intérêts pour chaque journée complète passée au coffre, jusqu’à 7 jours. ⇒ Put your money in the vault to make it grow. Each deposit is locked for 24 hours, then earns interest for every full day spent in the vault, up to 7 days.
+Taux par jour ⇒ Daily rate
+Placé au coffre ⇒ In the vault
+Compte dans le classement de fin de saison ⇒ Counts in the end-of-season ranking
+Valeur actuelle ⇒ Current value
+Dépôts : ⇒ Deposits:
+Votre coffre-fort ⇒ Your vault
+Montant à déposer ⇒ Amount to deposit
+Déposer au coffre ⇒ Deposit in the vault
+Dépôt minimum : 100 $. Jusqu’à 5 dépôts en même temps. Le taux est fixé au moment du dépôt. Les factions à partir du palier Bronze donnent un meilleur taux à leurs membres. ⇒ Minimum deposit: $100. Up to 5 deposits at a time. The rate is fixed when you deposit. Factions from the Bronze tier give their members a better rate.
+Gain selon la durée ⇒ Gain by duration
+Le coffre se vide à la fin de la saison comme le reste du solde : récupérez vos dépôts avant la fin. ⇒ The vault is emptied at the end of the season like the rest of your balance: collect your deposits before the end.
+Formez une équipe avec d’autres joueurs et remplissez ensemble la cagnotte de votre faction. L’objectif : devenir la faction la plus riche du site. Les trois premières de la saison gagnent un titre pour tous leurs membres. ⇒ Team up with other players and fill your faction’s pot together. The goal: become the richest faction on the site. The top three of the season win a title for all their members.
+Fondée ⇒ Founded
+Bronze ⇒ Bronze
+Argent ⇒ Silver
+Or ⇒ Gold
+Platine ⇒ Platinum
+Diamant ⇒ Diamond
+Légende ⇒ Legend
+Vous faites déjà partie d’une faction. ⇒ You are already in a faction.
+Ce nom de faction est déjà pris. ⇒ This faction name is already taken.
+Ce sigle est déjà pris. ⇒ This tag is already taken.
+Seuls le chef et les officiers peuvent inviter. ⇒ Only the leader and officers can invite.
+Ce joueur n’existe pas. ⇒ This player does not exist.
+Cette invitation n’est plus valable. ⇒ This invitation is no longer valid.
+Nommez d’abord un autre chef, ou dissolvez la faction. ⇒ Appoint another leader first, or disband the faction.
+Seul le chef peut changer les rôles. ⇒ Only the leader can change roles.
+Tapez le sigle de la faction pour confirmer. ⇒ Type the faction tag to confirm.
+Ce dépôt n’existe plus. ⇒ This deposit no longer exists.
+5 dépôts au maximum : récupérez-en un d’abord. ⇒ 5 deposits at most: collect one first.
+Créez un compte pour fonder une faction. ⇒ Create an account to found a faction.
+Les invités ne peuvent pas rejoindre de faction. ⇒ Guests cannot join a faction.
+Acheter 5 améliorations du clicker ⇒ Buy 5 clicker upgrades
 Atelier du Père Noël ⇒ Santa’s workshop
 Boules de Noël ⇒ Christmas baubles
 Cadeau ⇒ Gift
@@ -7278,6 +7435,216 @@ const Sled = {
   }
 };
 
+/* ---------- Banque : coffre-fort à intérêts (tout est vérifié par le serveur) ---------- */
+const BANK = { rate: 0.02, lockMs: 24 * 3600 * 1000, maxDays: 7, min: 100, slots: 5 };
+const Bank = {
+  busy: false,
+  list() { return Array.isArray(S.bank) ? S.bank : []; },
+  days(b, now = Crash.now()) { return Math.min(BANK.maxDays, Math.floor((now - b.at) / BANK.lockMs)); },
+  value(b, now) { return r2(b.amount * Math.pow(1 + b.rate, this.days(b, now))); },
+  rate() { return BANK.rate + (Factions.bonus() || 0); },
+  total() { return r2(this.list().reduce((t, b) => t + b.amount, 0)); },
+  init() {
+    $('#bank-go').addEventListener('click', () => this.deposit());
+    $('#bank-list').addEventListener('click', e => { const b = e.target.closest('[data-bank-out]'); if (b) this.withdraw(b.dataset.bankOut); });
+    setInterval(() => { if (currentView === 'banque') this.render(); }, 1000);
+  },
+  async deposit() {
+    if (this.busy) return;
+    if (this.list().length >= BANK.slots) { toast(L(`${BANK.slots} dépôts au maximum : récupérez-en un d’abord.`, `${BANK.slots} deposits at most: collect one first.`), 'error'); return; }
+    const amt = readBet('banque'); if (amt == null) return;
+    this.busy = true;
+    const res = await Srv.act('bank_deposit', { amount: amt });
+    this.busy = false;
+    if (!res) return;
+    toast(L(`${money(amt)} déposés au coffre à ${this.pct(res.deposit.rate)} par jour. Disponible dans 24 h.`, `${money(amt)} deposited in the vault at ${this.pct(res.deposit.rate)} a day. Available in 24 h.`), 'success');
+    this.render();
+  },
+  async withdraw(id) {
+    if (this.busy) return;
+    this.busy = true;
+    const res = await Srv.act('bank_withdraw', { id });
+    this.busy = false;
+    if (!res) return;
+    toast(L(`Coffre ouvert : ${money(res.got)} récupérés, dont ${money(res.interest)} d’intérêts.`, `Vault opened: ${money(res.got)} collected, including ${money(res.interest)} in interest.`), 'success');
+    if (res.interest > 0) celebrate();
+    this.render();
+  },
+  pct(r) { return (r * 100).toLocaleString(LOC, { maximumFractionDigits: 2 }) + ' %'; },
+  left(ms) { const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000); return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min ${String(s).padStart(2, '0')}`; },
+  render() {
+    if (!$('#bank-list')) return;
+    const now = Crash.now(), list = this.list(), bonus = Factions.bonus();
+    $('#bank-rate').textContent = this.pct(this.rate());
+    $('#bank-rate-sub').textContent = bonus ? L(`dont +${this.pct(bonus)} grâce au palier de votre faction`, `including +${this.pct(bonus)} from your faction’s tier`) : L('rejoignez une faction à palier pour un meilleur taux', 'join a faction with a tier for a better rate');
+    $('#bank-total').textContent = money(this.total());
+    $('#bank-value').textContent = money(list.reduce((t, b) => t + this.value(b, now), 0));
+    $('#bank-slots').textContent = `${list.length} / ${BANK.slots}`;
+    $('#bank-go').disabled = !user || list.length >= BANK.slots;
+    setHTML($('#bank-list'), list.length ? list.slice().sort((a, b) => a.at - b.at).map(b => {
+      const lock = b.at + BANK.lockMs - now, d = this.days(b, now), v = this.value(b, now);
+      const next = d < BANK.maxDays ? b.at + (d + 1) * BANK.lockMs - now : 0;
+      const pct = lock > 0 ? (1 - lock / BANK.lockMs) * 100 : 100;
+      return `<div class="bank-item${lock > 0 ? ' locked' : ' ready'}">
+        <span class="bank-ic">${lock > 0 ? ICONS.lock : '✓'}</span>
+        <div class="bank-main"><b>${money(b.amount)}</b><small>${L('déposé le', 'deposited on')} ${new Date(b.at).toLocaleString(LOC, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · ${this.pct(b.rate)} ${L('par jour', 'a day')}</small>
+          <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+          <small>${lock > 0 ? L(`Verrouillé encore ${this.left(lock)}`, `Locked for another ${this.left(lock)}`) : d >= BANK.maxDays ? L(`Intérêts au maximum (${BANK.maxDays} jours)`, `Interest maxed out (${BANK.maxDays} days)`) : L(`${d} jour${d > 1 ? 's' : ''} d’intérêts · prochain dans ${this.left(next)}`, `${d} day${d > 1 ? 's' : ''} of interest · next in ${this.left(next)}`)}</small></div>
+        <div class="bank-side"><b class="${v > b.amount ? 'up' : ''}">${money(v)}</b>${v > b.amount ? `<small>+${money(v - b.amount)}</small>` : ''}
+          <button class="btn ${lock > 0 ? 'btn-ghost' : 'btn-go'}" type="button" data-bank-out="${esc(b.id)}" ${lock > 0 ? 'disabled' : ''}>${lock > 0 ? L('Verrouillé', 'Locked') : L('Récupérer', 'Collect')}</button></div></div>`;
+    }).join('') : `<p class="muted-sm">${user ? L('Votre coffre est vide. Déposez de l’argent pour le faire fructifier.', 'Your vault is empty. Deposit money to make it grow.') : L('Connectez-vous pour ouvrir votre coffre.', 'Sign in to open your vault.')}</p>`);
+    setHTML($('#bank-table'), [1, 2, 3, 5, 7].map(dd => `<div><dt>${dd} ${L(dd > 1 ? 'jours' : 'jour', dd > 1 ? 'days' : 'day')}</dt><dd>+${this.pct(Math.pow(1 + this.rate(), dd) - 1)}</dd></div>`).join(''));
+  }
+};
+
+/* ---------- Factions : équipes, cagnotte commune, classement de la saison ---------- */
+const FACTION_COLORS = ['#E6BE62', '#E04848', '#3FBF7F', '#4C8DF0', '#A66CF0', '#F08A3C', '#3CC8D8', '#F06CA8'];
+const ROLE_NAME = { chef: () => L('Chef', 'Leader'), officier: () => L('Officier', 'Officer'), membre: () => L('Membre', 'Member') };
+const ftag = (tag, color) => tag ? `<span class="ftag" style="--fc:${esc(color || '#E6BE62')}" data-noi18n>${esc(tag)}</span>` : '';
+const Factions = {
+  data: null, open: null, busy: false, loadedAt: 0,
+  bonus() { const m = this.data && this.data.mine; return m && this.data.tiers ? this.data.tiers[m.tier].bank / 100 : 0; },
+  tierName(i) { const t = this.data && this.data.tiers && this.data.tiers[i]; return t ? (I18N.tr ? I18N.tr(t.name) || t.name : t.name) : ''; },
+  init() {
+    const v = $('#view-factions');
+    v.addEventListener('click', e => {
+      const b = e.target.closest('[data-fa]'); if (!b) return;
+      const act = b.dataset.fa, who = b.dataset.who;
+      if (act === 'accept' || act === 'decline') this.op('answer', { id: b.dataset.id, accept: act === 'accept' });
+      else if (act === 'kick' && confirm(L(`Exclure ${who} de la faction ?`, `Remove ${who} from the faction?`))) this.op('kick', { username: who });
+      else if (act === 'officier' || act === 'membre') this.op('role', { username: who, role: act });
+      else if (act === 'chef' && confirm(L(`Nommer ${who} chef ? Vous deviendrez officier.`, `Make ${who} leader? You will become an officer.`))) this.op('role', { username: who, role: 'chef' });
+      else if (act === 'uninvite') this.op('cancel_invite', { username: who });
+      else if (act === 'leave' && confirm(L('Quitter la faction ? Ce que vous avez versé reste dans la cagnotte.', 'Leave the faction? What you paid in stays in the pot.'))) this.op('leave');
+      else if (act === 'disband') { const t = prompt(L(`Dissoudre la faction ? La cagnotte sera perdue. Tapez le sigle ${this.data.mine.tag} pour confirmer.`, `Disband the faction? The pot will be lost. Type the tag ${this.data.mine.tag} to confirm.`)); if (t) this.op('disband', { confirm: t }); }
+      else if (act === 'view') this.view(b.dataset.id);
+      else if (act === 'color') { $$('[data-fa="color"]', v).forEach(x => x.setAttribute('aria-pressed', String(x === b))); this.color = b.dataset.color; if (this.data && this.data.mine && this.data.mine.myRole === 'chef' && b.closest('#fa-mine')) this.op('edit', { color: this.color }); }
+    });
+    v.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      if (f.id === 'fa-create') this.op('create', { name: $('#fa-name').value, tag: $('#fa-tag').value, motto: $('#fa-motto').value, color: this.color || FACTION_COLORS[0] });
+      if (f.id === 'fa-invite') { const n = $('#fa-inv-name').value.trim(); if (n) this.op('invite', { username: n }).then(ok => { if (ok) $('#fa-inv-name').value = ''; }); }
+      if (f.id === 'fa-deposit') this.deposit();
+    });
+    v.addEventListener('input', e => { if (e.target.id === 'fa-tag') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); });
+    setInterval(() => { if (currentView === 'factions' && Date.now() - this.loadedAt > 15000) this.load(); }, 5000);
+  },
+  async load() {
+    if (!user || !Net.ready()) { this.render(); return; }
+    const res = await Net.request('faction', { op: 'get' }, 12000);
+    if (res && res.ok) { this.data = res; this.loadedAt = Date.now(); }
+    this.render();
+    if (currentView === 'banque') Bank.render();
+  },
+  async op(op, data = {}) {
+    if (this.busy) return false;
+    this.busy = true;
+    const res = await Net.request('faction', { op, ...data }, 12000);
+    this.busy = false;
+    if (!res || !res.ok) { toast((res && res.msg) || L('Action refusée.', 'Action refused.'), 'error'); return false; }
+    if (res.st) Srv.apply(res.st);
+    const msg = {
+      create: L('Votre faction est fondée ! Invitez des joueurs et remplissez la cagnotte.', 'Your faction is founded! Invite players and fill the pot.'),
+      invite: L(`Invitation envoyée à ${data.username}.`, `Invitation sent to ${data.username}.`),
+      answer: data.accept ? L('Bienvenue dans la faction !', 'Welcome to the faction!') : L('Invitation déclinée.', 'Invitation declined.'),
+      leave: L('Vous avez quitté la faction.', 'You left the faction.'),
+      disband: L('Faction dissoute.', 'Faction disbanded.'),
+      deposit: res.newTier ? L(`Nouveau palier atteint : ${this.tierName(res.tier)} !`, `New tier reached: ${this.tierName(res.tier)}!`) : L(`${money(data.amount)} versés dans la cagnotte.`, `${money(data.amount)} paid into the pot.`)
+    }[op];
+    if (msg) toast(msg, 'success');
+    if (op === 'create' || (op === 'deposit' && res.newTier) || (op === 'answer' && data.accept)) celebrate();
+    await this.load();
+    return true;
+  },
+  async deposit() {
+    const v = r2(parseAmt($('#fa-dep').value));
+    if (!Number.isFinite(v) || v < 1) { toast(L('Montant minimum : 1 $.', 'Minimum amount: $1.'), 'error'); return; }
+    if (v > S.balance + 1e-9) { toast(L(`Solde insuffisant : il vous reste ${money(S.balance)}.`, `Insufficient balance: you have ${money(S.balance)} left.`), 'error'); return; }
+    if (v >= 100000 && !confirm(L(`Verser ${money(v)} dans la cagnotte ? Cet argent ne pourra plus être retiré.`, `Pay ${money(v)} into the pot? This money can never be withdrawn.`))) return;
+    this.op('deposit', { amount: v }).then(ok => { if (ok && $('#fa-dep')) $('#fa-dep').value = ''; });
+  },
+  async view(id) {
+    if (this.open && this.open.id === id) { this.open = null; this.render(); return; }
+    const res = await Net.request('faction', { op: 'view', id }, 12000);
+    if (res && res.ok) { this.open = res.faction; this.render(); }
+  },
+  tierBar(f) {
+    const tiers = this.data.tiers, nx = tiers[f.tier + 1], cur = tiers[f.tier];
+    const pct = nx ? Math.min(100, ((f.treasury - cur.min) / (nx.min - cur.min)) * 100) : 100;
+    return `<div class="fa-tier"><span class="fa-tier-name t${f.tier}">${esc(this.tierName(f.tier))}</span><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <small>${nx ? L(`${money(nx.min - f.treasury)} avant le palier ${this.tierName(f.tier + 1)}`, `${money(nx.min - f.treasury)} to the ${this.tierName(f.tier + 1)} tier`) : L('Palier maximum atteint', 'Top tier reached')}</small></div>`;
+  },
+  members(f, canAct) {
+    const me = f.myRole;
+    return `<ul class="fa-members">${f.list.map(m => {
+      const self = m.username === user, acts = [];
+      if (canAct && !self) {
+        if (me === 'chef') {
+          acts.push(m.role === 'membre' ? `<button type="button" class="link-btn" data-fa="officier" data-who="${esc(m.username)}">${L('Promouvoir', 'Promote')}</button>` : m.role === 'officier' ? `<button type="button" class="link-btn" data-fa="membre" data-who="${esc(m.username)}">${L('Rétrograder', 'Demote')}</button>` : '');
+          acts.push(`<button type="button" class="link-btn" data-fa="chef" data-who="${esc(m.username)}">${L('Nommer chef', 'Make leader')}</button>`);
+        }
+        if (me === 'chef' || (me === 'officier' && m.role === 'membre')) acts.push(`<button type="button" class="link-btn danger" data-fa="kick" data-who="${esc(m.username)}">${L('Exclure', 'Remove')}</button>`);
+      }
+      return `<li><span class="fa-dot${m.online ? ' on' : ''}"></span><span class="fa-who" data-noi18n>${esc(m.username)}${self ? ` <small>(${L('vous', 'you')})</small>` : ''}</span>
+        <span class="fa-role r-${m.role}">${ROLE_NAME[m.role]()}</span><span class="fa-given" data-noi18n>${money(m.given)}</span>${acts.length ? `<span class="fa-acts">${acts.join('')}</span>` : ''}</li>`;
+    }).join('')}</ul>`;
+  },
+  rankList() {
+    const r = this.data.ranking;
+    if (!r.length) return `<p class="muted-sm">${L('Aucune faction pour l’instant. Soyez la première !', 'No factions yet. Be the first!')}</p>`;
+    return `<ol class="fa-rank">${r.map(f => `<li class="${f.rank <= 3 ? 'podium p' + f.rank : ''}${this.data.mine && this.data.mine.id === f.id ? ' me' : ''}">
+      <button type="button" data-fa="view" data-id="${esc(f.id)}"><span class="fa-pos">${f.rank}</span>${ftag(f.tag, f.color)}<span class="fa-nm" data-noi18n>${esc(f.name)}</span>
+      <span class="fa-tier-name t${f.tier}">${esc(this.tierName(f.tier))}</span><span class="fa-mem">${f.members} / ${f.seats}</span><b data-noi18n>${money(f.treasury)}</b></button>
+      ${this.open && this.open.id === f.id ? `<div class="fa-peek">${this.open.motto ? `<p class="fa-motto" data-noi18n>« ${esc(this.open.motto)} »</p>` : ''}${this.members(this.open, false)}</div>` : ''}</li>`).join('')}</ol>`;
+  },
+  render() {
+    const box = $('#fa-body'); if (!box) return;
+    if (!user) { setHTML(box, `<div class="panel"><p class="muted-sm">${L('Connectez-vous pour rejoindre ou fonder une faction.', 'Sign in to join or found a faction.')}</p></div>`); return; }
+    if (!this.data) { setHTML(box, `<div class="panel"><p class="muted-sm">${L('Chargement des factions…', 'Loading factions…')}</p></div>`); return; }
+    const d = this.data, f = d.mine, tiers = d.tiers;
+    const tiersHtml = `<div class="panel"><h3 class="panel-title">${L('Paliers de la cagnotte', 'Pot tiers')}</h3><dl class="fa-tiers">${tiers.map((t, i) => `<div class="${f && f.tier >= i ? 'got' : ''}"><dt class="fa-tier-name t${i}">${esc(this.tierName(i))}</dt><dd>${i ? cmoney(t.min) : L('dès la création', 'on founding')}</dd><small>${t.seats} ${L('places', 'seats')}${t.bank ? ` · ${L('banque', 'bank')} +${t.bank.toLocaleString(LOC)} %` : ''}</small></div>`).join('')}</dl>
+      <p class="hint">${L('À la fin de la saison, tous les membres des trois factions les plus riches reçoivent un titre d’Héritage à vie (1RE, 2E ou 3E FACTION). Les cagnottes repartent ensuite de zéro, mais les factions restent.', 'At the end of the season, every member of the three richest factions gets a lifelong Legacy title (1RE, 2E or 3E FACTION). Pots then restart from zero, but factions remain.')}</p></div>`;
+    const rankHtml = `<div class="panel"><h3 class="panel-title">${L('Classement des factions', 'Faction ranking')}</h3>${this.rankList()}</div>`;
+    let main;
+    if (f) {
+      const lead = f.myRole !== 'membre', chef = f.myRole === 'chef';
+      main = `<div class="panel fa-card" id="fa-mine" style="--fc:${esc(f.color)}">
+        <div class="fa-head">${ftag(f.tag, f.color)}<div><h3 data-noi18n>${esc(f.name)}</h3>${f.motto ? `<p class="fa-motto" data-noi18n>« ${esc(f.motto)} »</p>` : ''}</div>
+          <div class="fa-rankbig"><small>${L('Classement', 'Rank')}</small><b>${f.rank}<sup>${f.rank === 1 ? L('re', 'st') : L('e', f.rank === 2 ? 'nd' : f.rank === 3 ? 'rd' : 'th')}</sup></b></div></div>
+        <div class="fa-pot"><small>${L('Cagnotte de la saison', 'Season pot')}</small><b data-noi18n>${money(f.treasury)}</b></div>
+        ${this.tierBar(f)}
+        <form class="fa-dep" id="fa-deposit"><input class="input" id="fa-dep" inputmode="decimal" autocomplete="off" placeholder="${L('Montant à verser', 'Amount to pay in')}" aria-label="${L('Montant à verser', 'Amount to pay in')}"><button class="btn btn-brass" type="submit">${L('Verser', 'Pay in')}</button></form>
+        <p class="hint">${L('L’argent versé dans la cagnotte appartient à la faction : il ne peut plus être retiré, par personne.', 'Money paid into the pot belongs to the faction: nobody can ever withdraw it.')}</p>
+        ${chef ? `<div class="fa-colors" aria-label="${L('Couleur', 'Colour')}">${FACTION_COLORS.map(c => `<button type="button" data-fa="color" data-color="${c}" style="--c:${c}" aria-pressed="${c === f.color}" aria-label="${c}"></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="panel"><h3 class="panel-title">${L('Membres', 'Members')} <span class="muted">${f.members} / ${f.seats}</span></h3>${this.members(f, lead)}
+        ${lead ? `<form class="fa-dep" id="fa-invite"><input class="input" id="fa-inv-name" maxlength="16" autocomplete="off" list="tr-list" placeholder="${L('Pseudo du joueur à inviter', 'Username to invite')}" aria-label="${L('Pseudo du joueur à inviter', 'Username to invite')}"><button class="btn btn-go" type="submit">${L('Inviter', 'Invite')}</button></form>
+          ${f.invites.length ? `<ul class="fa-invites">${f.invites.map(i => `<li data-noi18n><span>${esc(i.username)}</span><small>${L('invité par', 'invited by')} ${esc(i.by)}</small><button type="button" class="link-btn" data-fa="uninvite" data-who="${esc(i.username)}">${L('Annuler', 'Cancel')}</button></li>`).join('')}</ul>` : ''}` : ''}
+        <div class="btn-row fa-exit"><button type="button" class="btn btn-ghost" data-fa="leave">${L('Quitter la faction', 'Leave the faction')}</button>${chef ? `<button type="button" class="btn btn-red" data-fa="disband">${L('Dissoudre', 'Disband')}</button>` : ''}</div></div>
+      ${f.log.length ? `<div class="panel"><h3 class="panel-title">${L('Journal', 'Log')}</h3><ul class="fa-log">${f.log.map(x => `<li><time>${new Date(x.at).toLocaleString(LOC, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time><span>${esc(x.text)}</span></li>`).join('')}</ul></div>` : ''}`;
+    } else {
+      this.color = this.color || FACTION_COLORS[0];
+      main = `${d.invites.length ? `<div class="panel fa-inv-panel"><h3 class="panel-title">${L('Invitations reçues', 'Invitations received')}</h3><ul class="fa-invites">${d.invites.map(i => `<li>${ftag(i.tag)}<span data-noi18n>${esc(i.name)}</span><small>${L('par', 'from')} ${esc(i.by)} · ${i.members} ${L('membres', 'members')} · ${money(i.treasury)}</small>
+          <span class="btn-row"><button type="button" class="btn btn-go" data-fa="accept" data-id="${esc(i.id)}">${L('Rejoindre', 'Join')}</button><button type="button" class="btn btn-ghost" data-fa="decline" data-id="${esc(i.id)}">${L('Refuser', 'Decline')}</button></span></li>`).join('')}</ul></div>` : ''}
+        <form class="panel stack" id="fa-create">
+          <h3 class="panel-title" style="margin:0">${L('Fonder une faction', 'Found a faction')}</h3>
+          <p class="muted-sm">${L(`Coût : ${money(d.price)}. Vous en devenez le chef : vous invitez des joueurs, nommez des officiers et menez la course à la cagnotte la plus riche du site.`, `Cost: ${money(d.price)}. You become its leader: invite players, appoint officers and lead the race for the richest pot on the site.`)}</p>
+          <div class="fa-form-row"><div class="field"><label for="fa-name">${L('Nom', 'Name')}</label><input class="input" id="fa-name" maxlength="24" minlength="3" required autocomplete="off"></div>
+          <div class="field fa-tag-f"><label for="fa-tag">${L('Sigle', 'Tag')}</label><input class="input" id="fa-tag" maxlength="4" minlength="2" required autocomplete="off" placeholder="ABC"></div></div>
+          <div class="field"><label for="fa-motto">${L('Devise (facultative)', 'Motto (optional)')}</label><input class="input" id="fa-motto" maxlength="80" autocomplete="off"></div>
+          <div class="fa-colors">${FACTION_COLORS.map(c => `<button type="button" data-fa="color" data-color="${c}" style="--c:${c}" aria-pressed="${c === this.color}" aria-label="${c}"></button>`).join('')}</div>
+          <button class="btn btn-brass btn-lg" type="submit" ${S.balance < d.price ? 'disabled' : ''}>${S.balance < d.price ? L(`Il vous manque ${money(d.price - S.balance)}`, `You need ${money(d.price - S.balance)} more`) : L(`Fonder pour ${money(d.price)}`, `Found for ${money(d.price)}`)}</button>
+        </form>`;
+    }
+    const keep = document.activeElement && box.contains(document.activeElement) && document.activeElement.id;
+    const vals = {}; $$('input', box).forEach(i => { if (i.id) vals[i.id] = i.value; });
+    box.innerHTML = `<div class="fa-grid"><div class="stack">${main}</div><div class="stack">${rankHtml}${tiersHtml}</div></div>`;
+    Object.entries(vals).forEach(([id, v]) => { const i = $('#' + id); if (i) i.value = v; });
+    if (keep && $('#' + keep)) $('#' + keep).focus();
+  }
+};
+
 const LOBBY = [
   { id: 'crash', name: 'Aviateur', icon: 'crash', rtp: '97 %', desc: 'Encaissez avant que l’avion ne s’écrase. Manche partagée en direct.' },
   { id: 'slots', name: 'Machine à sous', icon: 'slots', rtp: '96,5 %', desc: 'Trois rouleaux, cinq lignes, jusqu’à ×2 000 la ligne.' },
@@ -7913,7 +8280,8 @@ const Net = {
             username: u.username.slice(0, 24),
             balance: Number(u.balance) || 0,
             badge: typeof u.badge === 'string' ? u.badge.slice(0, 20) : '',
-            admin: u.admin === true, invisible: u.invisible === true
+            admin: u.admin === true, invisible: u.invisible === true,
+            faction: u.faction && typeof u.faction.tag === 'string' ? { tag: u.faction.tag.slice(0, 4), color: String(u.faction.color || '').slice(0, 7) } : null
           }))
         : [];
       renderOnline(); renderBoard(); this.setStatus(s.connected ? 'on' : this.state);
@@ -7924,6 +8292,8 @@ const Net = {
     s.on('race_mine', d => Race.onMine(d));
     s.on('loto_win', d => Loto.onWin(d));
     // administration : messages, annonces, expulsion
+    s.on('faction_changed', () => { if (currentView === 'factions' || currentView === 'banque') Factions.load(); else Factions.loadedAt = 0; });
+    s.on('faction_invite', d => d && toast(L(`${d.by} vous invite dans la faction ${d.name} [${d.tag}]. Rendez-vous dans Communauté, onglet Factions.`, `${d.by} invites you to the faction ${d.name} [${d.tag}]. Go to Community, Factions tab.`), 'info'));
     s.on('admin_notice', d => d && toast(String(d.text || '').slice(0, 300), 'info'));
     s.on('admin_invisible', d => { Cloud.invisible = !!(d && d.on); AdminUI.renderInvisible(); renderBoard(); });
     s.on('announce', d => d && toast(`Annonce : ${String(d.text || '').slice(0, 300)}`, 'success'));
@@ -8300,7 +8670,7 @@ function addChat(d) {
   } else {
     const text = typeof (d && d.text) === 'string' ? d.text : (d && d.text && d.text.text) || '';
     row.className = 'msg';
-    row.innerHTML = `${d && d.admin ? ADMIN_TAG + ' ' : ''}${d && d.badge ? `<span class="tag sm">${esc(String(d.badge).slice(0, 20))}</span> ` : ''}<b${d && d.admin ? ' class="is-admin"' : ''}>${esc(String((d && d.username) || 'Joueur').slice(0, 24))}</b> <span></span>`;
+    row.innerHTML = `${d && d.admin ? ADMIN_TAG + ' ' : ''}${d && d.faction && d.faction.tag ? ftag(String(d.faction.tag).slice(0, 4), String(d.faction.color || '').slice(0, 7)) + ' ' : ''}${d && d.badge ? `<span class="tag sm">${esc(String(d.badge).slice(0, 20))}</span> ` : ''}<b${d && d.admin ? ' class="is-admin"' : ''}>${esc(String((d && d.username) || 'Joueur').slice(0, 24))}</b> <span></span>`;
     row.lastElementChild.textContent = String(text).slice(0, 500);
   }
   box.appendChild(row);
@@ -8319,7 +8689,7 @@ function renderOnline() {
   const on = Net.online;
   $('#online-count').textContent = on.length ? `(${on.length})` : '';
   $('#online-list').innerHTML = on.length
-    ? on.map(u => `<li>${u.admin ? ADMIN_TAG : ''}${u.invisible ? INV_TAG : ''}${u.badge ? `<span class="tag sm">${esc(u.badge)}</span>` : ''}<span class="who${u.admin ? ' is-admin' : ''}"${Cloud.admin ? ` data-adm-open="${esc(u.username)}" title="Gérer ce compte"` : ''}>${esc(u.username)}</span><span class="amt">${money(u.balance)}</span></li>`).join('')
+    ? on.map(u => `<li>${u.admin ? ADMIN_TAG : ''}${u.invisible ? INV_TAG : ''}${u.faction ? ftag(u.faction.tag, u.faction.color) : ''}${u.badge ? `<span class="tag sm">${esc(u.badge)}</span>` : ''}<span class="who${u.admin ? ' is-admin' : ''}"${Cloud.admin ? ` data-adm-open="${esc(u.username)}" title="Gérer ce compte"` : ''}>${esc(u.username)}</span><span class="amt">${money(u.balance)}</span></li>`).join('')
     : '<li class="empty">Personne n’est connecté pour l’instant.</li>';
   $('#bj-players').innerHTML = on.length
     ? on.map(u => `<span class="p">${u.admin ? ADMIN_TAG + ' ' : ''}${u.badge ? `<span class="tag sm">${esc(u.badge)}</span> ` : ''}${esc(u.username)}</span>`).join('')
@@ -8373,7 +8743,7 @@ function initSocial() {
     e.preventDefault();
     if (!user) return showAuth();
     const name = $('#tr-target').value.trim();
-    const amt = r2(parseFloat(String($('#tr-amount').value).replace(',', '.')));
+    const amt = r2(parseAmt($('#tr-amount').value));
     if (!Net.ready()) return toast('Transfert impossible : vous êtes hors ligne.', 'error');
     if (!name) return toast('Indiquez le pseudo du destinataire.', 'error');
     if (name.toLowerCase() === user.toLowerCase()) return toast('Vous ne pouvez pas vous envoyer de l’argent à vous-même.', 'error');
@@ -8393,6 +8763,9 @@ function initSocial() {
    INTERFACE
    ===================================================================== */
 const ICONS = {
+  vault: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="d" x="3.5" y="4.5" width="17" height="15" rx="2.2"/><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><circle cx="12.5" cy="12" r="3.6"/><path d="M12.5 8.4v1.4M12.5 14.2v1.4M8.9 12h1.4M14.7 12h1.4M6.5 19.5v1.5M18.5 19.5v1.5"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M6 4.5h11l-2.5 4 2.5 4H6z"/><path d="M6 21V4.5h11l-2.5 4 2.5 4H6"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
   shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>',
   crash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M3 20c6 0 10-3 13-9v9z"/><path d="M3 20c6 0 10-3 13-9"/><path d="m14.5 5.5 6-2-2 6-2.2-1.2-2.6 2.6-1.4-1.4 2.6-2.6z"/></svg>',
   mines: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="d" x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><circle class="d" cx="17" cy="17" r="3.2"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 14.6 21 13"/></svg>',
@@ -8447,6 +8820,8 @@ const VIEWS = [
   { id: 'pantheon', label: 'Panthéon', group: 'Saison', icon: 'columns' },
   { id: 'grattage', label: 'Grattage', group: 'Jeux', icon: 'ticket' },
   { id: 'descente', label: 'La Descente', group: 'Jeux', icon: 'race' },
+  { id: 'banque', label: 'Banque', group: 'Gagner', icon: 'vault' },
+  { id: 'factions', label: 'Factions', group: 'Communauté', icon: 'flag' },
   { id: 'avent', label: 'Calendrier de l’Avent', group: 'Progression', icon: 'star' },
   { id: 'boutique', label: 'Boutique', group: 'Compte', icon: 'bag' },
   { id: 'stats', label: 'Statistiques et compte', group: 'Profil', icon: 'bars' },
@@ -8459,9 +8834,11 @@ const HUBS = [
   { id: 'accueil', label: 'Accueil', icon: 'home', views: ['salle'] },
   { id: 'jeux', label: 'Casino', icon: 'grid', views: ['jeux'] },
   { id: 'gagner', label: 'Gagner', short: 'Gagner', icon: 'plus', views: ['clicker', 'tir', 'coffre', 'taquin'] },
+  { id: 'banque', label: 'Banque', icon: 'vault', views: ['banque'] },
   { id: 'progression', label: 'Progression', short: 'Progrès', icon: 'star', views: ['pass', 'avent', 'objectifs', 'pantheon'] },
   { id: 'boutique', label: 'Boutique', icon: 'bag', views: ['boutique'] },
   { id: 'communaute', label: 'Communauté', short: 'Social', icon: 'chat', views: ['social'] },
+  { id: 'factions', label: 'Factions', icon: 'flag', views: ['factions'] },
   { id: 'admin', label: 'Admin', icon: 'shield', views: ['admin'], adminOnly: true }, // visible seulement pour les administrateurs
   { id: 'profil', label: 'Profil', icon: 'user', views: ['stats'], noTab: true } // accessible par l'avatar
 ];
@@ -8563,6 +8940,8 @@ function goNow(id) {
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   if (id === 'crash') Crash.resize();
   if (id === 'boutique') renderShop();
+  if (id === 'banque') { Bank.render(); if (!Factions.data) Factions.load(); }
+  if (id === 'factions') Factions.load();
   if (id === 'stats') renderStats();
   if (id === 'clicker') Clicker.render();
   if (id === 'objectifs') Goals.render();
@@ -8586,17 +8965,17 @@ function mountBets() {
   $$('[data-bet]').forEach(el => {
     const key = el.dataset.bet, min = Number(el.dataset.min);
     el.classList.add('bet');
-    el.innerHTML = `<input id="bet-${key}" type="number" inputmode="decimal" min="${min}" step="any" value="${el.dataset.value}" aria-label="Montant de la mise en dollars"><button type="button" data-act="half" aria-label="Diviser la mise par deux">½</button><button type="button" data-act="double" aria-label="Doubler la mise">×2</button><button type="button" data-act="max" aria-label="Miser tout le solde">Max</button>`;
+    el.innerHTML = `<input id="bet-${key}" type="text" inputmode="decimal" autocomplete="off" min="${min}" value="${el.dataset.value}" aria-label="Montant de la mise en dollars"><button type="button" data-act="half" aria-label="Diviser la mise par deux">½</button><button type="button" data-act="double" aria-label="Doubler la mise">×2</button><button type="button" data-act="max" aria-label="Miser tout le solde">Max</button>`;
     el.addEventListener('click', e => {
       const btn = e.target.closest('button');
       if (!btn || btn.disabled) return;
       const inp = el.querySelector('input');
-      let v = parseFloat(inp.value) || min;
+      let v = parseAmt(inp.value) || min;
       if (btn.dataset.act === 'half') v /= 2;
       if (btn.dataset.act === 'double') v *= 2;
       if (btn.dataset.act === 'max') v = S.balance;
       const cap = Math.max(min, Math.floor(S.balance * 100) / 100);
-      inp.value = Math.max(min, Math.min(r2(v), cap)).toFixed(2);
+      inp.value = amtInput(Math.max(min, Math.min(r2(v), cap)));
     });
   });
 }
@@ -8722,7 +9101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); applySeasonLayout(); Countdown.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
