@@ -4862,17 +4862,17 @@ const Countdown = {
     box.hidden = !(left < 24 * 3600000) || !!PREVIEW_NOEL;
     if (box.hidden) return;
     const t = Math.max(0, Math.floor(left / 1000)), p = n => String(n).padStart(2, '0');
-    const nx = SEASON_INFO.next || {}, noel = nx.layout === 'noel', hm = new Date(SEASON_INFO.endAt).toLocaleTimeString(LOC, { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
+    const nx = SEASON_INFO.next || {}, noel = nx.layout === 'noel', hm = new Date(SEASON_INFO.endAt).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }); // heure de l'appareil du joueur
     $('#sc-time').textContent = `${p(Math.floor(t / 3600))}:${p(Math.floor(t / 60) % 60)}:${p(t % 60)}`;
     box.classList.toggle('now', t === 0);
     box.classList.toggle('noel', noel);
     $('#sc-label').textContent = t === 0 ? L('Changement de saison en cours…', 'Season change in progress…')
       : noel ? L(`Lancement de la saison ${nx.name || 'de Noël'} dans`, `${I18N.tr ? (I18N.tr(nx.name) || nx.name) : nx.name} season starts in`) : L('Nouvelle saison dans', 'New season in');
     $('#sc-sub').textContent = t === 0 ? L('Le site va se recharger dans un instant.', 'The site will reload in a moment.')
-      : SEASON_INFO.relaunch ? L(`À ${hm} (heure de Paris), la neige tombe sur le club : nouveau design, calendrier de l’Avent et La Descente en luge. Tout le monde repart de zéro au même moment.`,
-                                 `At ${hm} (Paris time), snow falls on the club: new design, Advent calendar and The Sled Run. Everyone starts from zero at the same moment.`)
-      : L(`La saison ${Season.num()} se termine à ${hm} (heure de Paris) : classement final, titres d’Héritage, puis remise à zéro.`,
-          `Season ${Season.num()} ends at ${hm} (Paris time): final ranking, Legacy titles, then a reset.`);
+      : SEASON_INFO.relaunch ? L(`À ${hm}, la neige tombe sur le club : nouveau design, calendrier de l’Avent et La Descente en luge. Tout le monde repart de zéro au même moment.`,
+                                 `At ${hm}, snow falls on the club: new design, Advent calendar and The Sled Run. Everyone starts from zero at the same moment.`)
+      : L(`La saison ${Season.num()} se termine à ${hm} : classement final, titres d’Héritage, puis remise à zéro.`,
+          `Season ${Season.num()} ends at ${hm}: final ranking, Legacy titles, then a reset.`);
   },
   init() { this.tick(); setInterval(() => this.tick(), 1000); }
 };
@@ -7735,8 +7735,8 @@ const UPGRADES = [
 const BOOSTS = [
   { mult: 2, price: 5000 },
   { mult: 5, price: 40000 },
-  { mult: 10, price: 150000 },
-  { mult: 50, price: 2500000 }
+  { mult: 10, price: 500000 },
+  { mult: 50, price: 10000000 }
 ];
 const BOOST_MS = 5 * 60 * 1000, BOOST_MAX_MS = 30 * 60 * 1000;
 const GAME_BONUS_SHARE = 0.5; // bonus de jeux maximal par boost : la moitié de son prix
