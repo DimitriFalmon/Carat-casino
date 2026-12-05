@@ -1301,6 +1301,15 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
 .luge-table dt{font-size:11px;color:var(--faint);font-weight:700}
 .luge-table dd{margin:2px 0 0;font-family:var(--display);font-weight:600;color:var(--brass)}
 .hchip.lost{opacity:.55}
+.luge-binds{padding:12px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line-soft)}
+.lb-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin-bottom:8px}
+.lb-rows{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.lb-key{min-width:64px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 12px/1.2 var(--mono,monospace);cursor:pointer;transition:border-color .15s,background .15s}
+.lb-key:hover{border-color:var(--brass)}
+.lb-key.empty{color:var(--faint);font-weight:500}
+.lb-key.wait{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 18%,transparent);animation:lbWait 1s ease-in-out infinite}
+@keyframes lbWait{50%{background:color-mix(in srgb,var(--brass) 6%,transparent)}}
+@media (hover:none),(pointer:coarse){ .luge-binds{display:none} }
 .luge-keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .luge-keys kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);font:700 12px/1.2 var(--font,inherit);color:var(--ink);text-align:center}
 .season-countdown.noel{border-color:rgba(224,72,72,.55);background:radial-gradient(ellipse at 50% 0%,rgba(224,72,72,.2),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(63,191,127,.14),transparent 70%),color-mix(in srgb,var(--panel) 92%,transparent)}
@@ -1900,7 +1909,11 @@ html.bg-off .bg-scene *{animation:none!important}
           </div>
           <button class="btn btn-brass btn-lg" id="luge-go" type="button">Lancer la luge</button>
           <button class="btn btn-go btn-lg" id="luge-cash" type="button" hidden>Encaisser</button>
-          <div class="luge-keys"><kbd>←</kbd><kbd>→</kbd> <span>pour tourner</span> · <kbd>Espace</kbd> <span>pour encaisser</span></div>
+          <div class="luge-binds" id="luge-binds">
+            <div class="lb-head"><span>Touches du clavier</span><button type="button" class="link-btn" id="luge-keys-reset">Par défaut</button></div>
+            <div class="lb-rows" id="luge-keys"></div>
+            <small class="hint" id="luge-keys-hint">Cliquez sur une touche pour la changer, puis appuyez sur la nouvelle. Échap annule, Retour arrière efface.</small>
+          </div>
           <p class="hint">Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Ramassez les cadeaux : chacun ajoute +0,03 au multiplicateur. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint.</p>
           <div><h3 class="panel-title">Multiplicateur selon le temps tenu</h3><dl class="luge-table" id="luge-table"></dl></div>
         </div>
@@ -5439,7 +5452,10 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `Casier ⇒ Locker
+const I18N_DICT = `Touches du clavier ⇒ Keyboard keys
+Par défaut ⇒ Default
+Cliquez sur une touche pour la changer, puis appuyez sur la nouvelle. Échap annule, Retour arrière efface. ⇒ Click a key to change it, then press the new one. Esc cancels, Backspace clears.
+Casier ⇒ Locker
 Tout ce que vous possédez au même endroit : titres, thèmes, gemmes du clicker et boosts en réserve. Choisissez le titre affiché à côté de votre pseudo, changez de thème ou activez un boost. ⇒ Everything you own in one place: titles, themes, clicker gems and boosts in reserve. Pick the title shown next to your username, change theme or activate a boost.
 Aperçu dans le tchat ⇒ Chat preview
 Frôlé ! ⇒ Close call!
@@ -7244,16 +7260,21 @@ const Sled = {
     this.flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), d: 0.3 + Math.random() * 0.7 }));
     $('#luge-go').addEventListener('click', () => this.start());
     $('#luge-cash').addEventListener('click', () => this.cash());
+    this.loadKeys();
     const key = (e, on) => {
+      if (this.binding) return;
       if (currentView !== 'descente' || e.target.closest('input,textarea,select')) return;
-      const k = e.key.toLowerCase();
-      if (k === 'arrowleft' || k === 'a' || k === 'q') { this.steer.l = on; e.preventDefault(); }
-      else if (k === 'arrowright' || k === 'd') { this.steer.r = on; e.preventDefault(); }
-      else if (on && (k === ' ' || k === 'enter') && !e.repeat) { e.preventDefault(); this.run ? this.cash() : this.start(); }
+      const act = this.actionOf(e.code);
+      if (act === 'left') { this.steer.l = on; e.preventDefault(); }
+      else if (act === 'right') { this.steer.r = on; e.preventDefault(); }
+      else if (act === 'go') { e.preventDefault(); if (on && !e.repeat) this.run ? this.cash() : this.start(); }
     };
+    $('#luge-keys').addEventListener('click', e => { const b = e.target.closest('[data-bind]'); if (b) this.startBind(b.dataset.bind, Number(b.dataset.slot)); });
+    $('#luge-keys-reset').addEventListener('click', () => { this.keys = this.defaultKeys(); this.saveKeys(); this.renderKeys(); toast(L('Touches remises par défaut.', 'Keys reset to default.'), 'info'); });
+    document.addEventListener('keydown', e => { if (this.binding) this.capture(e); }, true); // la prochaine touche devient le nouveau raccourci
     document.addEventListener('keydown', e => key(e, true));
     document.addEventListener('keyup', e => key(e, false));
-    window.addEventListener('blur', () => { this.steer.l = this.steer.r = false; this.steer.touch = 0; });
+    window.addEventListener('blur', () => { this.binding = null; this.steer.l = this.steer.r = false; this.steer.touch = 0; });
     const wrap = $('#luge-wrap');
     const touch = e => { const r = wrap.getBoundingClientRect(); this.steer.touch = e.clientX - r.left < r.width / 2 ? -1 : 1; };
     wrap.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; touch(e); try { wrap.setPointerCapture(e.pointerId); } catch {} });
@@ -7270,6 +7291,55 @@ const Sled = {
     this.renderHist(); this.renderTable(); this.setMsg(L('Misez, puis lancez la luge.', 'Place a bet, then launch the sled.'), '');
   },
   input() { const v = (this.steer.r ? 1 : 0) - (this.steer.l ? 1 : 0); return v || this.steer.touch; },
+  /* ----- Touches du clavier, au choix du joueur (enregistrées sur cet appareil) ----- */
+  KEY_ACTIONS: [['left', () => L('Tourner à gauche', 'Steer left')], ['right', () => L('Tourner à droite', 'Steer right')], ['go', () => L('Lancer / encaisser', 'Launch / cash out')]],
+  defaultKeys() { return { left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'], go: ['Space', 'Enter'] }; },
+  loadKeys() {
+    let k = null; try { k = JSON.parse(localStorage.getItem('carat_luge_keys') || 'null'); } catch {}
+    const d = this.defaultKeys();
+    this.keys = k && typeof k === 'object' ? Object.fromEntries(Object.keys(d).map(a => [a, Array.isArray(k[a]) ? [0, 1].map(i => typeof k[a][i] === 'string' ? k[a][i].slice(0, 32) : '') : d[a]])) : d;
+    try { this.labels = JSON.parse(localStorage.getItem('carat_luge_labels') || '{}') || {}; } catch { this.labels = {}; }
+    if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => { this.layout = m; this.renderKeys(); }).catch(() => {});
+    this.renderKeys();
+  },
+  saveKeys() { try { localStorage.setItem('carat_luge_keys', JSON.stringify(this.keys)); localStorage.setItem('carat_luge_labels', JSON.stringify(this.labels)); } catch {} },
+  actionOf(code) { for (const a in this.keys) if (code && this.keys[a].includes(code)) return a; return null; },
+  keyLabel(code) {
+    if (!code) return '';
+    const fixed = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: L('Espace', 'Space'), Enter: L('Entrée', 'Enter'), ShiftLeft: 'Maj', ShiftRight: L('Maj droite', 'Right Shift'), ControlLeft: 'Ctrl', ControlRight: L('Ctrl droite', 'Right Ctrl'), AltLeft: 'Alt', Tab: 'Tab' };
+    if (fixed[code]) return fixed[code];
+    if (this.labels[code]) return this.labels[code];
+    if (this.layout && this.layout.get(code)) return this.layout.get(code).toUpperCase();
+    return code.replace(/^Key|^Digit|^Numpad/, '');
+  },
+  startBind(act, slot) {
+    this.binding = { act, slot };
+    this.steer.l = this.steer.r = false;
+    this.renderKeys();
+  },
+  capture(e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    const { act, slot } = this.binding;
+    if (e.code === 'Escape') { this.binding = null; this.renderKeys(); return; }
+    if (e.code === 'Backspace' || e.code === 'Delete') { this.keys[act][slot] = ''; }
+    else {
+      for (const a in this.keys) this.keys[a] = this.keys[a].map(c => (c === e.code ? '' : c)); // une touche ne sert qu'à une action
+      this.keys[act][slot] = e.code;
+      if (e.key && e.key.length === 1 && e.key !== ' ') this.labels[e.code] = e.key.toUpperCase();
+    }
+    this.binding = null; this.saveKeys(); this.renderKeys();
+  },
+  renderKeys() {
+    const box = $('#luge-keys'); if (!box || !this.keys) return;
+    box.innerHTML = this.KEY_ACTIONS.map(([a, name]) => `<span>${name()}</span>${[0, 1].map(i => {
+      const wait = this.binding && this.binding.act === a && this.binding.slot === i, c = this.keys[a][i];
+      return `<button type="button" class="lb-key${wait ? ' wait' : c ? '' : ' empty'}" data-bind="${a}" data-slot="${i}" aria-label="${esc(name())}, ${L('touche', 'key')} ${i + 1}">${wait ? L('Appuyez…', 'Press…') : c ? esc(this.keyLabel(c)) : L('aucune', 'none')}</button>`;
+    }).join('')}`).join('');
+  },
+  keysText() { // pour le texte sur la piste
+    const k = a => this.keys[a].filter(Boolean).map(c => this.keyLabel(c))[0] || '?';
+    return L(`${k('left')} ${k('right')} pour tourner · ${k('go')} pour lancer et encaisser`, `${k('left')} ${k('right')} to steer · ${k('go')} to launch and cash out`);
+  },
   resize() {
     const r = this.cv.parentElement.getBoundingClientRect();
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -7580,7 +7650,7 @@ const Sled = {
       ctx.save(); ctx.fillStyle = 'rgba(4,10,20,.42)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#FFF3D6';
       ctx.font = `600 ${Math.round(Math.min(W * 0.055, 30))}px Unbounded, Archivo, sans-serif`; ctx.fillText(L('La Descente', 'The Sled Run'), W / 2, H * 0.44);
       ctx.font = `600 ${Math.round(Math.min(W * 0.032, 15))}px Archivo, sans-serif`; ctx.fillStyle = 'rgba(255,243,214,.8)';
-      ctx.fillText(L('← → pour tourner · Espace pour lancer et encaisser', '← → to steer · Space to launch and cash out'), W / 2, H * 0.44 + Math.min(W * 0.06, 34));
+      ctx.fillText(this.keysText(), W / 2, H * 0.44 + Math.min(W * 0.06, 34));
       ctx.restore();
     }
   },
