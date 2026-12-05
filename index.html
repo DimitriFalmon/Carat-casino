@@ -1401,43 +1401,94 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
 .cs-item .done-mark{margin-top:auto}
 .cs-item.locked{opacity:.7}.cs-item.locked .tag{filter:grayscale(1);opacity:.75}
 /* ---------- Décor de fond ---------- */
-.bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;--sc:color-mix(in srgb,var(--bg) 70%,#1A3A58)}
-.bs-svg{position:absolute;left:-2%;right:-2%;bottom:0;width:104%;height:min(44vh,420px);transform:translateX(calc(var(--px,0) * -24px));opacity:.72}
-.bs-far{fill:color-mix(in srgb,var(--bg) 82%,#4A6A8A)}.bs-far-snow{fill:none}
-.bs-mid{fill:color-mix(in srgb,var(--bg) 88%,#2A4A5A)}
-.bs-trees{fill:color-mix(in srgb,var(--bg) 70%,#000)}
-.bs-ground{fill:color-mix(in srgb,var(--bg) 70%,#000)}
-.bs-bld{fill:color-mix(in srgb,var(--bg) 78%,#000)}
+.bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bs-svg{position:absolute;left:-2%;right:-2%;bottom:0;width:104%;height:min(48vh,460px);transform:translateX(calc(var(--px,0) * -24px));opacity:.85}
+.bs-s1a{stop-color:color-mix(in srgb,var(--bg) 70%,#5A7EA6)}.bs-s1b{stop-color:color-mix(in srgb,var(--bg) 92%,#1A2E44)}
+.bs-s2a{stop-color:color-mix(in srgb,var(--bg) 78%,#3E6080)}.bs-s2b{stop-color:color-mix(in srgb,var(--bg) 94%,#12202E)}
+.bs-s3a{stop-color:color-mix(in srgb,var(--bg) 84%,#2A4A5E)}.bs-s3b{stop-color:var(--bg)}
+.bs-cap{fill:#EAF2FA;opacity:.0}.bs-cap2{opacity:0}
+.bs-trees{fill:color-mix(in srgb,var(--bg) 62%,#000)}
+.bs-treesnow{fill:#EAF2FA;opacity:0}
+.bs-ground{fill:color-mix(in srgb,var(--bg) 66%,#000)}
+.bs-bld{fill:color-mix(in srgb,var(--bg) 76%,#000)}
 .bs-cwin{fill:var(--brass);opacity:.15;animation:bsWin 9s ease-in-out infinite}
-@keyframes bsWin{0%,100%{opacity:.12}45%,60%{opacity:.75}}
-.bs-neon{font:700 30px/1 var(--display,sans-serif);letter-spacing:.12em;fill:var(--brass);filter:drop-shadow(0 0 6px var(--brass));animation:bsNeon 6s steps(1) infinite}
-@keyframes bsNeon{0%,100%{opacity:.9}92%{opacity:.35}94%{opacity:.9}96%{opacity:.5}}
+@keyframes bsWin{0%,100%{opacity:.12}45%,60%{opacity:.8}}
+.bs-beacon{fill:#FF5A5A;animation:bsBeacon 1.6s steps(1) infinite}
+@keyframes bsBeacon{50%{opacity:.15}}
+.bs-neon{font:700 34px/1 var(--display,sans-serif);letter-spacing:.14em;fill:var(--brass);filter:drop-shadow(0 0 8px var(--brass));animation:bsNeon 7s steps(1) infinite}
+@keyframes bsNeon{0%,100%{opacity:.95}91%{opacity:.3}93%{opacity:.95}95%{opacity:.45}}
+/* ciel */
+.bs-stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.2;box-shadow:0 0 6px rgba(255,255,255,.6);animation:bsTwinkle 4s ease-in-out infinite}
+@keyframes bsTwinkle{50%{opacity:.9;transform:scale(1.3)}}
+.bs-moon{position:absolute;top:20vh;right:9vw;width:clamp(48px,6vw,86px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFFBEA,#F1E6C4 55%,#D9C99A);box-shadow:0 0 40px 10px rgba(255,240,200,.18),0 0 120px 40px rgba(255,240,200,.08);opacity:.85;transform:translateX(calc(var(--px,0) * -10px));animation:bsMoon 9s ease-in-out infinite}
+.bs-moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 60%,rgba(180,160,120,.35) 0 8%,transparent 9%),radial-gradient(circle at 40% 70%,rgba(180,160,120,.28) 0 6%,transparent 7%),radial-gradient(circle at 55% 30%,rgba(180,160,120,.25) 0 5%,transparent 6%)}
+@keyframes bsMoon{50%{box-shadow:0 0 50px 14px rgba(255,240,200,.24),0 0 140px 50px rgba(255,240,200,.1)}}
+.bs-clouds i{position:absolute;height:60px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(200,215,235,.10),transparent 70%);filter:blur(6px);animation:bsCloud linear infinite}
+.bs-clouds i:nth-child(1){top:14vh;width:40vw;animation-duration:140s;animation-delay:-30s}
+.bs-clouds i:nth-child(2){top:24vh;width:30vw;animation-duration:180s;animation-delay:-100s}
+.bs-clouds i:nth-child(3){top:6vh;width:26vw;animation-duration:160s;animation-delay:-60s}
+@keyframes bsCloud{from{transform:translateX(-45vw)}to{transform:translateX(110vw)}}
+.bs-star{position:absolute;top:12vh;left:-10vw;width:160px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(-14deg);animation:bsStar 13s linear infinite 4s;filter:drop-shadow(0 0 4px #fff)}
+@keyframes bsStar{0%{opacity:0;transform:translate(0,0) rotate(-14deg)}2%{opacity:.95}7%{opacity:0;transform:translate(55vw,14vh) rotate(-14deg)}100%{opacity:0;transform:translate(55vw,14vh) rotate(-14deg)}}
+/* projecteurs de la ville du casino */
+.bs-beams i{position:absolute;bottom:20vh;width:5vw;height:70vh;transform-origin:50% 100%;background:linear-gradient(to top,rgba(255,226,150,.16),rgba(255,226,150,0));clip-path:polygon(40% 100%,60% 100%,100% 0,0 0);filter:blur(2px);animation:bsBeam 14s ease-in-out infinite alternate}
+.bs-beams i:nth-child(1){left:22vw}
+.bs-beams i:nth-child(2){left:70vw;animation-delay:-7s;animation-duration:17s}
+@keyframes bsBeam{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+/* saison de Noël : aurore, village, traîneau */
 .bs-villg{display:none}
-.bs-house{fill:color-mix(in srgb,var(--bg) 60%,#3A2A22)}
-.bs-roof{fill:color-mix(in srgb,var(--bg) 55%,#5A2A2A)}
-.bs-snow{fill:#EEF4FA;opacity:.85}
-.bs-win{fill:#FFC86B;animation:bsFlick 4s ease-in-out infinite;filter:drop-shadow(0 0 4px #FFB347)}
-@keyframes bsFlick{0%,100%{opacity:.95}50%{opacity:.6}70%{opacity:.85}}
-.bs-smoke{fill:#C8D6E4;opacity:0;animation:bsSmoke 4s ease-out infinite}
-@keyframes bsSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(14px,-40px) scale(2.4)}}
-.bs-smoke{transform-box:fill-box;transform-origin:center}
-.bs-aurora{position:absolute;left:-20%;right:-20%;top:-10%;height:55vh;display:none;opacity:.5;filter:blur(40px);
-  background:radial-gradient(ellipse 40% 30% at 30% 40%,rgba(80,230,170,.35),transparent 70%),radial-gradient(ellipse 35% 25% at 65% 30%,rgba(160,100,220,.28),transparent 70%),radial-gradient(ellipse 30% 22% at 85% 50%,rgba(80,200,230,.25),transparent 70%);
-  animation:bsAurora 24s ease-in-out infinite alternate}
-@keyframes bsAurora{to{transform:translateX(6%) skewX(-6deg);opacity:.75}}
-.bs-star{position:absolute;top:12vh;left:-10vw;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(-14deg);animation:bsStar 13s linear infinite 4s}
-@keyframes bsStar{0%{opacity:0;transform:translate(0,0) rotate(-14deg)}2%{opacity:.9}7%{opacity:0;transform:translate(55vw,14vh) rotate(-14deg)}100%{opacity:0;transform:translate(55vw,14vh) rotate(-14deg)}}
-.bs-sleigh{position:absolute;top:16vh;left:0;width:150px;display:none;opacity:.8;animation:bsSleigh 46s linear infinite 6s;transform:translateX(-200px)}
+.bs-house{fill:color-mix(in srgb,var(--bg) 55%,#3A2A22)}
+.bs-door{fill:color-mix(in srgb,var(--bg) 40%,#2A160E)}
+.bs-roof{fill:color-mix(in srgb,var(--bg) 50%,#5A2626)}
+.bs-snow{fill:#EEF4FA;opacity:.9}
+.bs-win{fill:#FFC86B;animation:bsFlick 4s ease-in-out infinite;filter:drop-shadow(0 0 5px #FFB347)}
+@keyframes bsFlick{0%,100%{opacity:.95}50%{opacity:.62}70%{opacity:.88}}
+.bs-smoke{fill:#C8D6E4;opacity:0;transform-box:fill-box;transform-origin:center;animation:bsSmoke 4s ease-out infinite}
+@keyframes bsSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(14px,-46px) scale(2.6)}}
+.bs-wire{fill:none;stroke:rgba(20,20,20,.6);stroke-width:1}
+.bs-bulb{animation:bsBulb 1.8s ease-in-out infinite}
+.bs-bulb.c0{fill:#FF5A5A;filter:drop-shadow(0 0 3px #FF5A5A)}.bs-bulb.c1{fill:#FFD36B;filter:drop-shadow(0 0 3px #FFD36B)}.bs-bulb.c2{fill:#6BE39A;filter:drop-shadow(0 0 3px #6BE39A)}.bs-bulb.c3{fill:#7FC8FF;filter:drop-shadow(0 0 3px #7FC8FF)}
+@keyframes bsBulb{50%{opacity:.35}}
+.bs-bigtree{fill:color-mix(in srgb,var(--bg) 40%,#0F3A24)}
+.bs-topstar{fill:#FFD36B;filter:drop-shadow(0 0 8px #FFD36B);transform-box:fill-box;transform-origin:center;animation:bsTopstar 3s ease-in-out infinite}
+@keyframes bsTopstar{50%{transform:scale(1.18) rotate(8deg)}}
+.bs-aurora{position:absolute;left:-10%;right:-10%;top:-6%;height:52vh;display:none;mix-blend-mode:screen}
+.bs-aurora i{position:absolute;inset:0;opacity:.5;filter:blur(28px);
+  background:repeating-linear-gradient(90deg,rgba(80,230,170,0) 0 3%,rgba(80,230,170,.22) 4% 5%,rgba(80,230,170,0) 7% 9%);
+  -webkit-mask:radial-gradient(ellipse 50% 40% at 50% 45%,#000 30%,transparent 72%);mask:radial-gradient(ellipse 50% 40% at 50% 45%,#000 30%,transparent 72%);
+  animation:bsCurtain 18s ease-in-out infinite alternate}
+.bs-aurora i:nth-child(2){left:20%;top:6%;opacity:.38;filter:blur(34px) hue-rotate(70deg);animation-duration:23s;animation-delay:-8s}
+.bs-aurora i:nth-child(3){left:-25%;top:12%;opacity:.3;filter:blur(30px) hue-rotate(-30deg);animation-duration:27s;animation-delay:-15s}
+@keyframes bsCurtain{0%{transform:translateX(-4%) skewX(-8deg) scaleY(.9)}50%{transform:translateX(3%) skewX(6deg) scaleY(1.08)}100%{transform:translateX(7%) skewX(-4deg) scaleY(.95)}}
+.bs-sleigh{position:absolute;top:15vh;left:0;width:190px;display:none;opacity:.85;animation:bsSleigh 46s linear infinite 6s;transform:translateX(-240px)}
 .bs-sleigh svg{width:100%;overflow:visible}
-.bs-sl{fill:#C8323C;stroke:#F4DDA0;stroke-width:1.2}.bs-deer{fill:none;stroke:color-mix(in srgb,var(--ink) 75%,transparent);stroke-width:1.6;stroke-linecap:round}
-@keyframes bsSleigh{0%{transform:translate(110vw,0)}28%{transform:translate(-200px,-6vh)}100%{transform:translate(-200px,-6vh)}}
+.bs-sleigh::before{content:"";position:absolute;left:30px;top:22px;width:120px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,215,120,.7));filter:blur(1px);transform:translateX(100%)}
+.bs-sl{fill:#C8323C;stroke:#F4DDA0;stroke-width:1.2}.bs-sack{fill:#7A4A2A}
+.bs-deer path{fill:none;stroke:color-mix(in srgb,var(--ink) 80%,transparent);stroke-width:2;stroke-linecap:round}
+.bs-rein{fill:none;stroke:rgba(244,221,160,.6);stroke-width:.8}
+.bs-nose{fill:#FF4A4A;filter:drop-shadow(0 0 4px #FF4A4A);animation:bsBeacon 1.2s steps(1) infinite}
+@keyframes bsSleigh{0%{transform:translate(110vw,4vh)}28%{transform:translate(-240px,-6vh)}100%{transform:translate(-240px,-6vh)}}
 html.lay-noel .bs-villg{display:inline}
-html.lay-noel .bs-cityg{display:none}
-html.lay-noel .bs-far-snow{fill:#EEF4FA;opacity:.22;clip-path:inset(0 0 72% 0)}
+html.lay-noel .bs-cityg,html.lay-noel .bs-beams{display:none}
+html.lay-noel .bs-cap{opacity:.75}html.lay-noel .bs-cap2{opacity:.55}html.lay-noel .bs-treesnow{opacity:.8}
 html.lay-noel .bs-aurora,html.lay-noel .bs-sleigh{display:block}
-html.bg-off .bg-scene *{animation:none!important}
-@media (prefers-reduced-motion:reduce){ .bg-scene *{animation:none!important} .bs-svg{transform:none} }
-@media (max-width:720px){ .bs-svg{height:30vh;opacity:.55} .bs-sleigh{width:100px} }
+html.lay-noel .bs-ground{fill:color-mix(in srgb,#DDE8F2 22%,var(--bg))}
+html.bg-off .bg-scene *,html.bg-off .garland *{animation:none!important}
+@media (prefers-reduced-motion:reduce){ .bg-scene *,.garland *{animation:none!important} .bs-svg,.bs-moon{transform:none} }
+@media (max-width:720px){ .bs-svg{height:32vh;opacity:.6} .bs-sleigh{width:120px} .bs-beams{display:none} .bs-moon{top:34vh;right:6vw;width:44px;opacity:.6} }
+/* ---------- Guirlande de Noël ---------- */
+html.lay-noel .garland{display:block;position:absolute;left:0;right:0;bottom:-30px;height:34px;pointer-events:none;z-index:2;background:none!important;filter:none!important;animation:none!important}
+html.lay-noel .garland::before{content:none!important}
+.g-wire{fill:none;stroke:#1E2A22;stroke-width:1.6}
+.gb-cap{fill:#9AA4AE}
+.gb-shine{fill:rgba(255,255,255,.75)}
+.gb .gb-glass{animation:gbOn 1.76s ease-in-out infinite;animation-delay:inherit}
+.gb{animation:none}
+.gb.c0 .gb-glass{fill:#FF4D5E;filter:drop-shadow(0 0 4px #FF4D5E)}
+.gb.c1 .gb-glass{fill:#FFD36B;filter:drop-shadow(0 0 4px #FFD36B)}
+.gb.c2 .gb-glass{fill:#58E08F;filter:drop-shadow(0 0 4px #58E08F)}
+.gb.c3 .gb-glass{fill:#6FC2FF;filter:drop-shadow(0 0 4px #6FC2FF)}
+@keyframes gbOn{0%,100%{opacity:1}55%{opacity:.28;filter:none}}
 /* ---------- Animations d'entrée des pages ---------- */
 @media (prefers-reduced-motion:no-preference){
   .view.active > *{animation:pageRise 420ms var(--ease-out) both}
@@ -1450,6 +1501,15 @@ html.bg-off .bg-scene *{animation:none!important}
   .lobby-card:hover::after{transform:translateX(120%);transition:transform .8s ease}
 }
 @keyframes pageRise{from{opacity:0;transform:translateY(12px)}}
+.cz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cz-card{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line-soft)}
+.cz-card small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.cz-card b{font-family:var(--display);font-weight:600;font-size:24px;color:var(--brass)}
+.cz-card span{font-size:13px;color:var(--muted);min-height:2.6em}
+.cz-card .btn{margin-top:6px}
+.cz-card.ready{border-color:rgba(230,190,98,.55);box-shadow:0 0 0 1px rgba(230,190,98,.15) inset}
+.cz-card.rescue{border-color:rgba(63,191,127,.6)}
+.cz-card.wait b{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1617,6 +1677,10 @@ html.bg-off .bg-scene *{animation:none!important}
         <span class="sc-label" id="sc-label">Nouvelle saison dans</span>
         <span class="sc-time" id="sc-time" data-noi18n>00:00:00</span>
         <span class="sc-sub" id="sc-sub"></span>
+      </div>
+      <div class="panel home-caisse" id="home-caisse" hidden>
+        <div class="panel-head"><h3 class="panel-title">Caisse du casino</h3><span class="muted-sm">Des rentrées régulières pour continuer à jouer</span></div>
+        <div class="cz-grid" id="home-caisse-cards"></div>
       </div>
       <div class="panel home-advent" id="home-advent" hidden>
         <div class="panel-head"><h3 class="panel-title">Calendrier de l’Avent</h3><button class="link-more" type="button" onclick="go('avent')">Voir le calendrier →</button></div>
@@ -1857,7 +1921,8 @@ html.bg-off .bg-scene *{animation:none!important}
         <div class="panel stack">
           <div class="field"><span>Montant à déposer</span><div data-bet="banque" data-min="100" data-value="1000.00"></div></div>
           <button class="btn btn-brass btn-lg" id="bank-go" type="button">Déposer au coffre</button>
-          <p class="hint">Dépôt minimum : 100 $. Jusqu’à 5 dépôts en même temps. Le taux est fixé au moment du dépôt. Les factions à partir du palier Bronze donnent un meilleur taux à leurs membres.</p>
+          <small class="hint" id="bank-preview" data-noi18n></small>
+          <p class="hint">Dépôt minimum : 100 $. Jusqu’à 5 dépôts en même temps. Le taux est fixé au moment du dépôt. Il s’applique en entier jusqu’à 250 000 $ ; au-delà, la part du dépôt qui dépasse rapporte 30 % du taux, puis 7 % au-delà de 25 millions. Les factions à partir du palier Bronze donnent un meilleur taux à leurs membres.</p>
           <div><h3 class="panel-title">Gain selon la durée</h3><dl class="luge-table" id="bank-table"></dl></div>
           <p class="hint warn">Le coffre se vide à la fin de la saison comme le reste du solde : récupérez vos dépôts avant la fin.</p>
         </div>
@@ -1945,7 +2010,7 @@ html.bg-off .bg-scene *{animation:none!important}
     <section class="view" id="view-duel" aria-labelledby="h-duel">
       <header class="view-head">
         <h2 id="h-duel">Duels</h2>
-        <p>Lancez un défi : un autre joueur mise la même somme, puis le serveur tire au sort le gagnant, qui remporte la mise de l’autre. Une chance sur deux, sans commission.</p>
+        <p>Lancez un défi : un autre joueur mise la même somme, puis le serveur tire au sort le gagnant, qui remporte la mise de l’autre. Une chance sur deux ; le casino garde 5 % du pot.</p>
       </header>
       <div class="panel duel-arena">
         <div class="duelist" id="duel-a"><span class="dl-av" aria-hidden="true">?</span><span class="dl-name">Joueur 1</span><span class="dl-amount"></span></div>
@@ -2363,7 +2428,7 @@ html.bg-off .bg-scene *{animation:none!important}
           <form class="panel stack" id="transfer-form">
             <h3 class="panel-title" style="margin:0">Envoyer de l’argent</h3>
             <div class="field"><label for="tr-target">Destinataire</label><input id="tr-target" class="input" list="tr-list" placeholder="Pseudo d’un joueur connecté" autocomplete="off"><datalist id="tr-list"></datalist></div>
-            <div class="field"><label for="tr-amount">Montant ($)</label><input id="tr-amount" class="input" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+            <div class="field"><label for="tr-amount">Montant ($)</label><input id="tr-amount" class="input" type="text" inputmode="decimal" autocomplete="off" value="10"><small class="hint">Frais du casino : 5 %. Le destinataire reçoit 95 % du montant.</small></div>
             <button class="btn btn-go btn-lg" type="submit">Envoyer les fonds</button>
           </form>
           <div class="panel">
@@ -3733,7 +3798,7 @@ const Hilo = {
   },
   pHigh(r) { return (13 - r) / 13; },
   pLow(r) { return (r - 1) / 13; },
-  step(p) { return p > 0 ? Math.floor((0.99 / p) * 10000) / 10000 : 0; },
+  step(p) { return p > 0 ? Math.floor((0.98 / p) * 10000) / 10000 : 0; }, // 2 % d'avantage maison, comme le serveur
   /* Les cartes sont tirées par le serveur (la carte affichée avant la partie aussi) */
   async start() {
     if (this.active || this.busy) return;
@@ -4557,7 +4622,7 @@ const Duel = {
     const won = this.isMe(r.winner), amount = r.amount;
     const finish = () => {
       Srv.release(r.st);
-      setResult($('#duel-msg'), won ? `Vous battez ${r.loser} et remportez ${money(r2(amount * 2))}` : `${r.winner} remporte le duel : ${money(amount)} perdus.`, won ? 'win' : 'lose');
+      setResult($('#duel-msg'), won ? `Vous battez ${r.loser} et remportez ${money(r.pot || r2(amount * 2 * 0.95))}` : `${r.winner} remporte le duel : ${money(amount)} perdus.`, won ? 'win' : 'lose');
       if (won) celebrate();
       this.anim = false;
       this.render();
@@ -4972,7 +5037,7 @@ const Countdown = {
 /* ---------- Accueil : tableau de bord ---------- */
 function renderHome() {
   if (!$('#home-tiles')) return;
-  Advent.render();
+  Advent.render(); Caisse.render();
   const h = new Date().getHours();
   $('#h-salle').textContent = 'Salle de jeux';
   $('#hh-kicker').textContent = `${h < 6 || h >= 18 ? 'Bonsoir' : 'Bonjour'}${user ? `, ${user}` : ''}`;
@@ -5470,7 +5535,7 @@ Dépôts : ⇒ Deposits:
 Votre coffre-fort ⇒ Your vault
 Montant à déposer ⇒ Amount to deposit
 Déposer au coffre ⇒ Deposit in the vault
-Dépôt minimum : 100 $. Jusqu’à 5 dépôts en même temps. Le taux est fixé au moment du dépôt. Les factions à partir du palier Bronze donnent un meilleur taux à leurs membres. ⇒ Minimum deposit: $100. Up to 5 deposits at a time. The rate is fixed when you deposit. Factions from the Bronze tier give their members a better rate.
+Dépôt minimum : 100 $. Jusqu’à 5 dépôts en même temps. Le taux est fixé au moment du dépôt. Il s’applique en entier jusqu’à 250 000 $ ; au-delà, la part du dépôt qui dépasse rapporte 30 % du taux, puis 7 % au-delà de 25 millions. Les factions à partir du palier Bronze donnent un meilleur taux à leurs membres. ⇒ Minimum deposit: $100. Up to 5 deposits at a time. The rate is fixed when you deposit. Factions from the Bronze tier give their members a better rate.
 Gain selon la durée ⇒ Gain by duration
 Le coffre se vide à la fin de la saison comme le reste du solde : récupérez vos dépôts avant la fin. ⇒ The vault is emptied at the end of the season like the rest of your balance: collect your deposits before the end.
 Formez une équipe avec d’autres joueurs et remplissez ensemble la cagnotte de votre faction. L’objectif : devenir la faction la plus riche du site. Les trois premières de la saison gagnent un titre pour tous leurs membres. ⇒ Team up with other players and fill your faction’s pot together. The goal: become the richest faction on the site. The top three of the season win a title for all their members.
@@ -5932,7 +5997,7 @@ Roue de la fortune ⇒ Wheel of fortune
 Trois niveaux de risque, jusqu’à ×29,4. ⇒ Three risk levels, up to ×29.4.
 Grattage ⇒ Scratch card
 Jeu de saison : grattez 9 cases, trois symboles identiques pour gagner, jusqu’à ×500. ⇒ Seasonal game: scratch 9 boxes, three matching symbols to win, up to ×500.
-Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle tout. ⇒ Challenge a player: same stake on both sides, the randomly drawn winner takes it all.
+Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle le pot, moins 5 % pour le casino. ⇒ Challenge a player: same stake on both sides, the randomly drawn winner takes the pot, minus 5% for the casino.
 Pile ou face ⇒ Coin flip
 Une chance sur deux, gain ×1,95. ⇒ A 50/50 chance, pays ×1.95.
 Loto du jour ⇒ Daily lottery
@@ -7736,6 +7801,8 @@ const Sled = {
 };
 
 /* ---------- Banque : coffre-fort à intérêts (tout est vérifié par le serveur) ---------- */
+const BANK_TIERS = [[250000, 1], [25000000, 0.3], [Infinity, 0.07]]; // identique au serveur
+function bankRateFor(amount, base) { let left = amount, prev = 0, acc = 0; for (const [cap, k] of BANK_TIERS) { const part = Math.min(left, cap - prev); if (part <= 0) break; acc += part * base * k; left -= part; prev = cap; } return amount > 0 ? Math.floor(acc / amount * 1e6) / 1e6 : base; }
 const BANK = { rate: 0.035, lockMs: 24 * 3600 * 1000, maxDays: 7, min: 100, slots: 5 };
 const Bank = {
   busy: false,
@@ -7776,6 +7843,8 @@ const Bank = {
     if (!$('#bank-list')) return;
     const now = Crash.now(), list = this.list(), bonus = Factions.bonus();
     $('#bank-rate').textContent = this.pct(this.rate());
+    const amt = parseAmt(($('#bet-banque') || {}).value), eff = bankRateFor(amt > 0 ? amt : 0, this.rate());
+    if ($('#bank-preview')) $('#bank-preview').textContent = amt >= BANK.min ? L(`Taux pour ce dépôt : ${this.pct(eff)} par jour, soit +${money(r2(amt * eff))} par jour complet.`, `Rate for this deposit: ${this.pct(eff)} a day, i.e. +${money(r2(amt * eff))} per full day.`) : '';
     $('#bank-rate-sub').textContent = bonus ? L(`dont +${this.pct(bonus)} grâce au palier de votre faction`, `including +${this.pct(bonus)} from your faction’s tier`) : L('rejoignez une faction à palier pour un meilleur taux', 'join a faction with a tier for a better rate');
     $('#bank-total').textContent = money(this.total());
     $('#bank-value').textContent = money(list.reduce((t, b) => t + this.value(b, now), 0));
@@ -8021,42 +8090,155 @@ const Casier = {
   }
 };
 
-/* ---------- Décor de fond : montagnes, forêt, et selon la saison un village enneigé ou la ville du casino ---------- */
+/* ---------- Décor de fond : ciel étoilé, lune, aurore, montagnes, forêt, et selon la saison un village enneigé ou la ville du casino ---------- */
 const BgScene = {
   init() {
     const box = $('#bg-scene'); if (!box) return;
-    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    const W = 1600, H = 360;
-    const ridge = (base, amp, step) => { let d = `M0 ${H}`; for (let x = 0; x <= W; x += step) d += ` L${x} ${(base - amp * (0.35 + 0.65 * rnd())).toFixed(1)}`; return d + ` L${W} ${H} Z`; };
-    const far = ridge(170, 120, 70), mid = ridge(250, 70, 46);
-    // forêt de sapins sur la colline du premier plan
-    let trees = '';
-    for (let x = -10; x < W + 20; x += 9 + rnd() * 14) { const h = 26 + rnd() * 34, y = 300 + Math.sin(x * 0.006) * 14 + rnd() * 8; trees += `M${x.toFixed(0)} ${y.toFixed(0)} l${(h * 0.32).toFixed(0)} ${0} l${(-h * 0.32).toFixed(0)} ${(-h).toFixed(0)} l${(-h * 0.32).toFixed(0)} ${h.toFixed(0)} Z `; }
-    // village enneigé (saison de Noël)
-    let village = '', wins = '', smoke = '';
-    [180, 300, 640, 760, 1120, 1290, 1420].forEach((x, i) => {
-      const w = 46 + (i % 3) * 14, h = 30 + (i % 2) * 10, y = 316 - h;
-      village += `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="bs-house"/><path d="M${x - 6} ${y} L${x + w / 2} ${y - 22} L${x + w + 6} ${y} Z" class="bs-roof"/><path d="M${x - 6} ${y} L${x + w / 2} ${y - 22} L${x + w + 6} ${y} L${x + w + 2} ${y + 4} L${x + w / 2} ${y - 16} L${x - 2} ${y + 4} Z" class="bs-snow"/>`;
-      village += `<rect x="${x + w - 14}" y="${y - 20}" width="7" height="14" class="bs-house"/>`;
-      for (let k = 0; k < 2; k++) wins += `<rect x="${x + 8 + k * (w - 26)}" y="${y + 9}" width="10" height="10" rx="1.5" class="bs-win" style="animation-delay:${(i * 0.7 + k * 1.3).toFixed(1)}s"/>`;
-      smoke += `<circle cx="${x + w - 10.5}" cy="${y - 24}" r="4" class="bs-smoke" style="animation-delay:${(i * 0.9).toFixed(1)}s"/><circle cx="${x + w - 10.5}" cy="${y - 24}" r="4" class="bs-smoke" style="animation-delay:${(i * 0.9 + 2).toFixed(1)}s"/>`;
-    });
-    // la ville du casino (design classique) : immeubles et fenêtres qui s'allument
-    let city = '', cwins = '';
-    for (let x = 40; x < W - 40; x += 70 + rnd() * 60) {
-      const w = 40 + rnd() * 50, h = 60 + rnd() * 120, y = 320 - h;
-      city += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="2" class="bs-bld"/>`;
-      for (let wy = y + 10; wy < 312; wy += 14) for (let wx = x + 7; wx < x + w - 8; wx += 12) if (rnd() < 0.35) cwins += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="5" height="7" class="bs-cwin" style="animation-delay:${(rnd() * 9).toFixed(1)}s"/>`;
+    let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const W = 1600, H = 400;
+    // crêtes de montagne, avec des chapeaux de neige sur les sommets
+    const ridge = (base, amp, step) => { const pts = []; for (let x = -40; x <= W + 40; x += step) pts.push([x, base - amp * (0.3 + 0.7 * rnd())]); return pts; };
+    const fill = pts => `M${pts[0][0]} ${H} ` + pts.map(p => `L${p[0].toFixed(0)} ${p[1].toFixed(0)}`).join(' ') + ` L${pts[pts.length - 1][0]} ${H} Z`;
+    const caps = pts => pts.map((p, i) => { const a = pts[i - 1], b = pts[i + 1]; if (!a || !b || p[1] > a[1] || p[1] > b[1]) return ''; const d = 0.28; return `M${(p[0] + (a[0] - p[0]) * d).toFixed(0)} ${(p[1] + (a[1] - p[1]) * d).toFixed(0)} L${p[0].toFixed(0)} ${p[1].toFixed(0)} L${(p[0] + (b[0] - p[0]) * d).toFixed(0)} ${(p[1] + (b[1] - p[1]) * d).toFixed(0)} L${(p[0] + (b[0] - p[0]) * d * 0.5).toFixed(0)} ${(p[1] + (b[1] - p[1]) * d * 0.7).toFixed(0)} L${p[0].toFixed(0)} ${(p[1] + 6).toFixed(0)} L${(p[0] + (a[0] - p[0]) * d * 0.5).toFixed(0)} ${(p[1] + (a[1] - p[1]) * d * 0.7).toFixed(0)} Z`; }).join(' ');
+    const r1 = ridge(190, 150, 90), r2 = ridge(250, 100, 64), r3 = ridge(300, 60, 46);
+    // forêt : sapins à trois étages, du plus petit au plus grand
+    let trees = '', treeSnow = '';
+    for (let x = -10; x < W + 20; x += 10 + rnd() * 14) {
+      const h = 24 + rnd() * 40, y = 348 + Math.sin(x * 0.005) * 10 + rnd() * 6, w = h * 0.34;
+      for (let t = 0; t < 3; t++) { const top = y - h + t * h * 0.22, base = y - h * 0.32 + t * h * 0.22, ww = w * (0.55 + t * 0.25); trees += `M${(x - ww).toFixed(0)} ${base.toFixed(0)} L${x.toFixed(0)} ${top.toFixed(0)} L${(x + ww).toFixed(0)} ${base.toFixed(0)} Z `; }
+      treeSnow += `M${(x - w * 0.3).toFixed(0)} ${(y - h * 0.82).toFixed(0)} L${x.toFixed(0)} ${(y - h).toFixed(0)} L${(x + w * 0.3).toFixed(0)} ${(y - h * 0.82).toFixed(0)} Z `;
     }
-    box.innerHTML = `<div class="bs-aurora"></div><div class="bs-star"></div><div class="bs-sleigh"><svg viewBox="0 0 120 30"><path d="M4 22 Q10 28 30 26 L34 18 L14 18 Z M30 26 L40 26" class="bs-sl"/><path d="M50 18 l4 -6 l6 0 l2 -6 m-2 6 l4 6 l-3 6 M70 18 l4 -6 l6 0 l2 -6 m-2 6 l4 6 l-3 6 M90 18 l4 -6 l6 0 l2 -6 m-2 6 l4 6 l-3 6 M34 18 L96 12" class="bs-deer"/></svg></div>
-      <svg class="bs-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">
-        <path d="${far}" class="bs-far"/><path d="${far}" class="bs-far-snow"/>
-        <g class="bs-cityg">${city}${cwins}<rect x="${W / 2 - 70}" y="120" width="140" height="200" rx="3" class="bs-bld"/><text x="${W / 2}" y="112" text-anchor="middle" class="bs-neon">CARAT</text></g>
-        <path d="${mid}" class="bs-mid"/>
-        <g class="bs-villg">${village}${wins}${smoke}</g>
-        <path d="${trees}" class="bs-trees"/>
-        <rect x="0" y="318" width="${W}" height="${H - 318}" class="bs-ground"/>
+    // village enneigé, guirlandes entre les maisons et grand sapin illuminé (saison de Noël)
+    let village = '', wins = '', smoke = '', lights = '';
+    const houses = [150, 290, 600, 730, 1080, 1250, 1400].map((x, i) => ({ x, w: 48 + (i % 3) * 14, h: 30 + (i % 2) * 12 }));
+    houses.forEach((hs, i) => {
+      const { x, w, h } = hs, y = 360 - h;
+      village += `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="bs-house"/><rect x="${x + w - 14}" y="${y - 22}" width="8" height="16" class="bs-house"/>`;
+      village += `<path d="M${x - 7} ${y + 1} L${x + w / 2} ${y - 24} L${x + w + 7} ${y + 1} Z" class="bs-roof"/><path d="M${x - 7} ${y + 1} L${x + w / 2} ${y - 24} L${x + w + 7} ${y + 1} L${x + w + 3} ${y + 6} L${x + w / 2} ${y - 17} L${x - 3} ${y + 6} Z" class="bs-snow"/>`;
+      village += `<rect x="${x + w / 2 - 5}" y="${y + h - 15}" width="10" height="15" class="bs-door"/>`;
+      for (let k = 0; k < 2; k++) wins += `<rect x="${x + 7 + k * (w - 24)}" y="${y + 9}" width="10" height="10" rx="1.5" class="bs-win" style="animation-delay:${(i * 0.7 + k * 1.3).toFixed(1)}s"/>`;
+      for (let k = 0; k < 2; k++) smoke += `<circle cx="${x + w - 10}" cy="${y - 26}" r="4" class="bs-smoke" style="animation-delay:${(i * 0.9 + k * 2).toFixed(1)}s"/>`;
+      const nx = houses[i + 1];
+      if (nx && nx.x - (x + w) < 160) { // guirlande entre deux maisons voisines
+        const x1 = x + w + 4, y1 = y + 2, x2 = nx.x - 4, y2 = 360 - nx.h + 2, mx = (x1 + x2) / 2, my = Math.max(y1, y2) + 18;
+        lights += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" class="bs-wire"/>`;
+        for (let k = 1; k < 9; k++) { const t = k / 9, bx = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * mx + t * t * x2, by = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * my + t * t * y2; lights += `<circle cx="${bx.toFixed(1)}" cy="${(by + 2).toFixed(1)}" r="2.2" class="bs-bulb c${k % 4}" style="animation-delay:${(k * 0.25).toFixed(2)}s"/>`; }
+      }
+    });
+    const tx = 930, ty = 360;
+    let bigTree = `<path d="M${tx} ${ty - 120} L${tx + 44} ${ty - 40} L${tx + 28} ${ty - 40} L${tx + 58} ${ty} L${tx - 58} ${ty} L${tx - 28} ${ty - 40} L${tx - 44} ${ty - 40} Z" class="bs-bigtree"/>`;
+    for (let k = 0; k < 22; k++) { const t = (k + 1) / 23, yy = ty - 112 + t * 108, half = 8 + t * 46, xx = tx + (k % 2 ? 1 : -1) * half * (0.25 + ((k * 37) % 10) / 14); bigTree += `<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="2.6" class="bs-bulb c${k % 4}" style="animation-delay:${(k * 0.18).toFixed(2)}s"/>`; }
+    bigTree += `<path d="M${tx} ${ty - 136} l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1 Z" class="bs-topstar"/>`;
+    // la ville du casino (design classique) : immeubles, fenêtres, enseigne et projecteurs
+    let city = '', cwins = '';
+    for (let x = 30; x < W - 30; x += 64 + rnd() * 56) {
+      const w = 38 + rnd() * 48, h = 70 + rnd() * 130, y = 362 - h;
+      city += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="2" class="bs-bld"/>`;
+      if (rnd() < 0.3) city += `<rect x="${(x + w / 2 - 1).toFixed(0)}" y="${(y - 18).toFixed(0)}" width="2" height="18" class="bs-bld"/><circle cx="${(x + w / 2).toFixed(0)}" cy="${(y - 19).toFixed(0)}" r="2.5" class="bs-beacon"/>`;
+      for (let wy = y + 10; wy < 352; wy += 14) for (let wx = x + 7; wx < x + w - 8; wx += 12) if (rnd() < 0.35) cwins += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="5" height="7" class="bs-cwin" style="animation-delay:${(rnd() * 9).toFixed(1)}s"/>`;
+    }
+    // étoiles du ciel
+    let stars = '';
+    for (let i = 0; i < 70; i++) stars += `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 46).toFixed(1)}%;--s:${(1 + rnd() * 2).toFixed(1)}px;animation-delay:${(rnd() * 6).toFixed(1)}s;animation-duration:${(3 + rnd() * 4).toFixed(1)}s"></i>`;
+    box.innerHTML = `<div class="bs-stars">${stars}</div><div class="bs-moon"></div>
+      <div class="bs-aurora"><i></i><i></i><i></i></div>
+      <div class="bs-clouds"><i></i><i></i><i></i></div>
+      <div class="bs-beams"><i></i><i></i></div>
+      <div class="bs-star"></div>
+      <div class="bs-sleigh"><svg viewBox="0 0 160 40" aria-hidden="true"><path d="M8 30 Q14 37 40 35 L46 24 L20 24 Z M38 35 L54 35" class="bs-sl"/><path d="M20 24 Q16 14 28 16 L44 16 L46 24" class="bs-sack"/>
+        <g class="bs-deer"><path d="M64 26 q8 -6 16 0 M70 26 l-2 8 M78 26 l2 8 M80 23 l5 -7 M85 16 l3 -6 M85 16 l5 -3"/><path d="M98 22 q8 -6 16 0 M104 22 l-2 8 M112 22 l2 8 M114 19 l5 -7 M119 12 l3 -6 M119 12 l5 -3"/><path d="M132 18 q8 -6 16 0 M138 18 l-2 8 M146 18 l2 8 M148 15 l5 -7 M153 8 l3 -6 M153 8 l5 -3"/></g>
+        <path d="M46 26 L66 25 L100 21 L134 17" class="bs-rein"/><circle cx="154" cy="9" r="2.4" class="bs-nose"/></svg></div>
+      <svg class="bs-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="bsg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bs-s1a"/><stop offset="1" class="bs-s1b"/></linearGradient>
+          <linearGradient id="bsg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bs-s2a"/><stop offset="1" class="bs-s2b"/></linearGradient>
+          <linearGradient id="bsg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bs-s3a"/><stop offset="1" class="bs-s3b"/></linearGradient>
+        </defs>
+        <path d="${fill(r1)}" fill="url(#bsg1)"/><path d="${caps(r1)}" class="bs-cap"/>
+        <g class="bs-cityg">${city}${cwins}<rect x="${W / 2 - 80}" y="140" width="160" height="222" rx="3" class="bs-bld"/><text x="${W / 2}" y="130" text-anchor="middle" class="bs-neon">CARAT</text></g>
+        <path d="${fill(r2)}" fill="url(#bsg2)"/><path d="${caps(r2)}" class="bs-cap bs-cap2"/>
+        <path d="${fill(r3)}" fill="url(#bsg3)"/>
+        <g class="bs-villg">${village}${wins}${smoke}${lights}${bigTree}</g>
+        <path d="${trees}" class="bs-trees"/><path d="${treeSnow}" class="bs-treesnow"/>
+        <rect x="0" y="356" width="${W}" height="${H - 356}" class="bs-ground"/>
       </svg>`;
+  }
+};
+/* ---------- Guirlande lumineuse de la saison de Noël : un fil qui pend, des ampoules qui clignotent en vague ---------- */
+const Garland = {
+  init() {
+    this.el = $('.garland'); if (!this.el) return;
+    this.build();
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => this.build(), 200); });
+  },
+  build() {
+    const el = this.el, W = Math.max(320, Math.round(el.getBoundingClientRect().width || innerWidth)), span = 110, sag = 13, H = 34;
+    let wire = '', bulbs = '', i = 0;
+    for (let x = 0; x < W; x += span) {
+      const x2 = Math.min(W + span, x + span), mx = (x + x2) / 2;
+      wire += `M${x} 3 Q${mx} ${3 + sag * 2} ${x2} 3 `;
+      for (const t of [0.2, 0.5, 0.8]) {
+        const bx = (1 - t) ** 2 * x + 2 * (1 - t) * t * mx + t * t * x2, by = (1 - t) ** 2 * 3 + 2 * (1 - t) * t * (3 + sag * 2) + t * t * 3;
+        bulbs += `<g class="gb c${i % 4}" style="animation-delay:${((i % 8) * 0.22).toFixed(2)}s" transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${((t - 0.5) * -40).toFixed(0)})"><rect x="-2.2" y="0" width="4.4" height="3.6" rx="1" class="gb-cap"/><ellipse cx="0" cy="8.4" rx="3.6" ry="5.4" class="gb-glass"/><ellipse cx="-1.1" cy="6.8" rx="0.9" ry="1.8" class="gb-shine"/></g>`;
+        i++;
+      }
+    }
+    el.innerHTML = `<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${wire}" class="g-wire"/>${bulbs}</svg>`;
+  }
+};
+
+/* ---------- Caisse du casino : bonus toutes les 4 h, remboursement des pertes de la veille, renflouement ---------- */
+const CAISSE = { bonusMs: 4 * 3600 * 1000, cbRate: 0.05, cbMax: 25000, rescue: 150, rescueBelow: 25, rescueMs: 30 * 60 * 1000, rescuePerDay: 6 }; // identique au serveur
+const Caisse = {
+  busy: false,
+  bonus() { return Math.min(5000, 100 + 40 * XP.level()); },
+  st() { return { ca: S.caisse || { bonusAt: 0, rescueDay: '', rescueN: 0, rescueAt: 0 }, cb: S.cb || { day: '', net: 0, prevDay: '', prevNet: 0, claimed: '' } }; },
+  cashback() { // ce que le serveur rendra pour les pertes de la veille
+    const { cb } = this.st(), day = parisDay();
+    let prevDay = cb.prevDay, prevNet = cb.prevNet;
+    if (cb.day && cb.day !== day) { prevDay = cb.day; prevNet = cb.net; } // la journée a changé depuis la dernière partie
+    return prevNet < 0 && cb.claimed !== prevDay ? Math.min(CAISSE.cbMax, r2(-prevNet * CAISSE.cbRate)) : 0;
+  },
+  broke() { return user && S.balance + Bank.total() < CAISSE.rescueBelow; },
+  init() {
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-caisse]'); if (!b) return;
+      if (!user) return showAuth();
+      this.claim(b.dataset.caisse);
+    });
+    setInterval(() => { if (currentView === 'salle') this.render(); }, 1000);
+  },
+  async claim(kind) {
+    if (this.busy) return;
+    this.busy = true;
+    const res = await Srv.act(kind + '_claim');
+    this.busy = false;
+    if (!res) return;
+    const msg = { bonus: L(`Bonus de la caisse : +${money(res.got)}.`, `Cashier bonus: +${money(res.got)}.`), cashback: L(`Remboursement de vos pertes d’hier : +${money(res.got)}.`, `Refund of yesterday’s losses: +${money(res.got)}.`), rescue: L(`Renflouement : +${money(res.got)}. Bonne chance !`, `Bail-out: +${money(res.got)}. Good luck!`) }[kind];
+    toast(msg, 'success'); celebrate(); this.render();
+  },
+  left(ms) { const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000); return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min ${String(s).padStart(2, '0')}`; },
+  render() {
+    const box = $('#home-caisse'); if (!box) return;
+    box.hidden = !user;
+    if (!user) return;
+    const now = Crash.now(), { ca } = this.st(), bLeft = (ca.bonusAt || 0) + CAISSE.bonusMs - now, cb = this.cashback();
+    const day = parisDay(), rescN = ca.rescueDay === day ? ca.rescueN : 0, rLeft = (ca.rescueAt || 0) + CAISSE.rescueMs - now;
+    const card = (cls, title, value, sub, btn) => `<div class="cz-card ${cls}"><small>${title}</small><b data-noi18n>${value}</b><span>${sub}</span>${btn}</div>`;
+    let html = '';
+    const rescueCard = this.broke() ? 'R' : '';
+    html += card(bLeft > 0 ? 'wait' : 'ready', L('Bonus de la caisse', 'Cashier bonus'), money(this.bonus()),
+      bLeft > 0 ? L(`Prochain dans ${this.left(bLeft)}`, `Next in ${this.left(bLeft)}`) : L('Toutes les 4 heures, plus gros à chaque niveau', 'Every 4 hours, bigger at each level'),
+      `<button type="button" class="btn ${bLeft > 0 ? 'btn-ghost' : 'btn-brass'}" data-caisse="bonus" ${bLeft > 0 ? 'disabled' : ''}>${bLeft > 0 ? L('En attente', 'Waiting') : L('Récupérer', 'Collect')}</button>`);
+    html += card(cb ? 'ready' : 'wait', L('Remboursement', 'Refund'), money(cb),
+      cb ? L('5 % de vos pertes nettes d’hier aux jeux', '5% of your net game losses yesterday') : L('5 % des pertes nettes de la journée, à récupérer le lendemain', '5% of the day’s net losses, to collect the next day'),
+      `<button type="button" class="btn ${cb ? 'btn-brass' : 'btn-ghost'}" data-caisse="cashback" ${cb ? '' : 'disabled'}>${cb ? L('Récupérer', 'Collect') : L('Rien à rendre', 'Nothing to refund')}</button>`);
+    if (rescueCard) html = card(rLeft > 0 || rescN >= CAISSE.rescuePerDay ? 'wait' : 'ready rescue', L('Renflouement', 'Bail-out'), money(CAISSE.rescue),
+      rescN >= CAISSE.rescuePerDay ? L('Plus de renflouement aujourd’hui', 'No more bail-outs today') : rLeft > 0 ? L(`Disponible dans ${this.left(rLeft)}`, `Available in ${this.left(rLeft)}`) : L(`Plus d’argent ? Le casino vous dépanne (${CAISSE.rescuePerDay - rescN} restants aujourd’hui)`, `Out of money? The casino helps you out (${CAISSE.rescuePerDay - rescN} left today)`),
+      `<button type="button" class="btn btn-go" data-caisse="rescue" ${rLeft > 0 || rescN >= CAISSE.rescuePerDay ? 'disabled' : ''}>${L('Se renflouer', 'Get bailed out')}</button>`) + html;
+    if (box.dataset.html !== html) { box.dataset.html = html; $('#home-caisse-cards').innerHTML = html; }
+    const n = (bLeft <= 0 ? 1 : 0) + (cb ? 1 : 0);
+    $$('[data-count="caisse"]').forEach(el => { el.textContent = n || ''; el.hidden = !n; });
   }
 };
 
@@ -8067,11 +8249,11 @@ const LOBBY = [
   { id: 'plinko', name: 'Plinko', icon: 'plinko', rtp: '99 %', desc: 'Lâchez des billes à travers les clous, jusqu’à ×1 000.' },
   { id: 'mines', name: 'Mines', icon: 'mines', rtp: '97 %', desc: 'Trouvez les diamants, évitez les mines.' },
   { id: 'blackjack', name: 'Blackjack', icon: 'card', rtp: '99 %', desc: 'Battez le croupier sans dépasser 21.' },
-  { id: 'hilo', name: 'Hilo', icon: 'hilo', rtp: '99 %', desc: 'La carte suivante sera-t-elle plus haute ou plus basse ?' },
+  { id: 'hilo', name: 'Hilo', icon: 'hilo', rtp: '98 %', desc: 'La carte suivante sera-t-elle plus haute ou plus basse ?' },
   { id: 'roue-fortune', name: 'Roue de la fortune', icon: 'wheel2', rtp: '97 à 98 %', desc: 'Trois niveaux de risque, jusqu’à ×29,4.' },
   { id: 'descente', name: 'La Descente', icon: 'race', rtp: L('selon votre adresse', 'skill-based'), seasonal: true, desc: 'Jeu de saison : slalom en luge entre les sapins, plus vous tenez, plus vous gagnez, jusqu’à ×50.' },
   { id: 'grattage', name: 'Grattage', icon: 'ticket', rtp: '95 %', seasonal: true, desc: 'Jeu de saison : grattez 9 cases, trois symboles identiques pour gagner, jusqu’à ×500.' },
-  { id: 'duel', name: 'Duels', icon: 'duel', rtp: '100 %', desc: 'Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle tout.' },
+  { id: 'duel', name: 'Duels', icon: 'duel', rtp: '95 %', desc: 'Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle le pot, moins 5 % pour le casino.' },
   { id: 'pile-face', name: 'Pile ou face', icon: 'coin', rtp: '97,5 %', desc: 'Une chance sur deux, gain ×1,95.' },
   { id: 'loto', name: 'Loto du jour', icon: 'ticket', note: 'Tirage chaque soir à 21 h', desc: 'Achetez des tickets : trois gagnants se partagent la cagnotte chaque soir.' }
 ];
@@ -9172,7 +9354,7 @@ function initSocial() {
     const res = await Srv.act('send_money', { targetUser: name, amount: amt });
     btn.disabled = false;
     if (!res) return;
-    toast(`${money(amt)} envoyés à ${res.to || name}.`, 'success');
+    toast(L(`${money(res.amount || amt)} reçus par ${res.to || name} (${money(res.fee || 0)} de frais).`, `${money(res.amount || amt)} received by ${res.to || name} (${money(res.fee || 0)} fee).`), 'success');
     $('#tr-target').value = '';
   });
 }
@@ -9523,7 +9705,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); Casier.init(); BgScene.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); Casier.init(); Caisse.init(); BgScene.init(); Garland.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
