@@ -1376,6 +1376,17 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
 .fa-form-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
 @media (max-width:900px){ .fa-grid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:560px){ .fa-rank li > button{grid-template-columns:24px auto minmax(0,1fr) auto} .fa-rank .fa-tier-name,.fa-rank .fa-mem{display:none} .fa-head{grid-template-columns:auto minmax(0,1fr)} .fa-rankbig{grid-column:1/-1;text-align:left} }
+.cs-preview{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line-soft);font-size:15px}
+.cs-preview span:last-child{color:var(--muted)}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cs-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line-soft)}
+.cs-item .tag{font-size:13px;padding:5px 10px}
+.cs-item small{font-weight:600;color:var(--ink);font-size:13px}
+.cs-item em{font-style:normal;font-size:12px;color:var(--faint)}
+.cs-item .btn{margin-top:auto;align-self:stretch}
+.cs-item.on{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.cs-item.k-heritage .tag{background:linear-gradient(135deg,#F4DDA0,#C99A3E);color:#2A1C05}
+.cs-item.locked{opacity:.7}.cs-item.locked .tag{filter:grayscale(1);opacity:.75}
 </style>
 </head>
 <body>
@@ -1640,7 +1651,7 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
     <section class="view" id="view-tir" aria-labelledby="h-tir">
       <header class="view-head">
         <h2 id="h-tir">Tir de précision</h2>
-        <p>Touchez chaque cible avant qu’elle disparaisse. Chaque cible rapporte 20 % de plus que la précédente : les gains grimpent de plus en plus vite, mais chaque cible est aussi plus petite et plus rapide. Au premier tir manqué, ou si une cible s’échappe, la partie s’arrête et vous empochez vos gains.</p>
+        <p>Touchez chaque cible avant qu’elle disparaisse. Chaque cible rapporte 12 % de plus que la précédente : les gains grimpent de plus en plus vite, mais chaque cible est aussi plus petite et plus rapide. Au premier tir manqué, ou si une cible s’échappe, la partie s’arrête et vous empochez vos gains.</p>
       </header>
       <div class="tir-stats">
         <div class="tile-card static"><span class="tc-label">Valeur du jour</span><span class="tc-value" id="tir-value">—</span><span class="tc-sub" id="tir-next"></span></div>
@@ -1750,6 +1761,19 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
       <div id="hall-list" class="stack"></div>
     </section>
 
+    <!-- ===== Casier ===== -->
+    <section class="view" id="view-casier" aria-labelledby="h-casier">
+      <header class="view-head">
+        <h2 id="h-casier">Casier</h2>
+        <p>Tous vos titres au même endroit. Choisissez celui qui s’affiche à côté de votre pseudo dans le tchat, le classement et les duels.</p>
+      </header>
+      <div class="panel stack">
+        <div class="panel-head"><h3 class="panel-title" style="margin:0">Aperçu dans le tchat</h3><span class="muted-sm" id="casier-count" data-noi18n></span></div>
+        <div class="cs-preview" id="casier-preview" data-noi18n></div>
+      </div>
+      <div class="stack" id="casier-body"></div>
+    </section>
+
     <!-- ===== Banque ===== -->
     <section class="view" id="view-banque" aria-labelledby="h-banque">
       <header class="view-head">
@@ -1757,7 +1781,7 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
         <p>Placez votre argent dans le coffre-fort pour le faire fructifier. Chaque dépôt est bloqué 24 heures, puis rapporte des intérêts pour chaque journée complète passée au coffre, jusqu’à 7 jours.</p>
       </header>
       <div class="bank-stats">
-        <div class="tile-card"><span class="tc-label">Taux par jour</span><span class="tc-value" id="bank-rate" data-noi18n>2 %</span><span class="tc-sub" id="bank-rate-sub"></span></div>
+        <div class="tile-card"><span class="tc-label">Taux par jour</span><span class="tc-value" id="bank-rate" data-noi18n>1 %</span><span class="tc-sub" id="bank-rate-sub"></span></div>
         <div class="tile-card"><span class="tc-label">Placé au coffre</span><span class="tc-value" id="bank-total" data-noi18n>0</span><span class="tc-sub">Compte dans le classement de fin de saison</span></div>
         <div class="tile-card"><span class="tc-label">Valeur actuelle</span><span class="tc-value" id="bank-value" data-noi18n>0</span><span class="tc-sub">Dépôts : <b id="bank-slots" data-noi18n>0 / 5</b></span></div>
       </div>
@@ -5002,7 +5026,7 @@ const BgFx = {
    5 parties récompensées par jour ; valeur des cibles différente chaque jour.
    ===================================================================== */
 const ARCADE_RUNS = 5;
-const TIR_GROWTH = 1.2; // chaque cible rapporte 20 % de plus que la précédente (croissance exponentielle)
+const TIR_GROWTH = 1.12; // chaque cible rapporte 12 % de plus que la précédente (croissance exponentielle)
 // AAAA-MM-JJ, à l'heure de Paris et d'après l'horloge du serveur : changer la date de son appareil ne donne pas de parties en plus
 const parisDay = () => new Date(Date.now() + ((typeof Net !== 'undefined' && Net.offset) || 0)).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' });
 function dayHash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -5030,7 +5054,7 @@ const Arcade = {
     setHTML(box, logic + `<button type="button" class="arcade-card" data-go-view="tir">
       <span class="ac-art">${TIR_ART}</span>
       <span class="ac-body"><span class="ac-name">Tir de précision</span>
-        <span class="ac-desc">Touchez les cibles avant qu’elles disparaissent. Chaque cible rapporte 20 % de plus que la précédente, mais va plus vite. Au premier raté, la partie s’arrête.</span>
+        <span class="ac-desc">Touchez les cibles avant qu’elles disparaissent. Chaque cible rapporte 12 % de plus que la précédente, mais va plus vite. Au premier raté, la partie s’arrête.</span>
         <span class="ac-meta"><b>${money(v)}</b> la première cible aujourd’hui · ${a ? `${this.left('tir')} / ${ARCADE_RUNS} parties récompensées restantes` : 'Connectez-vous pour jouer'}${a && a.best ? ` · record ${a.best} cibles` : ''}</span></span></button>`);
   }
 };
@@ -5170,7 +5194,7 @@ const Tir = {
 };
 
 /* ---------- Jeux de logique : Coffre-fort et Taquin ---------- */
-const LOGIC_BASE = id => 1500 + (dayHash(id + ':' + parisDay()) % 16) * 100; // base du jour : 1 500 à 3 000 $, la même pour tous
+const LOGIC_BASE = id => 750 + (dayHash(id + ':' + parisDay()) % 16) * 50; // base du jour : 750 à 1 500 $, la même pour tous
 const GEMS6 = [{ id: 'r', name: 'Rubis', c: '#C81E38' }, { id: 's', name: 'Saphir', c: '#3D7BDB' }, { id: 'e', name: 'Émeraude', c: '#2FAE78' },
   { id: 't', name: 'Topaze', c: '#E6BE62' }, { id: 'a', name: 'Améthyste', c: '#8E5BD8' }, { id: 'd', name: 'Diamant', c: '#DDF1FF' }];
 const gemIcon = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 5-10 12L2 9z" fill="${c}" stroke="rgba(0,0,0,.4)" stroke-width=".8"/><path d="M2 9h20M6 4l3 5 3-5 3 5 3-5M9 9l3 12 3-12" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".8"/></svg>`;
@@ -5358,7 +5382,11 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `Banque ⇒ Bank
+const I18N_DICT = `Casier ⇒ Locker
+Tous vos titres au même endroit. Choisissez celui qui s’affiche à côté de votre pseudo dans le tchat, le classement et les duels. ⇒ All your titles in one place. Choose the one shown next to your username in the chat, the leaderboard and duels.
+Aperçu dans le tchat ⇒ Chat preview
+Frôlé ! ⇒ Close call!
+Banque ⇒ Bank
 Factions ⇒ Factions
 Placez votre argent dans le coffre-fort pour le faire fructifier. Chaque dépôt est bloqué 24 heures, puis rapporte des intérêts pour chaque journée complète passée au coffre, jusqu’à 7 jours. ⇒ Put your money in the vault to make it grow. Each deposit is locked for 24 hours, then earns interest for every full day spent in the vault, up to 7 days.
 Taux par jour ⇒ Daily rate
@@ -5858,7 +5886,7 @@ La course est lancée ! ⇒ They’re off!
 Paris fermés jusqu’à la prochaine course ⇒ Betting closed until the next race
 Mini-jeux ⇒ Mini-games
 Tir de précision ⇒ Target shooting
-Touchez chaque cible avant qu’elle disparaisse. Chaque cible rapporte 20 % de plus que la précédente : les gains grimpent de plus en plus vite, mais chaque cible est aussi plus petite et plus rapide. Au premier tir manqué, ou si une cible s’échappe, la partie s’arrête et vous empochez vos gains. ⇒ Hit each target before it disappears. Each target pays 20% more than the previous one: winnings climb faster and faster, but each target is also smaller and quicker. On your first miss, or if a target gets away, the game ends and you keep your winnings.
+Touchez chaque cible avant qu’elle disparaisse. Chaque cible rapporte 12 % de plus que la précédente : les gains grimpent de plus en plus vite, mais chaque cible est aussi plus petite et plus rapide. Au premier tir manqué, ou si une cible s’échappe, la partie s’arrête et vous empochez vos gains. ⇒ Hit each target before it disappears. Each target pays 12% more than the previous one: winnings climb faster and faster, but each target is also smaller and quicker. On your first miss, or if a target gets away, the game ends and you keep your winnings.
 Valeur du jour ⇒ Today’s value
 Parties récompensées ⇒ Rewarded games
 Remises à zéro chaque jour à minuit ⇒ Reset every day at midnight
@@ -6526,7 +6554,7 @@ BILLIONNAIRE ⇒ BILLIONAIRE
 Des jeux d’adresse pour gagner de l’argent sans rien miser : seul votre talent compte. Chaque jeu offre 5 parties récompensées par jour, et la valeur des récompenses change tous les jours. ⇒ Skill games to earn money without betting anything: only your talent counts. Each game offers 5 rewarded games per day, and the value of the rewards changes every day.
 Trouvez le code secret de 4 gemmes en un minimum d’essais. Les voyants vous disent combien sont bien placées et combien sont mal placées. ⇒ Crack the secret 4-gem code in as few attempts as possible. The lights tell you how many are in the right place and how many are misplaced.
 Remettez les 8 pièces dans l’ordre en les faisant glisser dans la case vide. Moins de mouvements, plus de gains. ⇒ Put the 8 tiles back in order by sliding them into the empty space. Fewer moves, bigger prizes.
-Touchez les cibles avant qu’elles disparaissent. Chaque cible rapporte 20 % de plus que la précédente, mais va plus vite. Au premier raté, la partie s’arrête. ⇒ Hit the targets before they disappear. Each target pays 20% more than the previous one, but moves faster. Miss once and the game is over.
+Touchez les cibles avant qu’elles disparaissent. Chaque cible rapporte 12 % de plus que la précédente, mais va plus vite. Au premier raté, la partie s’arrête. ⇒ Hit the targets before they disappear. Each target pays 12% more than the previous one, but moves faster. Miss once and the game is over.
 Carat a besoin de JavaScript pour fonctionner. ⇒ Carat needs JavaScript to work.
 `;
 // Textes avec des valeurs variables : [expression, remplacement]. « t(x) » traduit un nom repris dans la phrase.
@@ -6949,7 +6977,8 @@ const BigWins = {
 const Luge = (() => {
   const HZ = 60;                       // pas de simulation : 60 par seconde
   const EDGE = 0.9;                    // bords de la piste (de -0,9 à 0,9)
-  const ACC = 0.0042, DAMP = 0.86;     // direction : accélération et frottement
+  const TURN = 0.12, CENTER = 0.88;    // direction : vitesse de braquage, retour au centre quand on lâche
+  const LAT = 0.03, GRIP = 0.35;        // glisse : vitesse latérale maximale et adhérence des patins
   const HIT = 0.13;                    // distance de choc entre la luge et un sapin
   const AHEAD = 110;                   // la piste est préparée 110 m devant la luge
   const MAX_MULT = 50;                 // arrivée : ×50
@@ -6966,13 +6995,13 @@ const Luge = (() => {
     };
   }
   const speed = tick => Math.min(16 + 0.6 * (tick / HZ), 48);              // mètres par seconde
-  const multAt = tick => { const t = tick / HZ; return Math.min(MAX_MULT, Math.floor((0.5 + 0.04 * t + 0.0015 * t * t) * 100) / 100); };
-  let FINISH = 0; while (multAt(FINISH) < MAX_MULT) FINISH += HZ / 4;      // tick de l'arrivée (environ 2 min 45)
+  const multAt = tick => { const t = tick / HZ; return Math.min(MAX_MULT, Math.floor((0.4 + 0.035 * t + 0.0012 * t * t) * 100) / 100); };
+  let FINISH = 0; while (multAt(FINISH) < MAX_MULT) FINISH += HZ / 4;      // tick de l'arrivée (environ 3 min 10)
   while (FINISH > 0 && multAt(FINISH - 1) >= MAX_MULT) FINISH--;
 
   function create(seed) {
     const r = rng(seed);
-    const s = { tick: 0, x: 0, vx: 0, z: 0, crashed: false, hitTree: null, rows: [], nextZ: 28, k: 0, c: 0 };
+    const s = { tick: 0, x: 0, vx: 0, h: 0, z: 0, near: 0, crashed: false, hitTree: null, rows: [], nextZ: 28, k: 0, c: 0 };
     function spawn() {
       while (s.nextZ < s.z + AHEAD) {
         const d = Math.min(1, s.k / 80);                                  // difficulté de 0 à 1
@@ -6999,10 +7028,15 @@ const Luge = (() => {
     }
     function step(input) { // input : -1 gauche, 0 tout droit, 1 droite
       if (s.crashed) return;
-      s.vx = s.vx * DAMP + input * ACC;
+      // braquage progressif : on contre-braque deux fois plus vite, et la luge se redresse seule
+      if (input) { s.h += input * (input * s.h < 0 ? TURN * 2 : TURN); if (s.h > 1) s.h = 1; if (s.h < -1) s.h = -1; }
+      else s.h = s.h * CENTER;
+      // les patins ne suivent pas tout de suite : la luge glisse avant de mordre la neige
+      s.vx = s.vx * (1 - GRIP) + s.h * LAT * GRIP;
       s.x += s.vx;
-      if (s.x > EDGE) { s.x = EDGE; s.vx = 0; }
-      if (s.x < -EDGE) { s.x = -EDGE; s.vx = 0; }
+      // rebord de neige : on rebondit un peu au lieu de s'arrêter net
+      if (s.x > EDGE) { s.x = EDGE; s.vx = -s.vx * 0.35; s.h = s.h * 0.3; }
+      if (s.x < -EDGE) { s.x = -EDGE; s.vx = -s.vx * 0.35; s.h = s.h * 0.3; }
       const z0 = s.z;
       s.z += speed(s.tick) / HZ;
       s.tick++;
@@ -7013,6 +7047,7 @@ const Luge = (() => {
           if (t.z > z0 && t.z <= s.z) {
             const dx = s.x - t.x;
             if (dx < HIT && dx > -HIT) { s.crashed = true; s.hitTree = t; return; }
+            if (dx < HIT + 0.07 && dx > -HIT - 0.07) s.near++; // frôlé (pour l'affichage seulement)
           }
         }
       }
@@ -7214,8 +7249,8 @@ const Sled = {
       if (!this.demo || this.demo.crashed || this.demo.tick > 50 * Luge.HZ) this.demo = Luge.create(1 + Math.floor(Math.random() * 1e9));
       const s = this.demo, steps = Math.round(dt * Luge.HZ);
       for (let i = 0; i < steps; i++) {
-        const row = s.rows.find(x => x.z > s.z + 2), t = row ? row.c : 0, p = s.x + s.vx * 8;
-        s.step(p < t - 0.04 ? 1 : p > t + 0.04 ? -1 : 0);
+        const row = s.rows.find(x => x.z > s.z + 0.5), t = row ? row.c : 0, want = Math.max(-1, Math.min(1, (t - s.x) * 6));
+        s.step(want > s.h + 0.08 ? 1 : want < s.h - 0.08 ? -1 : 0);
       }
     }
   },
@@ -7224,7 +7259,7 @@ const Sled = {
     $('#luge-mult').textContent = fmtX(m);
     $('#luge-mult').classList.toggle('up', m >= 1);
     $('#luge-gain').textContent = money(r2(r.bet * m));
-    $('#luge-time').textContent = `${secs.toFixed(1).replace('.', LANG === 'fr' ? ',' : '.')} s`;
+    $('#luge-time').textContent = `${secs.toFixed(1).replace('.', LANG === 'fr' ? ',' : '.')} s · ${Math.round(Luge.speed(r.sim.tick) * 3.6)} km/h`;
     $('#luge-cash').textContent = L(`Encaisser ${money(r2(r.bet * m))}`, `Cash out ${money(r2(r.bet * m))}`);
   },
   lock(on) {
@@ -7296,15 +7331,20 @@ const Sled = {
 
   /* ----- Dessin en perspective ----- */
   bend(z) { return Math.sin(z * 0.012) * 9 + Math.sin(z * 0.031 + 1.3) * 3; },   // virages (décor seulement)
-  hill(z) { return Math.sin(z * 0.02 + 0.5) * 1.6; },                               // bosses (décor seulement)
+  hill(z) { return Math.sin(z * 0.02 + 0.5) * 1.6 + Math.sin(z * 0.053) * 0.5; }, // bosses (décor seulement)
   cam(s) {
-    const z = s.z - 9;
-    return { x: s.x * this.TRACK * 0.6 + this.bend(s.z), y: 3.6 + this.hill(s.z), z, sz: s.z };
+    const z = s.z - 9, sp = Luge.speed(s.tick) / 48;
+    // la caméra suit la luge avec un léger retard, s'incline dans les virages et s'élargit avec la vitesse
+    const tx = s.x * this.TRACK * 0.6 + this.bend(s.z);
+    if (this.camS !== s) { this.camS = s; this.camX = tx; this.camRoll = 0; }
+    this.camX += (tx - this.camX) * 0.18;
+    this.camRoll += ((s.h || 0) * 0.045 - this.camRoll) * 0.12;
+    return { x: this.camX, y: 3.6 + this.hill(s.z) + Math.sin(s.z * 0.9) * 0.04 * sp, z, sz: s.z, f: this.h * 1.15 * (1.06 - 0.16 * sp), sp };
   },
   project(X, Y, Z, s, cam) {
     cam = cam || this.cam(s);
     const dz = Z - cam.z; if (dz < 0.6) return null;
-    const f = this.h * 1.15, hy = this.h * 0.34;
+    const f = cam.f || this.h * 1.15, hy = this.h * 0.34;
     const wx = X + this.bend(Z), wy = Y + this.hill(Z) - (Z - cam.sz) * 0.06;       // la piste descend vers l'horizon
     return { x: this.w / 2 + (wx - cam.x) * f / dz, y: hy + (cam.y - wy) * f / dz, k: f / dz, dz };
   },
@@ -7312,59 +7352,108 @@ const Sled = {
     const ctx = this.ctx, W = this.w, H = this.h; if (!W) { this.resize(); return; }
     const shown = this.after && now < this.after.until;
     const s = this.run ? this.run.sim : shown ? this.after.sim : this.demo; if (!s) return;
-    const cam = this.cam(s), live = !!this.run || shown;
+    const cam = this.cam(s), live = !!this.run || shown, sp = cam.sp, T = this.TRACK;
+    // traces des patins (mémoire de la position de la luge)
+    if (this.trailS !== s) { this.trailS = s; this.trail = []; this.nearSeen = s.near || 0; this.pops = []; }
+    const lastT = this.trail[this.trail.length - 1];
+    if (!lastT || s.z - lastT.z > 0.6) { this.trail.push({ x: s.x * T, z: s.z, h: s.h || 0 }); if (this.trail.length > 40) this.trail.shift(); }
+    if ((s.near || 0) > this.nearSeen) { this.nearSeen = s.near; if (this.run) this.pops.push({ t: now, txt: L('Frôlé !', 'Close call!') }); }
     ctx.save();
     if (this.shake > 0) { ctx.translate((Math.random() - 0.5) * 14 * this.shake, (Math.random() - 0.5) * 10 * this.shake); this.shake = Math.max(0, this.shake - dt * 2.5); }
-    // ciel de nuit
+    ctx.translate(W / 2, H * 0.6); ctx.rotate(-this.camRoll); ctx.translate(-W / 2, -H * 0.6);
+    // ciel de nuit, aurore boréale et lune
     const hy = H * 0.34;
     let g = ctx.createLinearGradient(0, 0, 0, hy + 30);
-    g.addColorStop(0, '#050B18'); g.addColorStop(0.7, '#14284A'); g.addColorStop(1, '#2C4A6E');
-    ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, hy + 50);
-    ctx.fillStyle = '#F4EFD8'; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(W * 0.8 - cam.x * 0.4, hy * 0.38, Math.max(10, W * 0.03), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    g.addColorStop(0, '#040915'); g.addColorStop(0.65, '#122648'); g.addColorStop(1, '#2C4A6E');
+    ctx.fillStyle = g; ctx.fillRect(-60, -60, W + 120, hy + 90);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let b = 0; b < 3; b++) {
+      ctx.beginPath();
+      for (let x = -60; x <= W + 60; x += 12) { const u = x * 0.006 + b * 1.7 + now * 0.00012 * (b + 1) - cam.x * 0.003; const y = hy * (0.22 + b * 0.12) + Math.sin(u * 2.2) * hy * 0.08 + Math.sin(u * 5.1) * hy * 0.03; x === -60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.lineWidth = hy * (0.16 - b * 0.03); ctx.strokeStyle = b === 1 ? 'rgba(170,90,200,.07)' : 'rgba(80,230,170,.08)'; ctx.stroke();
+    }
+    ctx.restore();
+    const mx = W * 0.8 - cam.x * 0.4, my = hy * 0.36, mr = Math.max(10, W * 0.028);
+    g = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 4); g.addColorStop(0, 'rgba(244,239,216,.25)'); g.addColorStop(1, 'rgba(244,239,216,0)');
+    ctx.fillStyle = g; ctx.fillRect(mx - mr * 4, my - mr * 4, mr * 8, mr * 8);
+    ctx.fillStyle = '#F4EFD8'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#FFFFFF';
-    for (let i = 0; i < 40; i++) { const x = ((i * 97.3 - cam.x * 0.6) % W + W) % W, y = (i * 37.7) % (hy * 0.8); ctx.globalAlpha = 0.25 + (i % 5) * 0.12; ctx.fillRect(x, y, 1.4, 1.4); }
+    for (let i = 0; i < 46; i++) { const x = ((i * 97.3 - cam.x * 0.6) % (W + 120) + W + 120) % (W + 120) - 60, y = (i * 37.7) % (hy * 0.8); ctx.globalAlpha = (0.25 + (i % 5) * 0.12) * (0.75 + 0.25 * Math.sin(now * 0.003 + i)); ctx.fillRect(x, y, 1.4, 1.4); }
     ctx.globalAlpha = 1;
-    // montagnes
-    const mount = (base, amp, col, par, seed) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-20, hy + 30); for (let x = -20; x <= W + 20; x += 16) { const u = (x + cam.x * par) * 0.01 + seed; ctx.lineTo(x, base - Math.abs(Math.sin(u) * amp + Math.sin(u * 2.3) * amp * 0.4)); } ctx.lineTo(W + 20, hy + 30); ctx.fill(); };
-    mount(hy + 8, H * 0.14, '#1C3350', 2, 1); mount(hy + 14, H * 0.09, '#2A4A6A', 4, 7);
+    // montagnes enneigées
+    const mount = (base, amp, col, cap, par, seed) => {
+      const pts = []; for (let x = -60; x <= W + 60; x += 14) { const u = (x + cam.x * par) * 0.01 + seed; pts.push([x, base - Math.abs(Math.sin(u) * amp + Math.sin(u * 2.3) * amp * 0.4)]); }
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-60, hy + 40); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(W + 60, hy + 40); ctx.fill();
+      ctx.fillStyle = cap; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0], Math.min(base, pts[i][1] + amp * 0.22)); ctx.fill();
+    };
+    mount(hy + 8, H * 0.15, '#1A3150', 'rgba(220,235,250,.35)', 2, 1); mount(hy + 16, H * 0.09, '#28476A', 'rgba(235,244,252,.45)', 4, 7);
     // neige
     g = ctx.createLinearGradient(0, hy, 0, H);
-    g.addColorStop(0, '#9FB8CF'); g.addColorStop(0.35, '#D9E6F0'); g.addColorStop(1, '#F4F8FB');
-    ctx.fillStyle = g; ctx.fillRect(-20, hy, W + 40, H - hy + 20);
-    // piste : bandes de neige damée, du plus loin au plus proche
-    const STEP = 4, z0 = Math.floor(cam.z / STEP) * STEP + STEP, zMax = cam.z + 120;
+    g.addColorStop(0, '#9DB6CE'); g.addColorStop(0.35, '#D5E3EF'); g.addColorStop(1, '#F2F7FB');
+    ctx.fillStyle = g; ctx.fillRect(-60, hy, W + 120, H - hy + 60);
+    // piste damée, bourrelets de neige sur les bords
+    const STEP = 3, z0 = Math.floor(cam.z / STEP) * STEP + STEP, zMax = cam.z + 120;
     const edges = [];
     for (let z = zMax; z >= z0; z -= STEP) {
-      const a = this.project(-this.TRACK, 0, z, s, cam), b = this.project(this.TRACK, 0, z, s, cam);
-      const c = this.project(-this.TRACK, 0, z - STEP, s, cam), d = this.project(this.TRACK, 0, z - STEP, s, cam);
+      const P = (x, y, zz) => this.project(x, y, zz, s, cam);
+      const a = P(-T, 0, z), b = P(T, 0, z), c = P(-T, 0, z - STEP), d = P(T, 0, z - STEP);
       if (!a || !b || !c || !d) continue;
       const band = Math.floor(z / STEP) % 2 === 0, fog = Math.min(1, (z - cam.z) / 120);
-      ctx.fillStyle = band ? `rgb(${232 - fog * 40},${240 - fog * 30},${248 - fog * 22})` : `rgb(${222 - fog * 34},${232 - fog * 26},${244 - fog * 20})`;
+      ctx.fillStyle = band ? `rgb(${234 - fog * 40},${242 - fog * 30},${250 - fog * 22})` : `rgb(${224 - fog * 34},${234 - fog * 26},${246 - fog * 20})`;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(d.x, d.y); ctx.lineTo(c.x, c.y); ctx.fill();
-      // traces de luge et bords
-      ctx.strokeStyle = `rgba(150,175,200,${0.35 * (1 - fog)})`; ctx.lineWidth = Math.max(1, a.k * 0.05);
-      ctx.beginPath(); ctx.moveTo(a.x + (b.x - a.x) * 0.48, a.y); ctx.lineTo(c.x + (d.x - c.x) * 0.48, c.y); ctx.moveTo(a.x + (b.x - a.x) * 0.52, a.y); ctx.lineTo(c.x + (d.x - c.x) * 0.52, c.y); ctx.stroke();
-      if (Math.floor(z / STEP) % 3 === 0) edges.push(z);
+      // lignes de damage (velours de la neige)
+      if (fog < 0.7) {
+        ctx.strokeStyle = `rgba(160,185,210,${0.22 * (1 - fog)})`; ctx.lineWidth = 1;
+        ctx.beginPath(); for (let i = 1; i < 10; i++) { const t = i / 10; ctx.moveTo(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); ctx.lineTo(c.x + (d.x - c.x) * t, c.y + (d.y - c.y) * t); } ctx.stroke();
+      }
+      // bourrelets
+      for (const side of [-1, 1]) {
+        const e1 = P(side * T, 0, z), e2 = P(side * (T + 1.6), 0.9, z), e3 = P(side * (T + 1.6), 0.9, z - STEP), e4 = P(side * T, 0, z - STEP);
+        if (!e1 || !e2 || !e3 || !e4) continue;
+        ctx.fillStyle = `rgb(${246 - fog * 40},${250 - fog * 32},${255 - fog * 24})`;
+        ctx.beginPath(); ctx.moveTo(e1.x, e1.y); ctx.lineTo(e2.x, e2.y); ctx.lineTo(e3.x, e3.y); ctx.lineTo(e4.x, e4.y); ctx.fill();
+      }
+      if (Math.floor(z / STEP) % 4 === 0) edges.push(z);
     }
-    // objets : sapins de la piste, sapins du décor, piquets, luge ; triés du plus loin au plus proche
+    // sillons laissés par les patins
+    if (this.trail.length > 1) {
+      ctx.strokeStyle = 'rgba(120,150,185,.55)'; ctx.lineCap = 'round';
+      for (const off of [-0.45, 0.45]) {
+        ctx.beginPath(); let started = false;
+        for (const pt of this.trail) { const p = this.project(pt.x + off, 0, pt.z, s, cam); if (!p) continue; ctx.lineWidth = Math.max(1, p.k * 0.08); started ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); started = true; }
+        ctx.stroke();
+      }
+    }
+    // objets : sapins, portes de slalom, lanternes, luge ; triés du plus loin au plus proche
     const items = [];
     for (const row of s.rows) {
       if (row.z < s.z - 2 || row.z > zMax) continue;
-      for (const t of row.trees) items.push({ z: t.z, x: t.x * this.TRACK, h: t.h, kind: 'tree', ref: t });
+      for (const t of row.trees) items.push({ z: t.z, x: t.x * T, h: t.h, kind: 'tree', ref: t, lit: this.deco(t.z * 7.3)[0] < 0.16 });
       const rr = this.deco(row.z);
-      items.push({ z: row.z + rr[0] * 3, x: -this.TRACK - 2.5 - rr[1] * 9, h: 0.9 + rr[2] * 0.6, kind: 'tree' });
-      items.push({ z: row.z + rr[3] * 3, x: this.TRACK + 2.5 + rr[4] * 9, h: 0.9 + rr[5] * 0.6, kind: 'tree' });
-      if (rr[6] > 0.5) items.push({ z: row.z + 4, x: (rr[6] > 0.75 ? -1 : 1) * (this.TRACK + 12 + rr[7] * 10), h: 1.3, kind: 'tree' });
+      items.push({ z: row.z + rr[0] * 3, x: -T - 3.2 - rr[1] * 9, h: 0.9 + rr[2] * 0.6, kind: 'tree' });
+      items.push({ z: row.z + rr[3] * 3, x: T + 3.2 + rr[4] * 9, h: 0.9 + rr[5] * 0.6, kind: 'tree' });
+      if (rr[6] > 0.5) items.push({ z: row.z + 4, x: (rr[6] > 0.75 ? -1 : 1) * (T + 13 + rr[7] * 10), h: 1.3, kind: 'tree', lit: rr[7] < 0.3 });
     }
-    for (const z of edges.filter(z => z > s.z - 2)) { items.push({ z, x: -this.TRACK - 0.3, kind: 'pole', red: Math.floor(z / 12) % 2 === 0 }); items.push({ z, x: this.TRACK + 0.3, kind: 'pole', red: Math.floor(z / 12) % 2 === 1 }); }
-    items.push({ z: s.z, x: s.x * this.TRACK, kind: 'sled' });
+    for (const z of edges.filter(z => z > s.z - 2)) {
+      const lamp = Math.floor(z / 12) % 3 === 0;
+      items.push({ z, x: -T - 0.6, kind: lamp ? 'lamp' : 'gate', red: Math.floor(z / 12) % 2 === 0 });
+      items.push({ z, x: T + 0.6, kind: lamp ? 'lamp' : 'gate', red: Math.floor(z / 12) % 2 === 1 });
+    }
+    items.push({ z: s.z, x: s.x * T, kind: 'sled' });
     items.sort((a, b) => b.z - a.z);
     for (const it of items) {
       const p = this.project(it.x, 0, it.z, s, cam); if (!p || p.x < -200 || p.x > W + 200) continue;
       const fog = Math.min(1, Math.max(0, (p.dz - 40) / 80));
-      if (it.kind === 'tree') this.tree(ctx, p, it.h, fog, !!it.ref && it.ref === s.hitTree);
-      else if (it.kind === 'pole') { ctx.fillStyle = it.red ? '#D23B3B' : '#2B5D9C'; ctx.globalAlpha = 1 - fog; ctx.fillRect(p.x - p.k * 0.06, p.y - p.k * 1.1, Math.max(1.5, p.k * 0.12), p.k * 1.1); ctx.globalAlpha = 1; }
-      else this.sledArt(ctx, p, s, now, dt);
+      if (it.kind === 'tree') this.tree(ctx, p, it.h, fog, !!it.ref && it.ref === s.hitTree, it.lit, now);
+      else if (it.kind === 'gate') {
+        ctx.globalAlpha = 1 - fog; ctx.fillStyle = '#5B6B7C'; ctx.fillRect(p.x - p.k * 0.04, p.y - p.k * 1.3, Math.max(1, p.k * 0.08), p.k * 1.3);
+        ctx.fillStyle = it.red ? '#D8343C' : '#2F63B8'; ctx.beginPath(); ctx.moveTo(p.x, p.y - p.k * 1.3); ctx.lineTo(p.x + Math.sign(it.x) * -p.k * 0.6, p.y - p.k * 1.12); ctx.lineTo(p.x, p.y - p.k * 0.92); ctx.fill(); ctx.globalAlpha = 1;
+      } else if (it.kind === 'lamp') {
+        ctx.globalAlpha = 1 - fog; ctx.fillStyle = '#2B2F36'; ctx.fillRect(p.x - p.k * 0.05, p.y - p.k * 1.8, Math.max(1, p.k * 0.1), p.k * 1.8);
+        const gl = ctx.createRadialGradient(p.x, p.y - p.k * 1.85, 0, p.x, p.y - p.k * 1.85, p.k * 1.4); gl.addColorStop(0, 'rgba(255,214,140,.55)'); gl.addColorStop(1, 'rgba(255,214,140,0)');
+        ctx.fillStyle = gl; ctx.fillRect(p.x - p.k * 1.4, p.y - p.k * 3.3, p.k * 2.8, p.k * 2.8);
+        ctx.fillStyle = '#FFE2A8'; ctx.beginPath(); ctx.arc(p.x, p.y - p.k * 1.85, Math.max(1.2, p.k * 0.14), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+      } else this.sledArt(ctx, p, s, now, dt);
     }
     // gerbe de neige du choc
     this.burst = this.burst.filter(b => (b.life -= dt * 1.2) > 0);
@@ -7372,7 +7461,6 @@ const Sled = {
     for (const b of this.burst) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 420 * dt; ctx.globalAlpha = b.life; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
     ctx.globalAlpha = 1;
     // flocons, étirés avec la vitesse
-    const sp = Luge.speed(s.tick) / 48;
     ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineCap = 'round';
     for (const f of this.flakes) {
       f.y += dt * (0.08 + sp * 0.9) * f.d; f.x += dt * (0.02 - s.vx * 6) * f.d;
@@ -7381,11 +7469,25 @@ const Sled = {
       ctx.beginPath(); ctx.moveTo(f.x * W, f.y * H); ctx.lineTo(f.x * W + s.vx * 30 * f.d, f.y * H - (2 + sp * 18) * f.d); ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    // traits de vitesse sur les côtés quand ça va vite
+    if (live && sp > 0.55) {
+      ctx.strokeStyle = `rgba(255,255,255,${(sp - 0.55) * 0.6})`; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2 + now * 0.0007, r1 = W * (0.42 + ((i * 37 + Math.floor(now / 60)) % 7) * 0.02); const cx = W / 2, cy = H * 0.45; ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 0.7); ctx.lineTo(cx + Math.cos(a) * (r1 + W * 0.12), cy + Math.sin(a) * (r1 + W * 0.12) * 0.7); }
+      ctx.stroke();
+    }
     // vignette de vitesse
     g = ctx.createRadialGradient(W / 2, H * 0.55, H * 0.35, W / 2, H * 0.55, W * 0.75);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(4,10,20,${0.25 + sp * 0.35})`);
-    ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = g; ctx.fillRect(-60, -60, W + 120, H + 120);
     ctx.restore();
+    // « Frôlé ! » au-dessus de la luge
+    this.pops = (this.pops || []).filter(q => now - q.t < 900);
+    for (const q of this.pops) {
+      const a = (now - q.t) / 900; ctx.save(); ctx.globalAlpha = 1 - a; ctx.textAlign = 'center';
+      ctx.font = `700 ${Math.round(Math.min(W * 0.04, 22))}px Archivo, sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,16,12,.6)';
+      ctx.strokeText(q.txt, W / 2, H * 0.52 - a * 40); ctx.fillStyle = '#9FF0C8'; ctx.fillText(q.txt, W / 2, H * 0.52 - a * 40); ctx.restore();
+    }
     // texte au centre (Partez !, Sapin !, gain)
     const age = (now - this.msgT) / 1000;
     if (this.overlay && age < 1.4) {
@@ -7403,48 +7505,74 @@ const Sled = {
     }
   },
   deco(z) { let h = Math.floor(z * 1000) >>> 0; const out = []; for (let i = 0; i < 8; i++) { h = Math.imul(h ^ (h >>> 13), 2246822519) + 0x9E3779B9 >>> 0; out.push((h >>> 8) / 16777216); } return out; },
-  tree(ctx, p, h, fog, hit) {
+  tree(ctx, p, h, fog, hit, lit, now) {
     const k = p.k, x = p.x, y = p.y, ht = 4.4 * h * k, wd = k * (0.85 + h * 0.2);
     if (ht < 2) return;
     ctx.globalAlpha = 1 - fog * 0.85;
-    ctx.fillStyle = 'rgba(40,70,100,.22)'; ctx.beginPath(); ctx.ellipse(x, y, wd * 1.1, wd * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(40,70,100,.22)'; ctx.beginPath(); ctx.ellipse(x + wd * 0.35, y, wd * 1.2, wd * 0.3, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#4A2E1A'; ctx.fillRect(x - wd * 0.12, y - ht * 0.2, wd * 0.24, ht * 0.2);
-    const tiers = 3;
-    for (let i = 0; i < tiers; i++) {
+    for (let i = 0; i < 3; i++) {
       const top = y - ht * (0.42 + i * 0.22) - ht * 0.18, base = y - ht * (0.14 + i * 0.22), ww = wd * (1 - i * 0.24);
-      ctx.fillStyle = hit ? '#7A2A22' : i % 2 ? '#1F5A3A' : '#1A4D32';
+      // côté ombre et côté lune, pour donner du volume
+      ctx.fillStyle = hit ? '#7A2A22' : i % 2 ? '#1B5034' : '#17462E';
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + ww, base); ctx.lineTo(x - ww, base); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = hit ? '#9A3A2E' : i % 2 ? '#256B45' : '#205E3D';
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + ww, base); ctx.lineTo(x + ww * 0.1, base); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#F2F7FB';
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + ww * 0.42, top + (base - top) * 0.42); ctx.lineTo(x + ww * 0.12, top + (base - top) * 0.36); ctx.lineTo(x - ww * 0.18, top + (base - top) * 0.46); ctx.lineTo(x - ww * 0.42, top + (base - top) * 0.42); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(242,247,251,.85)'; ctx.fillRect(x - ww * 0.9, base - Math.max(1, k * 0.06), ww * 1.8, Math.max(1, k * 0.08));
+    }
+    if (lit && ht > 8) { // sapin de Noël : guirlande lumineuse et étoile
+      const cols = ['#FFD36B', '#FF6B6B', '#7FD3FF', '#9CF0A8'];
+      for (let i = 0; i < 9; i++) {
+        const t = (i + 0.5) / 9, yy = y - ht * (0.2 + t * 0.62), half = wd * (1 - t * 0.85) * 0.75, xx = x + (i % 2 ? half : -half) * ((i * 37) % 10) / 10;
+        ctx.globalAlpha = (1 - fog) * (0.55 + 0.45 * Math.sin(now * 0.006 + i * 1.7));
+        ctx.fillStyle = cols[i % 4]; ctx.beginPath(); ctx.arc(xx, yy, Math.max(1, k * 0.07), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1 - fog; ctx.fillStyle = '#FFD36B'; ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 0.1 : 0.24) * k; ctx.lineTo(x + Math.cos(a) * r, y - ht * 0.98 + Math.sin(a) * r); } ctx.fill();
     }
     ctx.globalAlpha = 1;
   },
   sledArt(ctx, p, s, now, dt) {
-    const k = p.k, x = p.x, y = p.y, tilt = Math.max(-0.35, Math.min(0.35, s.vx * 12));
-    // poudreuse soulevée dans les virages
-    if (this.run && !s.crashed && Math.abs(s.vx) > 0.004 && Math.random() < 0.8) this.spray.push({ x: x - Math.sign(s.vx) * k * 0.5, y: y - k * 0.1, vx: -s.vx * 9000 * (0.5 + Math.random()), vy: -40 - Math.random() * 80, life: 0.6 });
+    const k = p.k, x = p.x, y = p.y, h = s.h || 0, sp = Luge.speed(s.tick) / 48;
+    const tilt = Math.max(-0.3, Math.min(0.3, s.vx * 9)), lean = h * 0.32;
+    // poudreuse soulevée par les patins quand on braque
+    if (this.run && !s.crashed && Math.abs(h) > 0.25 && Math.random() < 0.9) for (let i = 0; i < 2; i++) this.spray.push({ x: x - Math.sign(h) * k * 0.55, y: y - k * 0.05, vx: -h * (140 + Math.random() * 160) * (0.6 + sp), vy: -50 - Math.random() * 90, life: 0.55, r: 1.5 + Math.random() * 2 });
     this.spray = this.spray.filter(q => (q.life -= dt) > 0);
     ctx.fillStyle = '#FFFFFF';
-    for (const q of this.spray) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 300 * dt; ctx.globalAlpha = q.life; ctx.beginPath(); ctx.arc(q.x, q.y, 2 + (0.6 - q.life) * 5, 0, Math.PI * 2); ctx.fill(); }
+    for (const q of this.spray) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 320 * dt; ctx.globalAlpha = q.life * 1.4; ctx.beginPath(); ctx.arc(q.x, q.y, q.r + (0.55 - q.life) * 6, 0, Math.PI * 2); ctx.fill(); }
     ctx.globalAlpha = 1;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); const u = k * 0.5;
-    ctx.fillStyle = 'rgba(40,70,100,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, u * 1.5, u * 0.3, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#E9C46A'; ctx.lineWidth = Math.max(2, u * 0.12); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-u * 1.1, -u * 0.08); ctx.lineTo(u * 1.1, -u * 0.08); ctx.quadraticCurveTo(u * 1.45, -u * 0.1, u * 1.3, -u * 0.45); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-u * 1.1, -u * 0.08); ctx.quadraticCurveTo(-u * 1.45, -u * 0.1, -u * 1.3, -u * 0.45); ctx.stroke();
-    ctx.fillStyle = '#B8262E'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-u * 1.05, -u * 0.55, u * 2.1, u * 0.42, u * 0.12) : ctx.rect(-u * 1.05, -u * 0.55, u * 2.1, u * 0.42); ctx.fill();
-    ctx.fillStyle = '#1D3B6A'; ctx.beginPath(); ctx.ellipse(0, -u * 0.95, u * 0.55, u * 0.5, 0, 0, Math.PI * 2); ctx.fill();          // manteau
-    ctx.fillStyle = '#D9443C'; ctx.fillRect(-u * 0.45, -u * 1.38, u * 0.9, u * 0.16);                                                  // écharpe
-    const fl = Math.sin(now * 0.02) * u * 0.12; ctx.beginPath(); ctx.moveTo(u * 0.3, -u * 1.3); ctx.lineTo(u * 0.95, -u * 1.18 + fl); ctx.lineTo(u * 0.9, -u * 1.02 + fl); ctx.lineTo(u * 0.25, -u * 1.18); ctx.fill();
-    ctx.fillStyle = '#F2C9A0'; ctx.beginPath(); ctx.arc(0, -u * 1.62, u * 0.3, 0, Math.PI * 2); ctx.fill();                          // tête
-    ctx.fillStyle = '#C8323C'; ctx.beginPath(); ctx.moveTo(-u * 0.32, -u * 1.7); ctx.quadraticCurveTo(0, -u * 2.35, u * 0.5, -u * 2.05); ctx.lineTo(u * 0.32, -u * 1.7); ctx.fill(); // bonnet
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-u * 0.34, -u * 1.78, u * 0.68, u * 0.12); ctx.beginPath(); ctx.arc(u * 0.52, -u * 2.05, u * 0.11, 0, Math.PI * 2); ctx.fill();
+    const u = k * 0.5;
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = 'rgba(30,60,95,.32)'; ctx.beginPath(); ctx.ellipse(u * 0.15, u * 0.05, u * 1.6, u * 0.32, 0, 0, Math.PI * 2); ctx.fill(); // ombre
+    ctx.rotate(tilt);
+    // patins en laiton recourbés
+    ctx.strokeStyle = '#D9B25A'; ctx.lineWidth = Math.max(2, u * 0.11); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-u * 1.2, -u * 0.06); ctx.lineTo(u * 1.05, -u * 0.06); ctx.quadraticCurveTo(u * 1.5, -u * 0.08, u * 1.38, -u * 0.5); ctx.stroke();
+    ctx.strokeStyle = '#B8924A'; ctx.beginPath(); ctx.moveTo(-u * 0.75, -u * 0.08); ctx.lineTo(-u * 0.75, -u * 0.36); ctx.moveTo(u * 0.75, -u * 0.08); ctx.lineTo(u * 0.75, -u * 0.36); ctx.stroke();
+    // caisse en bois rouge avec lattes
+    ctx.fillStyle = '#A8202A'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-u * 1.08, -u * 0.6, u * 2.16, u * 0.34, u * 0.1) : ctx.rect(-u * 1.08, -u * 0.6, u * 2.16, u * 0.34); ctx.fill();
+    ctx.fillStyle = '#C93038'; ctx.fillRect(-u * 1.04, -u * 0.6, u * 2.08, u * 0.1);
+    ctx.strokeStyle = 'rgba(60,10,14,.45)'; ctx.lineWidth = Math.max(1, u * 0.04); ctx.beginPath(); for (let i = -2; i <= 2; i++) { ctx.moveTo(i * u * 0.4, -u * 0.58); ctx.lineTo(i * u * 0.4, -u * 0.28); } ctx.stroke();
+    // pilote penché dans le virage
+    ctx.save(); ctx.translate(0, -u * 0.6); ctx.rotate(lean);
+    ctx.fillStyle = '#1B3766'; ctx.beginPath(); ctx.ellipse(0, -u * 0.38, u * 0.52, u * 0.48, 0, 0, Math.PI * 2); ctx.fill();          // manteau
+    ctx.strokeStyle = '#1B3766'; ctx.lineWidth = Math.max(2, u * 0.16); ctx.beginPath(); ctx.moveTo(-u * 0.42, -u * 0.45); ctx.lineTo(-u * 0.85 - h * u * 0.2, -u * 0.1); ctx.moveTo(u * 0.42, -u * 0.45); ctx.lineTo(u * 0.85 - h * u * 0.2, -u * 0.1); ctx.stroke(); // bras sur la luge
+    ctx.fillStyle = '#E8E2D0'; for (const side of [-1, 1]) { ctx.beginPath(); ctx.arc(side * u * 0.85 - h * u * 0.2, -u * 0.08, u * 0.1, 0, Math.PI * 2); ctx.fill(); } // moufles
+    ctx.fillStyle = '#D9443C'; ctx.fillRect(-u * 0.42, -u * 0.8, u * 0.84, u * 0.15);                                                     // écharpe
+    const fl = Math.sin(now * (0.015 + sp * 0.03)) * u * 0.14, len = u * (0.7 + sp * 0.6);
+    ctx.beginPath(); ctx.moveTo(u * 0.28, -u * 0.74); ctx.lineTo(u * 0.28 + len, -u * 0.62 + fl - lean * u); ctx.lineTo(u * 0.24 + len * 0.92, -u * 0.46 + fl - lean * u); ctx.lineTo(u * 0.22, -u * 0.62); ctx.fill();
+    ctx.fillStyle = '#F2C9A0'; ctx.beginPath(); ctx.arc(0, -u * 1.04, u * 0.29, 0, Math.PI * 2); ctx.fill();                              // tête
+    ctx.fillStyle = '#C8323C'; ctx.beginPath(); ctx.moveTo(-u * 0.31, -u * 1.1); ctx.quadraticCurveTo(0, -u * 1.75, u * 0.52 + sp * u * 0.2, -u * 1.42); ctx.lineTo(u * 0.31, -u * 1.1); ctx.fill(); // bonnet
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-u * 0.33, -u * 1.18, u * 0.66, u * 0.12); ctx.beginPath(); ctx.arc(u * 0.54 + sp * u * 0.2, -u * 1.42, u * 0.11, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     ctx.restore();
   }
 };
 
 /* ---------- Banque : coffre-fort à intérêts (tout est vérifié par le serveur) ---------- */
-const BANK = { rate: 0.02, lockMs: 24 * 3600 * 1000, maxDays: 7, min: 100, slots: 5 };
+const BANK = { rate: 0.01, lockMs: 24 * 3600 * 1000, maxDays: 7, min: 100, slots: 5 };
 const Bank = {
   busy: false,
   list() { return Array.isArray(S.bank) ? S.bank : []; },
@@ -7653,6 +7781,60 @@ const Factions = {
   }
 };
 
+/* ---------- Casier : tous les titres du joueur, à porter en un clic ---------- */
+const Casier = {
+  init() {
+    $('#view-casier').addEventListener('click', e => {
+      const b = e.target.closest('[data-wear]');
+      if (b) { if (!user) return showAuth(); this.wear(b.dataset.wear); return; }
+      if (e.target.closest('[data-go-shop]')) go('boutique');
+      if (e.target.closest('[data-go-pass]')) go('pass');
+    });
+  },
+  wear(tag) {
+    if (tag && !this.owned().some(t => t.tag === tag)) return;
+    S.equippedBadge = tag;
+    toast(tag ? L(`Titre ${tag} porté.`, `Title ${tag} equipped.`) : L('Titre retiré.', 'Title removed.'), 'info');
+    renderShop(); renderUser(); renderBoard(); saveNow(); Net.join(); this.render();
+  },
+  owned() { // titres que le joueur peut porter, avec leur origine
+    const out = [], seen = new Set(), add = (t, kind, name, desc) => { if (!t || seen.has(t)) return; seen.add(t); out.push({ tag: t, kind, name, desc }); };
+    ((user && !isGuest && Cloud.heritage) || []).forEach(h => add(h.tag, 'heritage', h.label, L('Héritage : gardé pour toujours', 'Legacy: kept forever')));
+    (S.passTitles || []).forEach(t => add(t, 'season', t === 'ESPRIT DE NOËL' ? L('Calendrier de l’Avent', 'Advent calendar') : L(`Pass de la saison ${Season.num()}`, `Season ${Season.num()} pass`), L('Saison en cours', 'Current season')));
+    SHOP_ALL().filter(i => S.inventory[i.id]).forEach(i => add(i.tag, i.seasonal ? 'season' : 'shop', i.name, i.seasonal ? L('Boutique de la saison', 'Season shop') : L('Boutique', 'Shop')));
+    return out;
+  },
+  locked() {
+    const own = new Set(this.owned().map(t => t.tag)), out = [];
+    SHOP_ALL().filter(i => !own.has(i.tag)).forEach(i => out.push({ tag: i.tag, how: L(`En boutique : ${money(i.price)}`, `In the shop: ${money(i.price)}`), go: 'shop', price: i.price }));
+    (Pass.tiers() || []).forEach(t => [['free', L('pass gratuit', 'free pass')], ['prestige', L('pass Prestige', 'Prestige pass')]].forEach(([k, lab]) => {
+      const r = t[k]; if (r && r.t === 'title' && !own.has(r.tag)) out.push({ tag: r.tag, how: L(`Niveau ${t.level} du ${lab}`, `Level ${t.level} of the ${lab}`), go: 'pass' });
+    }));
+    const n = Season.num();
+    [['CHAMPION S' + n, L('1er au classement final de la saison', '1st in the final season ranking')], ['PODIUM S' + n, L('Top 3 en fin de saison', 'Top 3 at the end of the season')], ['TOP 10 S' + n, L('Top 10 en fin de saison', 'Top 10 at the end of the season')],
+     ['1RE FACTION S' + n, L('Faction la plus riche de la saison', 'Richest faction of the season')], ['JOUEUR S' + n, L('Jouer pendant la saison', 'Play during the season')]]
+      .forEach(([t, how]) => { if (!own.has(t)) out.push({ tag: t, how, go: '' }); });
+    return out;
+  },
+  render() {
+    const box = $('#casier-body'); if (!box) return;
+    const own = this.owned(), cur = S.equippedBadge || '';
+    const fa = Factions.data && Factions.data.mine;
+    $('#casier-preview').innerHTML = `${fa ? ftag(fa.tag, fa.color) + ' ' : ''}${cur ? `<span class="tag sm">${esc(cur)}</span> ` : ''}<b>${esc(user || L('Vous', 'You'))}</b><span>${L('Bonsoir tout le monde !', 'Good evening everyone!')}</span>`;
+    $('#casier-count').textContent = L(`${own.length} titre${own.length > 1 ? 's' : ''} dans votre casier`, `${own.length} title${own.length > 1 ? 's' : ''} in your locker`);
+    const card = t => `<div class="cs-item${t.tag === cur ? ' on' : ''} k-${t.kind}"><span class="tag">${esc(t.tag)}</span><small>${esc(t.name || '')}</small><em>${esc(t.desc)}</em>
+      ${t.tag === cur ? `<button type="button" class="btn btn-ghost" data-wear="">${L('Retirer', 'Remove')}</button>` : `<button type="button" class="btn btn-brass" data-wear="${esc(t.tag)}">${L('Porter', 'Wear')}</button>`}</div>`;
+    const group = (kind, title, note) => { const list = own.filter(t => t.kind === kind); return list.length ? `<div class="panel"><h3 class="panel-title">${title}</h3>${note ? `<p class="hint">${note}</p>` : ''}<div class="cs-grid">${list.map(card).join('')}</div></div>` : ''; };
+    const lockedList = this.locked();
+    box.innerHTML = (!user ? `<div class="panel"><p class="muted-sm">${L('Connectez-vous pour ouvrir votre casier.', 'Sign in to open your locker.')}</p></div>` : '')
+      + (user && !own.length ? `<div class="panel"><p class="muted-sm">${L('Votre casier est vide. Achetez un titre en boutique ou gagnez-en avec le pass de saison.', 'Your locker is empty. Buy a title in the shop or earn some with the season pass.')}</p></div>` : '')
+      + group('heritage', L('Titres d’Héritage', 'Legacy titles'), L('Gagnés en fin de saison : ils restent à vie.', 'Earned at the end of a season: they stay forever.'))
+      + group('season', L('Titres de la saison', 'Season titles'), L('Pass, calendrier et boutique de la saison : ils disparaissent à la fin de la saison.', 'Pass, calendar and season shop: they disappear when the season ends.'))
+      + group('shop', L('Titres achetés', 'Bought titles'), L('Achetés en boutique pendant cette saison.', 'Bought in the shop this season.'))
+      + (lockedList.length ? `<div class="panel"><h3 class="panel-title">${L('À débloquer', 'To unlock')}</h3><div class="cs-grid locked">${lockedList.map(t => `<div class="cs-item locked"><span class="tag">${esc(t.tag)}</span><em>${esc(t.how)}</em>${t.go === 'shop' ? `<button type="button" class="btn btn-ghost" data-go-shop>${L('Boutique', 'Shop')}</button>` : t.go === 'pass' ? `<button type="button" class="btn btn-ghost" data-go-pass>${L('Pass', 'Pass')}</button>` : ''}</div>`).join('')}</div></div>` : '');
+  }
+};
+
 const LOBBY = [
   { id: 'crash', name: 'Aviateur', icon: 'crash', rtp: '97 %', desc: 'Encaissez avant que l’avion ne s’écrase. Manche partagée en direct.' },
   { id: 'slots', name: 'Machine à sous', icon: 'slots', rtp: '96,5 %', desc: 'Trois rouleaux, cinq lignes, jusqu’à ×2 000 la ligne.' },
@@ -7721,16 +7903,16 @@ function renderLobby() {
 const CLICK_BASE = 0.1;
 const GROWTH = 1.18;
 const UPGRADES = [
-  { id: 'gants', kind: 'click', name: 'Gants de croupier', desc: '+0,05 $ par clic', value: 0.05, base: 60 },
-  { id: 'jetons', kind: 'click', name: 'Jetons gravés', desc: '+0,50 $ par clic', value: 0.5, base: 3000 },
-  { id: 'mallette', kind: 'click', name: 'Mallette de billets', desc: '+5 $ par clic', value: 5, base: 150000 },
-  { id: 'coffre', kind: 'click', name: 'Clé du coffre-fort', desc: '+50 $ par clic', value: 50, base: 7500000 },
-  { id: 'tirelire', kind: 'auto', name: 'Tirelire', desc: '+0,10 $ par seconde', value: 0.1, base: 150 },
-  { id: 'distrib', kind: 'auto', name: 'Distributeur de jetons', desc: '+1 $ par seconde', value: 1, base: 4000 },
-  { id: 'bandit', kind: 'auto', name: 'Bandit manchot', desc: '+8 $ par seconde', value: 8, base: 65000 },
-  { id: 'poker', kind: 'auto', name: 'Table de poker privée', desc: '+60 $ par seconde', value: 60, base: 1000000 },
-  { id: 'robot', kind: 'auto', name: 'Croupier robot', desc: '+400 $ par seconde', value: 400, base: 15000000 },
-  { id: 'yacht', kind: 'auto', name: 'Casino flottant', desc: '+3 000 $ par seconde', value: 3000, base: 225000000 }
+  { id: 'gants', kind: 'click', name: 'Gants de croupier', desc: '+0,025 $ par clic', value: 0.05, base: 60 },
+  { id: 'jetons', kind: 'click', name: 'Jetons gravés', desc: '+0,25 $ par clic', value: 0.5, base: 3000 },
+  { id: 'mallette', kind: 'click', name: 'Mallette de billets', desc: '+2,50 $ par clic', value: 5, base: 150000 },
+  { id: 'coffre', kind: 'click', name: 'Clé du coffre-fort', desc: '+25 $ par clic', value: 50, base: 7500000 },
+  { id: 'tirelire', kind: 'auto', name: 'Tirelire', desc: '+0,05 $ par seconde', value: 0.1, base: 150 },
+  { id: 'distrib', kind: 'auto', name: 'Distributeur de jetons', desc: '+0,50 $ par seconde', value: 1, base: 4000 },
+  { id: 'bandit', kind: 'auto', name: 'Bandit manchot', desc: '+4 $ par seconde', value: 8, base: 65000 },
+  { id: 'poker', kind: 'auto', name: 'Table de poker privée', desc: '+30 $ par seconde', value: 60, base: 1000000 },
+  { id: 'robot', kind: 'auto', name: 'Croupier robot', desc: '+200 $ par seconde', value: 400, base: 15000000 },
+  { id: 'yacht', kind: 'auto', name: 'Casino flottant', desc: '+1 500 $ par seconde', value: 3000, base: 225000000 }
 ];
 const BOOSTS = [
   { mult: 2, price: 5000 },
@@ -7763,7 +7945,8 @@ const malusOn = id => {
   if (!m) return false;
   return id === 'halve' ? m.games > 0 : m.until > Date.now();
 };
-const clickerFactor = () => (malusOn('clicker') ? 0.5 : 1);
+const INCOME = 0.5; // rendement du clicker, identique au serveur (regles.js)
+const clickerFactor = () => INCOME * (malusOn('clicker') ? 0.5 : 1);
 const boostMult = () => (boostActive() && !malusOn('noboost') ? S.boost.mult : 1);
 const perSec = n => money(n) + '/s';
 
@@ -8025,90 +8208,90 @@ const titlesOwned = () => SHOP_ALL().filter(i => S.inventory[i.id]).length;
 const themesOwned = () => THEMES.filter(t => t.price && !t.pass && S.inventory['theme_' + t.id]).length;
 const GOALS = [
   // ----- Clicker -----
-  { id: 'c100', cat: 'clicker', title: 'Premiers pas', desc: 'Cliquer 100 fois', goal: 100, val: () => S.totalClicks, reward: 10 },
-  { id: 'c5000', cat: 'clicker', title: 'Infatigable', desc: 'Cliquer 5 000 fois', goal: 5000, val: () => S.totalClicks, reward: 600 },
-  { id: 'c25k', cat: 'clicker', title: 'Machine humaine', desc: 'Cliquer 25 000 fois', goal: 25000, val: () => S.totalClicks, reward: 6000 },
-  { id: 'c100k', cat: 'clicker', title: 'Légende du clic', desc: 'Cliquer 100 000 fois', goal: 100000, val: () => S.totalClicks, reward: 60000 },
-  { id: 'up1', cat: 'clicker', title: 'Premier investissement', desc: 'Acheter une amélioration du clicker', goal: 1, val: () => S.clicker.bought, reward: 10 },
-  { id: 'up10', cat: 'clicker', title: 'Collectionneur de machines', desc: 'Acheter 10 améliorations', goal: 10, val: () => S.clicker.bought, reward: 200 },
-  { id: 'up50', cat: 'clicker', title: 'Industriel', desc: 'Acheter 50 améliorations', goal: 50, val: () => S.clicker.bought, reward: 10000 },
-  { id: 'up150', cat: 'clicker', title: 'Conglomérat', desc: 'Acheter 150 améliorations', goal: 150, val: () => S.clicker.bought, reward: 400000 },
-  { id: 'cv1', cat: 'clicker', title: 'Clic en or', desc: 'Gagner 1 $ par clic, sans boost', goal: 1, val: clickValue, reward: 200, fmt: 'money' },
-  { id: 'cv25', cat: 'clicker', title: 'Clic en diamant', desc: 'Gagner 25 $ par clic, sans boost', goal: 25, val: clickValue, reward: 20000, fmt: 'money' },
-  { id: 'auto1', cat: 'clicker', title: 'Ça tourne tout seul', desc: 'Atteindre 1 $ par seconde de revenus automatiques', goal: 1, val: autoRate, reward: 100, fmt: 'rate' },
-  { id: 'auto10', cat: 'clicker', title: 'Petit rentier', desc: 'Atteindre 10 $ par seconde', goal: 10, val: autoRate, reward: 1200, fmt: 'rate' },
-  { id: 'auto50', cat: 'clicker', title: 'Rentier', desc: 'Atteindre 50 $ par seconde', goal: 50, val: autoRate, reward: 8000, fmt: 'rate' },
-  { id: 'auto500', cat: 'clicker', title: 'Empire', desc: 'Atteindre 500 $ par seconde', goal: 500, val: autoRate, reward: 100000, fmt: 'rate' },
-  { id: 'auto5000', cat: 'clicker', title: 'Empire mondial', desc: 'Atteindre 5 000 $ par seconde', goal: 5000, val: autoRate, reward: 2000000, fmt: 'rate' },
-  { id: 'boost', cat: 'clicker', title: 'Coup de fouet', desc: 'Acheter un boost', goal: 1, val: () => S.clicker.boosts, reward: 400 },
-  { id: 'boost10', cat: 'clicker', title: 'Accro à la vitesse', desc: 'Acheter 10 boosts', goal: 10, val: () => S.clicker.boosts, reward: 20000 },
-  { id: 'boost50', cat: 'clicker', title: 'Turbo', desc: 'Acheter un boost ×50', goal: 1, val: () => S.c.boost50, reward: 100000 },
+  { id: 'c100', cat: 'clicker', title: 'Premiers pas', desc: 'Cliquer 100 fois', goal: 100, val: () => S.totalClicks, reward: 5 },
+  { id: 'c5000', cat: 'clicker', title: 'Infatigable', desc: 'Cliquer 5 000 fois', goal: 5000, val: () => S.totalClicks, reward: 300 },
+  { id: 'c25k', cat: 'clicker', title: 'Machine humaine', desc: 'Cliquer 25 000 fois', goal: 25000, val: () => S.totalClicks, reward: 3000 },
+  { id: 'c100k', cat: 'clicker', title: 'Légende du clic', desc: 'Cliquer 100 000 fois', goal: 100000, val: () => S.totalClicks, reward: 30000 },
+  { id: 'up1', cat: 'clicker', title: 'Premier investissement', desc: 'Acheter une amélioration du clicker', goal: 1, val: () => S.clicker.bought, reward: 5 },
+  { id: 'up10', cat: 'clicker', title: 'Collectionneur de machines', desc: 'Acheter 10 améliorations', goal: 10, val: () => S.clicker.bought, reward: 100 },
+  { id: 'up50', cat: 'clicker', title: 'Industriel', desc: 'Acheter 50 améliorations', goal: 50, val: () => S.clicker.bought, reward: 5000 },
+  { id: 'up150', cat: 'clicker', title: 'Conglomérat', desc: 'Acheter 150 améliorations', goal: 150, val: () => S.clicker.bought, reward: 200000 },
+  { id: 'cv1', cat: 'clicker', title: 'Clic en or', desc: 'Gagner 1 $ par clic, sans boost', goal: 1, val: () => clickValue() * INCOME, reward: 100, fmt: 'money' },
+  { id: 'cv25', cat: 'clicker', title: 'Clic en diamant', desc: 'Gagner 25 $ par clic, sans boost', goal: 25, val: () => clickValue() * INCOME, reward: 10000, fmt: 'money' },
+  { id: 'auto1', cat: 'clicker', title: 'Ça tourne tout seul', desc: 'Atteindre 1 $ par seconde de revenus automatiques', goal: 1, val: () => autoRate() * INCOME, reward: 50, fmt: 'rate' },
+  { id: 'auto10', cat: 'clicker', title: 'Petit rentier', desc: 'Atteindre 10 $ par seconde', goal: 10, val: () => autoRate() * INCOME, reward: 600, fmt: 'rate' },
+  { id: 'auto50', cat: 'clicker', title: 'Rentier', desc: 'Atteindre 50 $ par seconde', goal: 50, val: () => autoRate() * INCOME, reward: 4000, fmt: 'rate' },
+  { id: 'auto500', cat: 'clicker', title: 'Empire', desc: 'Atteindre 500 $ par seconde', goal: 500, val: () => autoRate() * INCOME, reward: 50000, fmt: 'rate' },
+  { id: 'auto5000', cat: 'clicker', title: 'Empire mondial', desc: 'Atteindre 5 000 $ par seconde', goal: 5000, val: () => autoRate() * INCOME, reward: 1000000, fmt: 'rate' },
+  { id: 'boost', cat: 'clicker', title: 'Coup de fouet', desc: 'Acheter un boost', goal: 1, val: () => S.clicker.boosts, reward: 200 },
+  { id: 'boost10', cat: 'clicker', title: 'Accro à la vitesse', desc: 'Acheter 10 boosts', goal: 10, val: () => S.clicker.boosts, reward: 10000 },
+  { id: 'boost50', cat: 'clicker', title: 'Turbo', desc: 'Acheter un boost ×50', goal: 1, val: () => S.c.boost50, reward: 50000 },
   // ----- Jeux -----
-  { id: 'g25', cat: 'jeux', title: 'Habitué', desc: 'Jouer 25 parties', goal: 25, val: () => S.c.games10, reward: 60 },
-  { id: 'g100', cat: 'jeux', title: 'Pilier de Carat', desc: 'Jouer 100 parties', goal: 100, val: () => S.c.games10, reward: 400 },
-  { id: 'g1000', cat: 'jeux', title: 'Résident', desc: 'Jouer 1 000 parties', goal: 1000, val: () => S.c.games10, reward: 8000 },
-  { id: 'w10', cat: 'jeux', title: 'Main chaude', desc: 'Gagner 10 parties', goal: 10, val: () => S.c.wins10, reward: 80 },
-  { id: 'w50', cat: 'jeux', title: 'En veine', desc: 'Gagner 50 parties', goal: 50, val: () => S.c.wins10, reward: 800 },
-  { id: 'w250', cat: 'jeux', title: 'Intouchable', desc: 'Gagner 250 parties', goal: 250, val: () => S.c.wins10, reward: 6000 },
-  { id: 'x3', cat: 'jeux', title: 'Décollage', desc: 'Encaisser à 3× ou plus à l’Aviateur', goal: 3, val: () => S.bestCrash, reward: 120, fmt: 'x' },
-  { id: 'x10', cat: 'jeux', title: 'Haute altitude', desc: 'Encaisser à 10× ou plus à l’Aviateur', goal: 10, val: () => S.bestCrash, reward: 1000, fmt: 'x' },
-  { id: 'x100', cat: 'jeux', title: 'Stratosphère', desc: 'Encaisser à 100× ou plus à l’Aviateur', goal: 100, val: () => S.bestCrash, reward: 40000, fmt: 'x' },
-  { id: 'mines8', cat: 'jeux', title: 'Démineur', desc: 'Trouver 8 diamants dans une partie de Mines à 3 mines ou plus', goal: 8, val: () => S.c.minesRun, reward: 200 },
-  { id: 'mines15', cat: 'jeux', title: 'Expert en déminage', desc: 'Trouver 15 diamants dans une partie de Mines à 3 mines ou plus', goal: 15, val: () => S.c.minesRun, reward: 4000 },
-  { id: 'minesClear', cat: 'jeux', title: 'Sans faute', desc: 'Trouver tous les diamants d’une partie de Mines à 3 mines ou plus', goal: 1, val: () => S.c.minesClear, reward: 2000 },
-  { id: 'bj', cat: 'jeux', title: 'Vingt-et-un', desc: 'Obtenir un blackjack', goal: 1, val: () => S.c.blackjacks, reward: 100 },
-  { id: 'bj10', cat: 'jeux', title: 'Croupier en sueur', desc: 'Obtenir 10 blackjacks', goal: 10, val: () => S.c.blackjacks, reward: 1200 },
-  { id: 'coin5', cat: 'jeux', title: 'Pile poil', desc: 'Gagner 5 lancers de suite à pile ou face', goal: 5, val: () => S.c.coinBest, reward: 320 },
-  { id: 'coin10', cat: 'jeux', title: 'Insolent', desc: 'Gagner 10 lancers de suite à pile ou face', goal: 10, val: () => S.c.coinBest, reward: 10000 },
-  { id: 'win10k', cat: 'jeux', title: 'Coup de maître', desc: 'Gagner 10 000 $ de bénéfice en une seule partie', goal: 10000, val: () => S.c.bestWin, reward: 2000, fmt: 'money' },
-  { id: 'win1m', cat: 'jeux', title: 'Jackpot', desc: 'Gagner 1 000 000 $ de bénéfice en une seule partie', goal: 1000000, val: () => S.c.bestWin, reward: 40000, fmt: 'money' },
-  { id: 'explore', cat: 'jeux', title: 'Explorateur', desc: 'Jouer aux 9 jeux de Carat', goal: 9, val: () => ALL_GAMES.filter(g => S.seen[g]).length, reward: 2000 },
-  { id: 'slot7', cat: 'jeux', title: 'Triple sept', desc: 'Aligner trois 7 à la machine à sous', goal: 1, val: () => S.c.slot7, reward: 5000 },
-  { id: 'outsider', cat: 'jeux', title: 'Coup de l’outsider', desc: 'Gagner une course sur un cheval coté ×9 ou plus', goal: 1, val: () => S.c.outsider, reward: 1500 },
-  { id: 'duel1', cat: 'jeux', title: 'Premier sang', desc: 'Gagner un duel contre un autre joueur', goal: 1, val: () => S.c.duelWins, reward: 300 },
-  { id: 'duel10', cat: 'jeux', title: 'Fine lame', desc: 'Gagner 10 duels', goal: 10, val: () => S.c.duelWins, reward: 3000 },
-  { id: 'plinkoEdge', cat: 'jeux', title: 'Tout au bord', desc: 'Faire tomber une bille dans une case du bord au Plinko', goal: 1, val: () => S.c.plinkoEdge, reward: 1000 },
-  { id: 'hilo8', cat: 'jeux', title: 'Devin', desc: 'Réussir 8 prédictions de suite au Hilo', goal: 8, val: () => S.c.hiloBest, reward: 1500 },
-  { id: 'wheelTop', cat: 'jeux', title: 'Gros lot', desc: 'Toucher le ×29,4 à la Roue de la fortune', goal: 1, val: () => S.c.wheelTop, reward: 1500 },
+  { id: 'g25', cat: 'jeux', title: 'Habitué', desc: 'Jouer 25 parties', goal: 25, val: () => S.c.games10, reward: 30 },
+  { id: 'g100', cat: 'jeux', title: 'Pilier de Carat', desc: 'Jouer 100 parties', goal: 100, val: () => S.c.games10, reward: 200 },
+  { id: 'g1000', cat: 'jeux', title: 'Résident', desc: 'Jouer 1 000 parties', goal: 1000, val: () => S.c.games10, reward: 4000 },
+  { id: 'w10', cat: 'jeux', title: 'Main chaude', desc: 'Gagner 10 parties', goal: 10, val: () => S.c.wins10, reward: 40 },
+  { id: 'w50', cat: 'jeux', title: 'En veine', desc: 'Gagner 50 parties', goal: 50, val: () => S.c.wins10, reward: 400 },
+  { id: 'w250', cat: 'jeux', title: 'Intouchable', desc: 'Gagner 250 parties', goal: 250, val: () => S.c.wins10, reward: 3000 },
+  { id: 'x3', cat: 'jeux', title: 'Décollage', desc: 'Encaisser à 3× ou plus à l’Aviateur', goal: 3, val: () => S.bestCrash, reward: 60, fmt: 'x' },
+  { id: 'x10', cat: 'jeux', title: 'Haute altitude', desc: 'Encaisser à 10× ou plus à l’Aviateur', goal: 10, val: () => S.bestCrash, reward: 500, fmt: 'x' },
+  { id: 'x100', cat: 'jeux', title: 'Stratosphère', desc: 'Encaisser à 100× ou plus à l’Aviateur', goal: 100, val: () => S.bestCrash, reward: 20000, fmt: 'x' },
+  { id: 'mines8', cat: 'jeux', title: 'Démineur', desc: 'Trouver 8 diamants dans une partie de Mines à 3 mines ou plus', goal: 8, val: () => S.c.minesRun, reward: 100 },
+  { id: 'mines15', cat: 'jeux', title: 'Expert en déminage', desc: 'Trouver 15 diamants dans une partie de Mines à 3 mines ou plus', goal: 15, val: () => S.c.minesRun, reward: 2000 },
+  { id: 'minesClear', cat: 'jeux', title: 'Sans faute', desc: 'Trouver tous les diamants d’une partie de Mines à 3 mines ou plus', goal: 1, val: () => S.c.minesClear, reward: 1000 },
+  { id: 'bj', cat: 'jeux', title: 'Vingt-et-un', desc: 'Obtenir un blackjack', goal: 1, val: () => S.c.blackjacks, reward: 50 },
+  { id: 'bj10', cat: 'jeux', title: 'Croupier en sueur', desc: 'Obtenir 10 blackjacks', goal: 10, val: () => S.c.blackjacks, reward: 600 },
+  { id: 'coin5', cat: 'jeux', title: 'Pile poil', desc: 'Gagner 5 lancers de suite à pile ou face', goal: 5, val: () => S.c.coinBest, reward: 160 },
+  { id: 'coin10', cat: 'jeux', title: 'Insolent', desc: 'Gagner 10 lancers de suite à pile ou face', goal: 10, val: () => S.c.coinBest, reward: 5000 },
+  { id: 'win10k', cat: 'jeux', title: 'Coup de maître', desc: 'Gagner 10 000 $ de bénéfice en une seule partie', goal: 10000, val: () => S.c.bestWin, reward: 1000, fmt: 'money' },
+  { id: 'win1m', cat: 'jeux', title: 'Jackpot', desc: 'Gagner 1 000 000 $ de bénéfice en une seule partie', goal: 1000000, val: () => S.c.bestWin, reward: 20000, fmt: 'money' },
+  { id: 'explore', cat: 'jeux', title: 'Explorateur', desc: 'Jouer aux 9 jeux de Carat', goal: 9, val: () => ALL_GAMES.filter(g => S.seen[g]).length, reward: 1000 },
+  { id: 'slot7', cat: 'jeux', title: 'Triple sept', desc: 'Aligner trois 7 à la machine à sous', goal: 1, val: () => S.c.slot7, reward: 2500 },
+  { id: 'outsider', cat: 'jeux', title: 'Coup de l’outsider', desc: 'Gagner une course sur un cheval coté ×9 ou plus', goal: 1, val: () => S.c.outsider, reward: 750 },
+  { id: 'duel1', cat: 'jeux', title: 'Premier sang', desc: 'Gagner un duel contre un autre joueur', goal: 1, val: () => S.c.duelWins, reward: 150 },
+  { id: 'duel10', cat: 'jeux', title: 'Fine lame', desc: 'Gagner 10 duels', goal: 10, val: () => S.c.duelWins, reward: 1500 },
+  { id: 'plinkoEdge', cat: 'jeux', title: 'Tout au bord', desc: 'Faire tomber une bille dans une case du bord au Plinko', goal: 1, val: () => S.c.plinkoEdge, reward: 500 },
+  { id: 'hilo8', cat: 'jeux', title: 'Devin', desc: 'Réussir 8 prédictions de suite au Hilo', goal: 8, val: () => S.c.hiloBest, reward: 750 },
+  { id: 'wheelTop', cat: 'jeux', title: 'Gros lot', desc: 'Toucher le ×29,4 à la Roue de la fortune', goal: 1, val: () => S.c.wheelTop, reward: 750 },
   // ----- Richesse -----
-  { id: 'bal100k', cat: 'richesse', title: 'Six chiffres', desc: 'Avoir 100 000 $ de solde', goal: 100000, val: () => S.balance, reward: 2000, fmt: 'money' },
-  { id: 'bal10m', cat: 'richesse', title: 'Magnat', desc: 'Avoir 10 000 000 $ de solde', goal: 10000000, val: () => S.balance, reward: 200000, fmt: 'money' },
-  { id: 'bal1b', cat: 'richesse', title: 'Milliardaire', desc: 'Avoir 1 000 000 000 $ de solde', goal: 1000000000, val: () => S.balance, reward: 10000000, fmt: 'money' },
-  { id: 'won1m', cat: 'richesse', title: 'Fortune de jeu', desc: 'Cumuler 1 000 000 $ de gains aux jeux', goal: 1000000, val: () => S.totalWon, reward: 20000, fmt: 'money' },
-  { id: 'wager1m', cat: 'richesse', title: 'Gros joueur', desc: 'Miser 1 000 000 $ au total', goal: 1000000, val: () => S.c.wagered, reward: 10000, fmt: 'money' },
-  { id: 'wager100m', cat: 'richesse', title: 'Baleine', desc: 'Miser 100 000 000 $ au total', goal: 100000000, val: () => S.c.wagered, reward: 800000, fmt: 'money' },
+  { id: 'bal100k', cat: 'richesse', title: 'Six chiffres', desc: 'Avoir 100 000 $ de solde', goal: 100000, val: () => S.balance, reward: 1000, fmt: 'money' },
+  { id: 'bal10m', cat: 'richesse', title: 'Magnat', desc: 'Avoir 10 000 000 $ de solde', goal: 10000000, val: () => S.balance, reward: 100000, fmt: 'money' },
+  { id: 'bal1b', cat: 'richesse', title: 'Milliardaire', desc: 'Avoir 1 000 000 000 $ de solde', goal: 1000000000, val: () => S.balance, reward: 5000000, fmt: 'money' },
+  { id: 'won1m', cat: 'richesse', title: 'Fortune de jeu', desc: 'Cumuler 1 000 000 $ de gains aux jeux', goal: 1000000, val: () => S.totalWon, reward: 10000, fmt: 'money' },
+  { id: 'wager1m', cat: 'richesse', title: 'Gros joueur', desc: 'Miser 1 000 000 $ au total', goal: 1000000, val: () => S.c.wagered, reward: 5000, fmt: 'money' },
+  { id: 'wager100m', cat: 'richesse', title: 'Baleine', desc: 'Miser 100 000 000 $ au total', goal: 100000000, val: () => S.c.wagered, reward: 400000, fmt: 'money' },
   // ----- Collection -----
-  { id: 'daily10', cat: 'collection', title: 'Fidèle', desc: 'Récupérer 10 objectifs du jour', goal: 10, val: () => S.c.dailyClaimed, reward: 2000 },
-  { id: 'daily50', cat: 'collection', title: 'Assidu', desc: 'Récupérer 50 objectifs du jour', goal: 50, val: () => S.c.dailyClaimed, reward: 20000 },
-  { id: 'theme1', cat: 'collection', title: 'Décorateur', desc: 'Acheter un thème', goal: 1, val: themesOwned, reward: 800 },
-  { id: 'themeAll', cat: 'collection', title: 'Nuancier', desc: 'Posséder tous les thèmes', goal: 4, val: themesOwned, reward: 200000 },
-  { id: 'title1', cat: 'collection', title: 'Premier titre', desc: 'Acheter un titre', goal: 1, val: titlesOwned, reward: 400 },
-  { id: 'title5', cat: 'collection', title: 'Collection de titres', desc: 'Posséder 5 titres', goal: 5, val: titlesOwned, reward: 40000 },
-  { id: 'loto1', cat: 'collection', title: 'Tenter sa chance', desc: 'Acheter un ticket de loto', goal: 1, val: () => S.c.lotoTickets, reward: 50 },
-  { id: 'lotoWin', cat: 'collection', title: 'Main heureuse', desc: 'Remporter un lot au loto du jour', goal: 1, val: () => S.c.lotoWins, reward: 2000 },
-  { id: 'chat20', cat: 'collection', title: 'Bavard', desc: 'Envoyer 20 messages dans le tchat', goal: 20, val: () => S.c.chats, reward: 120 }
+  { id: 'daily10', cat: 'collection', title: 'Fidèle', desc: 'Récupérer 10 objectifs du jour', goal: 10, val: () => S.c.dailyClaimed, reward: 1000 },
+  { id: 'daily50', cat: 'collection', title: 'Assidu', desc: 'Récupérer 50 objectifs du jour', goal: 50, val: () => S.c.dailyClaimed, reward: 10000 },
+  { id: 'theme1', cat: 'collection', title: 'Décorateur', desc: 'Acheter un thème', goal: 1, val: themesOwned, reward: 400 },
+  { id: 'themeAll', cat: 'collection', title: 'Nuancier', desc: 'Posséder tous les thèmes', goal: 4, val: themesOwned, reward: 100000 },
+  { id: 'title1', cat: 'collection', title: 'Premier titre', desc: 'Acheter un titre', goal: 1, val: titlesOwned, reward: 200 },
+  { id: 'title5', cat: 'collection', title: 'Collection de titres', desc: 'Posséder 5 titres', goal: 5, val: titlesOwned, reward: 20000 },
+  { id: 'loto1', cat: 'collection', title: 'Tenter sa chance', desc: 'Acheter un ticket de loto', goal: 1, val: () => S.c.lotoTickets, reward: 25 },
+  { id: 'lotoWin', cat: 'collection', title: 'Main heureuse', desc: 'Remporter un lot au loto du jour', goal: 1, val: () => S.c.lotoWins, reward: 1000 },
+  { id: 'chat20', cat: 'collection', title: 'Bavard', desc: 'Envoyer 20 messages dans le tchat', goal: 20, val: () => S.c.chats, reward: 60 }
 ];
 const DAILY_COUNT = 4;
 const DAILY_POOL = [
-  { id: 'd_clicks', title: 'Doigts agiles', desc: 'Cliquer 400 fois', key: 'clicks', goal: 400, reward: 50 },
-  { id: 'd_clicks2', title: 'Marathon du clic', desc: 'Cliquer 1 500 fois', key: 'clicks', goal: 1500, reward: 200 },
-  { id: 'd_upgrades', title: 'Investisseur du jour', desc: 'Acheter 3 améliorations du clicker', key: 'upgrades', goal: 3, reward: 120 },
-  { id: 'd_boost', title: 'Accélération', desc: 'Acheter un boost', key: 'boosts', goal: 1, reward: 250 },
-  { id: 'd_games', title: 'Tour de salle', desc: 'Jouer 15 parties', key: 'games', goal: 15, reward: 75 },
-  { id: 'd_wins', title: 'Série gagnante', desc: 'Gagner 6 parties', key: 'wins', goal: 6, reward: 100 },
-  { id: 'd_profit', title: 'Bonne journée', desc: 'Gagner 1 000 $ de bénéfice aux jeux', key: 'profit', goal: 1000, reward: 150, fmt: 'money' },
-  { id: 'd_wager', title: 'Mise du jour', desc: 'Miser 2 000 $ au total', key: 'wager', goal: 2000, reward: 150, fmt: 'money' },
-  { id: 'd_crash2', title: 'Plein ciel', desc: 'Encaisser 3 fois à 2× ou plus à l’Aviateur', key: 'crash2', goal: 3, reward: 150 },
-  { id: 'd_crash5', title: 'Haut vol', desc: 'Encaisser une fois à 5× ou plus à l’Aviateur', key: 'crash5', goal: 1, reward: 200 },
-  { id: 'd_gems', title: 'Chercheur de diamants', desc: 'Trouver 15 diamants aux Mines', key: 'gems', goal: 15, reward: 100 },
-  { id: 'd_mineswins', title: 'Prudence', desc: 'Encaisser 3 parties de Mines', key: 'mineswins', goal: 3, reward: 120 },
-  { id: 'd_bj', title: 'Croupier battu', desc: 'Gagner 3 mains de blackjack', key: 'bjwins', goal: 3, reward: 120 },
-  { id: 'd_bjbj', title: 'Blackjack', desc: 'Obtenir un blackjack', key: 'bjs', goal: 1, reward: 150 },
-  { id: 'd_coin', title: 'Bonne pioche', desc: 'Gagner 4 lancers de pièce', key: 'coinwins', goal: 4, reward: 75 },
-  { id: 'd_plinko', title: 'Pluie de billes', desc: 'Lâcher 30 billes au Plinko', key: 'plinko', goal: 30, reward: 150 },
-  { id: 'd_hilo', title: 'Intuition', desc: 'Réussir 10 prédictions au Hilo', key: 'hilo', goal: 10, reward: 125 },
-  { id: 'd_slots', title: 'Bandit manchot', desc: 'Faire 20 tours de machine à sous', key: 'slots', goal: 20, reward: 100 },
-  { id: 'd_race', title: 'Jour de course', desc: 'Parier sur 5 courses de chevaux', key: 'races', goal: 5, reward: 100 }
+  { id: 'd_clicks', title: 'Doigts agiles', desc: 'Cliquer 400 fois', key: 'clicks', goal: 400, reward: 25 },
+  { id: 'd_clicks2', title: 'Marathon du clic', desc: 'Cliquer 1 500 fois', key: 'clicks', goal: 1500, reward: 100 },
+  { id: 'd_upgrades', title: 'Investisseur du jour', desc: 'Acheter 3 améliorations du clicker', key: 'upgrades', goal: 3, reward: 60 },
+  { id: 'd_boost', title: 'Accélération', desc: 'Acheter un boost', key: 'boosts', goal: 1, reward: 125 },
+  { id: 'd_games', title: 'Tour de salle', desc: 'Jouer 15 parties', key: 'games', goal: 15, reward: 38 },
+  { id: 'd_wins', title: 'Série gagnante', desc: 'Gagner 6 parties', key: 'wins', goal: 6, reward: 50 },
+  { id: 'd_profit', title: 'Bonne journée', desc: 'Gagner 1 000 $ de bénéfice aux jeux', key: 'profit', goal: 1000, reward: 75, fmt: 'money' },
+  { id: 'd_wager', title: 'Mise du jour', desc: 'Miser 2 000 $ au total', key: 'wager', goal: 2000, reward: 75, fmt: 'money' },
+  { id: 'd_crash2', title: 'Plein ciel', desc: 'Encaisser 3 fois à 2× ou plus à l’Aviateur', key: 'crash2', goal: 3, reward: 75 },
+  { id: 'd_crash5', title: 'Haut vol', desc: 'Encaisser une fois à 5× ou plus à l’Aviateur', key: 'crash5', goal: 1, reward: 100 },
+  { id: 'd_gems', title: 'Chercheur de diamants', desc: 'Trouver 15 diamants aux Mines', key: 'gems', goal: 15, reward: 50 },
+  { id: 'd_mineswins', title: 'Prudence', desc: 'Encaisser 3 parties de Mines', key: 'mineswins', goal: 3, reward: 60 },
+  { id: 'd_bj', title: 'Croupier battu', desc: 'Gagner 3 mains de blackjack', key: 'bjwins', goal: 3, reward: 60 },
+  { id: 'd_bjbj', title: 'Blackjack', desc: 'Obtenir un blackjack', key: 'bjs', goal: 1, reward: 75 },
+  { id: 'd_coin', title: 'Bonne pioche', desc: 'Gagner 4 lancers de pièce', key: 'coinwins', goal: 4, reward: 38 },
+  { id: 'd_plinko', title: 'Pluie de billes', desc: 'Lâcher 30 billes au Plinko', key: 'plinko', goal: 30, reward: 75 },
+  { id: 'd_hilo', title: 'Intuition', desc: 'Réussir 10 prédictions au Hilo', key: 'hilo', goal: 10, reward: 62 },
+  { id: 'd_slots', title: 'Bandit manchot', desc: 'Faire 20 tours de machine à sous', key: 'slots', goal: 20, reward: 50 },
+  { id: 'd_race', title: 'Jour de course', desc: 'Parier sur 5 courses de chevaux', key: 'races', goal: 5, reward: 50 }
 ];
 const DAILY_BONUS_S = 180; // les objectifs du jour rapportent aussi 3 min de revenus automatiques
 
@@ -8135,7 +8318,7 @@ const Goals = {
   },
   ensureDay() {}, // les objectifs du jour sont tirés et suivis par le serveur
   bump() {},
-  dailyReward(g) { return r2(g.reward + Math.round(autoRate() * DAILY_BONUS_S)); },
+  dailyReward(g) { return r2(g.reward + Math.round(autoRate() * INCOME * DAILY_BONUS_S)); },
   dailyItems() { return S.daily.ids.map(id => DAILY_POOL.find(d => d.id === id)).filter(Boolean); },
   readyList() {
     const out = GOALS.filter(g => !S.goals[g.id] && g.val() >= g.goal).map(g => 'g:' + g.id);
@@ -8720,15 +8903,15 @@ function renderOnline() {
   }
 }
 function renderBoard() {
-  const list = Net.online.filter(u => u.username !== user).map(u => ({ ...u }));
-  if (user) list.push({ username: user, balance: S.balance, badge: S.equippedBadge, admin: !!Cloud.admin, invisible: !!(Cloud.admin && Cloud.invisible), me: true });
+  const list = Net.online.filter(u => u.username !== user && !u.admin).map(u => ({ ...u })); // les administrateurs sont hors classement
+  if (user && !Cloud.admin) list.push({ username: user, balance: S.balance, badge: S.equippedBadge, me: true });
   list.sort((a, b) => b.balance - a.balance);
   const row = (p, i) => `<li class="${p.me ? 'me' : ''}"><span class="rank">${i + 1}</span><span class="who${p.admin ? ' is-admin' : ''}" title="${esc(p.username)}">${p.admin ? ADMIN_TAG + ' ' : ''}${p.invisible ? INV_TAG + ' ' : ''}${p.badge ? `<span class="tag sm">${esc(p.badge)}</span> ` : ''}${esc(p.username)}</span><span class="amt">${cmoney(p.balance)}</span></li>`;
   const myIdx = list.findIndex(p => p.me);
   let html = list.slice(0, 8).map(row).join('');
   if (myIdx >= 8) html += `<li class="lb-gap" aria-hidden="true">…</li>` + row(list[myIdx], myIdx);
-  $('#board-float').innerHTML = html || '<li class="empty">Connectez-vous pour apparaître ici.</li>';
-  $('#lb-rank').textContent = myIdx >= 0 ? `${myIdx + 1}${myIdx === 0 ? 'er' : 'e'}` : '';
+  $('#board-float').innerHTML = html || (Cloud.admin ? `<li class="empty">${L('Aucun joueur en ligne. Les administrateurs ne figurent pas au classement.', 'No players online. Administrators are not ranked.')}</li>` : '<li class="empty">Connectez-vous pour apparaître ici.</li>');
+  $('#lb-rank').textContent = Cloud.admin ? L('Hors cl.', 'Unranked') : myIdx >= 0 ? `${myIdx + 1}${myIdx === 0 ? 'er' : 'e'}` : '';
   $('#lb-foot').textContent = Net.online.length ? `${Net.online.length} joueur${Net.online.length > 1 ? 's' : ''} en ligne` : 'Hors ligne : seul votre solde est affiché';
 }
 function initSocial() {
@@ -8771,6 +8954,7 @@ function initSocial() {
    INTERFACE
    ===================================================================== */
 const ICONS = {
+  locker: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="d" x="5" y="3" width="14" height="18" rx="2"/><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18M8.5 7h1.5M14 7h1.5M8.5 9.5h1.5M14 9.5h1.5M10 14.5v1.5M14 14.5v1.5"/></svg>',
   vault: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="d" x="3.5" y="4.5" width="17" height="15" rx="2.2"/><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><circle cx="12.5" cy="12" r="3.6"/><path d="M12.5 8.4v1.4M12.5 14.2v1.4M8.9 12h1.4M14.7 12h1.4M6.5 19.5v1.5M18.5 19.5v1.5"/></svg>',
   flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M6 4.5h11l-2.5 4 2.5 4H6z"/><path d="M6 21V4.5h11l-2.5 4 2.5 4H6"/></svg>',
   lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
@@ -8830,6 +9014,7 @@ const VIEWS = [
   { id: 'descente', label: 'La Descente', group: 'Jeux', icon: 'race' },
   { id: 'banque', label: 'Banque', group: 'Gagner', icon: 'vault' },
   { id: 'factions', label: 'Factions', group: 'Communauté', icon: 'flag' },
+  { id: 'casier', label: 'Casier', group: 'Boutique', icon: 'locker' },
   { id: 'avent', label: 'Calendrier de l’Avent', group: 'Progression', icon: 'star' },
   { id: 'boutique', label: 'Boutique', group: 'Compte', icon: 'bag' },
   { id: 'stats', label: 'Statistiques et compte', group: 'Profil', icon: 'bars' },
@@ -8845,6 +9030,7 @@ const HUBS = [
   { id: 'banque', label: 'Banque', icon: 'vault', views: ['banque'] },
   { id: 'progression', label: 'Progression', short: 'Progrès', icon: 'star', views: ['pass', 'avent', 'objectifs', 'pantheon'] },
   { id: 'boutique', label: 'Boutique', icon: 'bag', views: ['boutique'] },
+  { id: 'casier', label: 'Casier', icon: 'locker', views: ['casier'] },
   { id: 'communaute', label: 'Communauté', short: 'Social', icon: 'chat', views: ['social'] },
   { id: 'factions', label: 'Factions', icon: 'flag', views: ['factions'] },
   { id: 'admin', label: 'Admin', icon: 'shield', views: ['admin'], adminOnly: true }, // visible seulement pour les administrateurs
@@ -8950,6 +9136,7 @@ function goNow(id) {
   if (id === 'boutique') renderShop();
   if (id === 'banque') { Bank.render(); if (!Factions.data) Factions.load(); }
   if (id === 'factions') Factions.load();
+  if (id === 'casier') { Casier.render(); if (!Factions.data && user) Factions.load().then(() => Casier.render()); }
   if (id === 'stats') renderStats();
   if (id === 'clicker') Clicker.render();
   if (id === 'objectifs') Goals.render();
@@ -9109,7 +9296,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); applySeasonLayout(); Countdown.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); Casier.init(); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
