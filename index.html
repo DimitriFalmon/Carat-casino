@@ -1386,10 +1386,65 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
 .cs-item .btn{margin-top:auto;align-self:stretch}
 .cs-item.on{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
 .cs-item.k-heritage .tag{background:linear-gradient(135deg,#F4DDA0,#C99A3E);color:#2A1C05}
+.cs-item .swatches{display:flex;gap:4px}.cs-item .swatches i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cs-gem{width:30px;height:30px;background:var(--g);clip-path:polygon(50% 0,100% 38%,80% 100%,20% 100%,0 38%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.cs-boost{font-family:var(--display);font-weight:600;font-size:20px;color:var(--brass)}
+.cs-item .done-mark{margin-top:auto}
 .cs-item.locked{opacity:.7}.cs-item.locked .tag{filter:grayscale(1);opacity:.75}
+/* ---------- Décor de fond ---------- */
+.bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;--sc:color-mix(in srgb,var(--bg) 70%,#1A3A58)}
+.bs-svg{position:absolute;left:-2%;right:-2%;bottom:0;width:104%;height:min(44vh,420px);transform:translateX(calc(var(--px,0) * -24px));opacity:.72}
+.bs-far{fill:color-mix(in srgb,var(--bg) 82%,#4A6A8A)}.bs-far-snow{fill:none}
+.bs-mid{fill:color-mix(in srgb,var(--bg) 88%,#2A4A5A)}
+.bs-trees{fill:color-mix(in srgb,var(--bg) 70%,#000)}
+.bs-ground{fill:color-mix(in srgb,var(--bg) 70%,#000)}
+.bs-bld{fill:color-mix(in srgb,var(--bg) 78%,#000)}
+.bs-cwin{fill:var(--brass);opacity:.15;animation:bsWin 9s ease-in-out infinite}
+@keyframes bsWin{0%,100%{opacity:.12}45%,60%{opacity:.75}}
+.bs-neon{font:700 30px/1 var(--display,sans-serif);letter-spacing:.12em;fill:var(--brass);filter:drop-shadow(0 0 6px var(--brass));animation:bsNeon 6s steps(1) infinite}
+@keyframes bsNeon{0%,100%{opacity:.9}92%{opacity:.35}94%{opacity:.9}96%{opacity:.5}}
+.bs-villg{display:none}
+.bs-house{fill:color-mix(in srgb,var(--bg) 60%,#3A2A22)}
+.bs-roof{fill:color-mix(in srgb,var(--bg) 55%,#5A2A2A)}
+.bs-snow{fill:#EEF4FA;opacity:.85}
+.bs-win{fill:#FFC86B;animation:bsFlick 4s ease-in-out infinite;filter:drop-shadow(0 0 4px #FFB347)}
+@keyframes bsFlick{0%,100%{opacity:.95}50%{opacity:.6}70%{opacity:.85}}
+.bs-smoke{fill:#C8D6E4;opacity:0;animation:bsSmoke 4s ease-out infinite}
+@keyframes bsSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(14px,-40px) scale(2.4)}}
+.bs-smoke{transform-box:fill-box;transform-origin:center}
+.bs-aurora{position:absolute;left:-20%;right:-20%;top:-10%;height:55vh;display:none;opacity:.5;filter:blur(40px);
+  background:radial-gradient(ellipse 40% 30% at 30% 40%,rgba(80,230,170,.35),transparent 70%),radial-gradient(ellipse 35% 25% at 65% 30%,rgba(160,100,220,.28),transparent 70%),radial-gradient(ellipse 30% 22% at 85% 50%,rgba(80,200,230,.25),transparent 70%);
+  animation:bsAurora 24s ease-in-out infinite alternate}
+@keyframes bsAurora{to{transform:translateX(6%) skewX(-6deg);opacity:.75}}
+.bs-star{position:absolute;top:12vh;left:-10vw;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(-14deg);animation:bsStar 13s linear infinite 4s}
+@keyframes bsStar{0%{opacity:0;transform:translate(0,0) rotate(-14deg)}2%{opacity:.9}7%{opacity:0;transform:translate(55vw,14vh) rotate(-14deg)}100%{opacity:0;transform:translate(55vw,14vh) rotate(-14deg)}}
+.bs-sleigh{position:absolute;top:16vh;left:0;width:150px;display:none;opacity:.8;animation:bsSleigh 46s linear infinite 6s;transform:translateX(-200px)}
+.bs-sleigh svg{width:100%;overflow:visible}
+.bs-sl{fill:#C8323C;stroke:#F4DDA0;stroke-width:1.2}.bs-deer{fill:none;stroke:color-mix(in srgb,var(--ink) 75%,transparent);stroke-width:1.6;stroke-linecap:round}
+@keyframes bsSleigh{0%{transform:translate(110vw,0)}28%{transform:translate(-200px,-6vh)}100%{transform:translate(-200px,-6vh)}}
+html.lay-noel .bs-villg{display:inline}
+html.lay-noel .bs-cityg{display:none}
+html.lay-noel .bs-far-snow{fill:#EEF4FA;opacity:.22;clip-path:inset(0 0 72% 0)}
+html.lay-noel .bs-aurora,html.lay-noel .bs-sleigh{display:block}
+html.bg-off .bg-scene *{animation:none!important}
+@media (prefers-reduced-motion:reduce){ .bg-scene *{animation:none!important} .bs-svg{transform:none} }
+@media (max-width:720px){ .bs-svg{height:30vh;opacity:.55} .bs-sleigh{width:100px} }
+/* ---------- Animations d'entrée des pages ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .view.active > *{animation:pageRise 420ms var(--ease-out) both}
+  .view.active > *:nth-child(2){animation-delay:50ms}.view.active > *:nth-child(3){animation-delay:100ms}.view.active > *:nth-child(4){animation-delay:150ms}.view.active > *:nth-child(5){animation-delay:200ms}.view.active > *:nth-child(n+6){animation-delay:240ms}
+  .panel{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),border-color .25s ease}
+  .lobby-card,.cs-item,.tile-card,.bank-item{transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),border-color .22s ease}
+  .lobby-card:hover,.cs-item:hover,.tile-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+  .lobby-card{position:relative}
+  .lobby-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+  .lobby-card:hover::after{transform:translateX(120%);transition:transform .8s ease}
+}
+@keyframes pageRise{from{opacity:0;transform:translateY(12px)}}
 </style>
 </head>
 <body>
+<div class="bg-scene" id="bg-scene" aria-hidden="true"></div>
 <canvas id="bg-fx" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Aller au contenu</a>
 
@@ -1765,7 +1820,7 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
     <section class="view" id="view-casier" aria-labelledby="h-casier">
       <header class="view-head">
         <h2 id="h-casier">Casier</h2>
-        <p>Tous vos titres au même endroit. Choisissez celui qui s’affiche à côté de votre pseudo dans le tchat, le classement et les duels.</p>
+        <p>Tout ce que vous possédez au même endroit : titres, thèmes, gemmes du clicker et boosts en réserve. Choisissez le titre affiché à côté de votre pseudo, changez de thème ou activez un boost.</p>
       </header>
       <div class="panel stack">
         <div class="panel-head"><h3 class="panel-title" style="margin:0">Aperçu dans le tchat</h3><span class="muted-sm" id="casier-count" data-noi18n></span></div>
@@ -1781,7 +1836,7 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
         <p>Placez votre argent dans le coffre-fort pour le faire fructifier. Chaque dépôt est bloqué 24 heures, puis rapporte des intérêts pour chaque journée complète passée au coffre, jusqu’à 7 jours.</p>
       </header>
       <div class="bank-stats">
-        <div class="tile-card"><span class="tc-label">Taux par jour</span><span class="tc-value" id="bank-rate" data-noi18n>1 %</span><span class="tc-sub" id="bank-rate-sub"></span></div>
+        <div class="tile-card"><span class="tc-label">Taux par jour</span><span class="tc-value" id="bank-rate" data-noi18n>3,5 %</span><span class="tc-sub" id="bank-rate-sub"></span></div>
         <div class="tile-card"><span class="tc-label">Placé au coffre</span><span class="tc-value" id="bank-total" data-noi18n>0</span><span class="tc-sub">Compte dans le classement de fin de saison</span></div>
         <div class="tile-card"><span class="tc-label">Valeur actuelle</span><span class="tc-value" id="bank-value" data-noi18n>0</span><span class="tc-sub">Dépôts : <b id="bank-slots" data-noi18n>0 / 5</b></span></div>
       </div>
@@ -1846,7 +1901,7 @@ html.lay-noel .btn-brass{background:linear-gradient(180deg,#E9C46A,#D2A64A)}
           <button class="btn btn-brass btn-lg" id="luge-go" type="button">Lancer la luge</button>
           <button class="btn btn-go btn-lg" id="luge-cash" type="button" hidden>Encaisser</button>
           <div class="luge-keys"><kbd>←</kbd><kbd>→</kbd> <span>pour tourner</span> · <kbd>Espace</kbd> <span>pour encaisser</span></div>
-          <p class="hint">Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint.</p>
+          <p class="hint">Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Ramassez les cadeaux : chacun ajoute +0,03 au multiplicateur. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint.</p>
           <div><h3 class="panel-title">Multiplicateur selon le temps tenu</h3><dl class="luge-table" id="luge-table"></dl></div>
         </div>
       </div>
@@ -2553,7 +2608,7 @@ const Srv = {
     const before = { xp: S.xp || 0, level: XP.level(), balance: S.balance, badge: S.equippedBadge, theme: S.theme, skin: S.coinSkin };
     Object.keys(st).forEach(k => { S[k] = st[k]; });
     S.pending = S.pending || {};
-    if (Clicker.pending && 'balance' in st) { S.totalClicks += Clicker.pending; S.balance = r2(S.balance + Clicker.pending * Clicker.lastGain); }
+    if (Clicker.pending && 'balance' in st) { S.totalClicks += Clicker.pending; S.balance = Math.round((S.balance + Clicker.pending * Clicker.lastGain) * 10000) / 10000; }
     if (st.rev != null) this.rev = st.rev;
     const delta = r2(S.balance - before.balance);
     if (!quiet && Math.abs(delta) >= 0.01) flashWallet(delta);
@@ -4547,7 +4602,7 @@ const MAX_LEVEL = 50;
 // Chaque niveau coûte plus cher que le précédent : 150 XP pour le niveau 2, ~750 vers le niveau 10, ~3 800 vers le 30, ~9 000 pour le 50
 // (même formule que le serveur, dans saisons.js)
 const levelCost = L => { const k = L - 1; return 150 + 40 * k + 3 * k * k; }; // XP pour passer du niveau L au niveau L + 1
-const xpForLevel = L => { if (L <= 1) return 0; const n = L - 1; return 150 * n + 20 * n * (n - 1) + (n - 1) * n * (2 * n - 1) / 2; };
+const xpForLevel = L => { if (L <= 1) return 0; const n = L - 1; return 5 * (150 * n + 20 * n * (n - 1) + (n - 1) * n * (2 * n - 1) / 2); }; // ×5 : niveaux plus longs à monter
 // XP d'une partie selon le jeu : les jeux très courts (une bille, un lancer) rapportent moins qu'une vraie manche
 const XP_WEIGHT = { 'Descente': 1.2, 'Plinko': 0.3, 'Pile ou face': 0.5, 'Machine à sous': 0.6, 'Roue de la fortune': 0.7, 'Grattage': 0.8, 'Mines': 1, 'Hilo': 1, 'Duel': 1, 'Blackjack': 1.2, 'Aviateur': 1.5, 'Course': 1.5 };
 const XP_DAILY_CAP = 4000;     // XP des parties par jour à taux plein, ensuite réduite
@@ -4972,14 +5027,16 @@ const BgFx = {
     this.on = !this.on;
     try { localStorage.setItem('carat_bg', this.on ? 'on' : 'off'); } catch {}
     if (!this.on) this.ctx.clearRect(0, 0, this.w, this.h);
+    document.documentElement.classList.toggle('bg-off', !this.on);
     this.renderToggle();
   },
   renderToggle() { const b = $('#me-bg'); if (b) b.textContent = `Fond animé : ${this.on ? 'activé' : 'désactivé'}`; },
   draw(t, dt) {
-    if (!this.on) return;
+    if (!this.on || currentView === 'descente') return; // pendant la luge, toute la puissance va au jeu
     const { ctx, w, h } = this;
     if (t - this.colAt > 2000) { this.gold = getComputedStyle(document.documentElement).getPropertyValue('--brass').trim() || '#E6BE62'; this.colAt = t; }
     this.px += (this.mx - this.px) * 0.04;
+    if (Math.abs(this.px - (this.pxSet || 0)) > 0.003) { this.pxSet = this.px; document.documentElement.style.setProperty('--px', this.px.toFixed(3)); } // léger décalage du décor de fond
     ctx.clearRect(0, 0, w, h);
     for (const d of this.dust) { // fines particules dorées qui montent
       d.y -= (d.sp * dt) / h; if (d.y < -0.02) { d.y = 1.02; d.x = Math.random(); }
@@ -5062,7 +5119,7 @@ const TIR_ART = ART.tir;
 
 const Tir = {
   c: null, ctx: null, w: 0, h: 0, raf: 0, state: 'idle', paid: false, hits: 0, earned: 0, target: null, fx: [], aim: null, last: 0, value: 0,
-  dayValue() { return 25 + (dayHash('tir:' + parisDay()) % 16) * 5; }, // entre 25 et 100 $, la même pour tout le monde
+  dayValue() { return 5 + (dayHash('tir:' + parisDay()) % 16) * 1; }, // entre 5 et 20 $, la même pour tout le monde
   init() {
     this.c = $('#tir-canvas'); this.ctx = this.c.getContext('2d');
     window.addEventListener('resize', () => this.resize());
@@ -5194,7 +5251,7 @@ const Tir = {
 };
 
 /* ---------- Jeux de logique : Coffre-fort et Taquin ---------- */
-const LOGIC_BASE = id => 750 + (dayHash(id + ':' + parisDay()) % 16) * 50; // base du jour : 750 à 1 500 $, la même pour tous
+const LOGIC_BASE = id => 150 + (dayHash(id + ':' + parisDay()) % 16) * 10; // base du jour : 150 à 300 $, la même pour tous
 const GEMS6 = [{ id: 'r', name: 'Rubis', c: '#C81E38' }, { id: 's', name: 'Saphir', c: '#3D7BDB' }, { id: 'e', name: 'Émeraude', c: '#2FAE78' },
   { id: 't', name: 'Topaze', c: '#E6BE62' }, { id: 'a', name: 'Améthyste', c: '#8E5BD8' }, { id: 'd', name: 'Diamant', c: '#DDF1FF' }];
 const gemIcon = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 5-10 12L2 9z" fill="${c}" stroke="rgba(0,0,0,.4)" stroke-width=".8"/><path d="M2 9h20M6 4l3 5 3-5 3 5 3-5M9 9l3 12 3-12" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".8"/></svg>`;
@@ -5383,7 +5440,7 @@ const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
 const I18N_DICT = `Casier ⇒ Locker
-Tous vos titres au même endroit. Choisissez celui qui s’affiche à côté de votre pseudo dans le tchat, le classement et les duels. ⇒ All your titles in one place. Choose the one shown next to your username in the chat, the leaderboard and duels.
+Tout ce que vous possédez au même endroit : titres, thèmes, gemmes du clicker et boosts en réserve. Choisissez le titre affiché à côté de votre pseudo, changez de thème ou activez un boost. ⇒ Everything you own in one place: titles, themes, clicker gems and boosts in reserve. Pick the title shown next to your username, change theme or activate a boost.
 Aperçu dans le tchat ⇒ Chat preview
 Frôlé ! ⇒ Close call!
 Banque ⇒ Bank
@@ -5491,7 +5548,7 @@ Laissez 0 pour encaisser vous-même. ⇒ Leave 0 to cash out yourself.
 pour tourner ⇒ to steer
 pour encaisser ⇒ to cash out
 Espace ⇒ Space
-Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint. ⇒ On a phone: put your finger on the left or right of the slope. The slope speeds up and the trees get closer over time. Maximum bet: $10,000. Leaving the page during a run cashes out at the multiplier reached.
+Sur téléphone : posez le doigt à gauche ou à droite de la piste. La piste accélère et les sapins se resserrent avec le temps. Ramassez les cadeaux : chacun ajoute +0,03 au multiplicateur. Mise maximum : 10 000 $. Quitter la page pendant une descente encaisse au multiplicateur atteint. ⇒ On a phone: put your finger on the left or right of the slope. The slope speeds up and the trees get closer over time. Collect the gifts: each one adds +0.03 to the multiplier. Maximum bet: $10,000. Leaving the page during a run cashes out at the multiplier reached.
 Multiplicateur selon le temps tenu ⇒ Multiplier by time survived
 Gauche ⇒ Left
 Droite ⇒ Right
@@ -6983,6 +7040,7 @@ const Luge = (() => {
   const AHEAD = 110;                   // la piste est préparée 110 m devant la luge
   const MAX_MULT = 50;                 // arrivée : ×50
   const MAX_BET = 10000;
+  const GIFT = 0.03, GIFT_R = 0.12;      // cadeau ramassé : +0,03 au multiplicateur
 
   function rng(seed) { // mulberry32 : entiers uniquement
     let a = seed >>> 0;
@@ -6996,12 +7054,13 @@ const Luge = (() => {
   }
   const speed = tick => Math.min(16 + 0.6 * (tick / HZ), 48);              // mètres par seconde
   const multAt = tick => { const t = tick / HZ; return Math.min(MAX_MULT, Math.floor((0.4 + 0.035 * t + 0.0012 * t * t) * 100) / 100); };
+  const total = (tick, gifts) => Math.min(MAX_MULT, Math.round((multAt(tick) + (gifts || 0) * GIFT) * 100) / 100);
   let FINISH = 0; while (multAt(FINISH) < MAX_MULT) FINISH += HZ / 4;      // tick de l'arrivée (environ 3 min 10)
   while (FINISH > 0 && multAt(FINISH - 1) >= MAX_MULT) FINISH--;
 
   function create(seed) {
-    const r = rng(seed);
-    const s = { tick: 0, x: 0, vx: 0, h: 0, z: 0, near: 0, crashed: false, hitTree: null, rows: [], nextZ: 28, k: 0, c: 0 };
+    const r = rng(seed), g = rng((seed ^ 0x5bd1e995) >>> 0); // deux tirages séparés : sapins et cadeaux
+    const s = { tick: 0, x: 0, vx: 0, h: 0, z: 0, near: 0, gifts: 0, crashed: false, hitTree: null, rows: [], nextZ: 28, k: 0, c: 0 };
     function spawn() {
       while (s.nextZ < s.z + AHEAD) {
         const d = Math.min(1, s.k / 80);                                  // difficulté de 0 à 1
@@ -7022,7 +7081,9 @@ const Luge = (() => {
             break;
           }
         }
-        s.rows.push({ z: s.nextZ, c: s.c, w, trees });
+        // un cadeau entre deux rangées, parfois loin du couloir sûr : à vous de juger s'il vaut le détour
+        const gift = g() < 0.3 ? { x: (g() * 2 - 1) * 0.82, z: s.nextZ + gap * 0.5, taken: false } : null;
+        s.rows.push({ z: s.nextZ, c: s.c, w, trees, gift });
         s.nextZ += gap; s.k++;
       }
     }
@@ -7042,7 +7103,7 @@ const Luge = (() => {
       s.tick++;
       spawn();
       for (const row of s.rows) {
-        if (row.z - 3 > s.z) break;
+        if (row.z - 3 > s.z && !(row.gift && row.gift.z - 3 <= s.z)) break;
         for (const t of row.trees) {
           if (t.z > z0 && t.z <= s.z) {
             const dx = s.x - t.x;
@@ -7050,6 +7111,8 @@ const Luge = (() => {
             if (dx < HIT + 0.07 && dx > -HIT - 0.07) s.near++; // frôlé (pour l'affichage seulement)
           }
         }
+        const gf = row.gift;
+        if (gf && !gf.taken && gf.z > z0 && gf.z <= s.z) { const dx = s.x - gf.x; if (dx < GIFT_R && dx > -GIFT_R) { gf.taken = true; s.gifts++; } }
       }
       while (s.rows.length && s.rows[0].z < s.z - 12) s.rows.shift();
     }
@@ -7067,10 +7130,10 @@ const Luge = (() => {
       while (i < list.length && Array.isArray(list[i]) && Number(list[i][0]) <= s.tick) { const v = Number(list[i][1]); cur = v > 0 ? 1 : v < 0 ? -1 : 0; i++; }
       s.step(cur);
     }
-    return { crashed: s.crashed, tick: s.tick };
+    return { crashed: s.crashed, tick: s.tick, gifts: s.gifts };
   }
 
-  return { HZ, EDGE, HIT, MAX_MULT, MAX_BET, FINISH, speed, multAt, create, replay };
+  return { HZ, EDGE, HIT, MAX_MULT, MAX_BET, FINISH, GIFT, speed, multAt, total, create, replay };
 })();
 
 /* ---------- Calendrier de l'Avent (saison de Noël) : un défi par jour, compté et récompensé par le serveur ---------- */
@@ -7239,27 +7302,33 @@ const Sled = {
       while (n-- > 0 && !r.done) {
         const v = this.input();
         if (v !== r.cur) { r.cur = v; r.inputs.push([r.sim.tick, v]); }
+        r.px = r.sim.x; r.pz = r.sim.z;
+        const g0 = r.sim.gifts;
         r.sim.step(v);
+        if (r.sim.gifts > g0) this.gotGift();
         if (r.sim.crashed) { this.crash(); break; }
-        const m = Luge.multAt(r.sim.tick);
+        const m = Luge.total(r.sim.tick, r.sim.gifts);
         if ((r.auto && m >= r.auto) || r.sim.tick >= Luge.FINISH) { this.cash(); break; }
       }
       if (!r.done) this.hud();
     } else if (!r && !(this.after && now < this.after.until)) { // démonstration : un pilote automatique dévale la piste en boucle
-      if (!this.demo || this.demo.crashed || this.demo.tick > 50 * Luge.HZ) this.demo = Luge.create(1 + Math.floor(Math.random() * 1e9));
-      const s = this.demo, steps = Math.round(dt * Luge.HZ);
+      if (!this.demo || this.demo.crashed || this.demo.tick > 50 * Luge.HZ) { this.demo = Luge.create(1 + Math.floor(Math.random() * 1e9)); this.demoAcc = 0; }
+      const s = this.demo;
+      this.demoAcc = (this.demoAcc || 0) + dt * Luge.HZ;
+      const steps = Math.floor(this.demoAcc); this.demoAcc -= steps;
       for (let i = 0; i < steps; i++) {
+        this.demoPx = s.x; this.demoPz = s.z;
         const row = s.rows.find(x => x.z > s.z + 0.5), t = row ? row.c : 0, want = Math.max(-1, Math.min(1, (t - s.x) * 6));
         s.step(want > s.h + 0.08 ? 1 : want < s.h - 0.08 ? -1 : 0);
       }
     }
   },
   hud() {
-    const r = this.run, m = Luge.multAt(r.sim.tick), secs = r.sim.tick / Luge.HZ;
+    const r = this.run, m = Luge.total(r.sim.tick, r.sim.gifts), secs = r.sim.tick / Luge.HZ;
     $('#luge-mult').textContent = fmtX(m);
     $('#luge-mult').classList.toggle('up', m >= 1);
     $('#luge-gain').textContent = money(r2(r.bet * m));
-    $('#luge-time').textContent = `${secs.toFixed(1).replace('.', LANG === 'fr' ? ',' : '.')} s · ${Math.round(Luge.speed(r.sim.tick) * 3.6)} km/h`;
+    $('#luge-time').textContent = `${secs.toFixed(1).replace('.', LANG === 'fr' ? ',' : '.')} s · ${Math.round(Luge.speed(r.sim.tick) * 3.6)} km/h${r.sim.gifts ? ` · 🎁 ${r.sim.gifts}` : ''}`;
     $('#luge-cash').textContent = L(`Encaisser ${money(r2(r.bet * m))}`, `Cash out ${money(r2(r.bet * m))}`);
   },
   lock(on) {
@@ -7285,6 +7354,10 @@ const Sled = {
     this.loop();
   },
   flash(text) { this.overlay = text; this.msgT = performance.now(); },
+  gotGift() { // cadeau ramassé : petit éclat doré et « +0,03× »
+    this.pops = this.pops || []; this.pops.push({ t: performance.now(), txt: `+${String(Luge.GIFT).replace('.', LANG === 'fr' ? ',' : '.')}×`, gold: true });
+    this.giftFx = performance.now();
+  },
   async finish(crashed, quiet) {
     const r = this.run; if (!r || r.done) return;
     r.done = true;
@@ -7305,7 +7378,7 @@ const Sled = {
     } else {
       const fin = res.mult >= Luge.MAX_MULT;
       this.setMsg(fin ? L(`Ligne d’arrivée ! ×${Luge.MAX_MULT} : ${money(res.got)}.`, `Finish line! ×${Luge.MAX_MULT}: ${money(res.got)}.`)
-        : L(`Encaissé à ${fmtX(res.mult)} après ${String(res.secs).replace('.', ',')} s : ${money(res.got)}.`, `Cashed out at ${fmtX(res.mult)} after ${res.secs} s: ${money(res.got)}.`), res.got >= res.bet ? 'win' : 'push');
+        : L(`Encaissé à ${fmtX(res.mult)} après ${String(res.secs).replace('.', ',')} s${res.gifts ? ` et ${res.gifts} cadeau${res.gifts > 1 ? 'x' : ''}` : ''} : ${money(res.got)}.`, `Cashed out at ${fmtX(res.mult)} after ${res.secs} s${res.gifts ? ` and ${res.gifts} gift${res.gifts > 1 ? 's' : ''}` : ''}: ${money(res.got)}.`), res.got >= res.bet ? 'win' : 'push');
       if (res.mult >= 5) celebrate();
       this.flash(fmtX(res.mult));
     }
@@ -7313,7 +7386,7 @@ const Sled = {
   cash(quiet) { if (this.run && !this.run.done) this.finish(false, quiet); },
   crash() {
     const r = this.run, s = r.sim;
-    this.shake = 1;
+    this.shake = 0.6;
     const p = this.project(s.x * this.TRACK, 0.6, s.z, s);
     if (p) for (let i = 0; i < 60; i++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 260; this.burst.push({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: 1, r: 1.5 + Math.random() * 3.5 }); }
     this.flash(L('Sapin !', 'Tree!'));
@@ -7336,10 +7409,11 @@ const Sled = {
     const z = s.z - 9, sp = Luge.speed(s.tick) / 48;
     // la caméra suit la luge avec un léger retard, s'incline dans les virages et s'élargit avec la vitesse
     const tx = s.x * this.TRACK * 0.6 + this.bend(s.z);
-    if (this.camS !== s) { this.camS = s; this.camX = tx; this.camRoll = 0; }
-    this.camX += (tx - this.camX) * 0.18;
-    this.camRoll += ((s.h || 0) * 0.045 - this.camRoll) * 0.12;
-    return { x: this.camX, y: 3.6 + this.hill(s.z) + Math.sin(s.z * 0.9) * 0.04 * sp, z, sz: s.z, f: this.h * 1.15 * (1.06 - 0.16 * sp), sp };
+    const key = Object.getPrototypeOf(s) === Object.prototype ? s : Object.getPrototypeOf(s);
+    if (this.camS !== key) { this.camS = key; this.camX = tx; this.camRoll = 0; }
+    this.camX += (tx - this.camX) * 0.14;
+    this.camRoll += ((s.h || 0) * 0.022 - this.camRoll) * 0.06;
+    return { x: this.camX, y: 3.6 + this.hill(s.z), z, sz: s.z, f: this.h * 1.15 * (1.06 - 0.16 * sp), sp };
   },
   project(X, Y, Z, s, cam) {
     cam = cam || this.cam(s);
@@ -7351,15 +7425,19 @@ const Sled = {
   draw(now, dt) {
     const ctx = this.ctx, W = this.w, H = this.h; if (!W) { this.resize(); return; }
     const shown = this.after && now < this.after.until;
-    const s = this.run ? this.run.sim : shown ? this.after.sim : this.demo; if (!s) return;
+    const s0 = this.run ? this.run.sim : shown ? this.after.sim : this.demo; if (!s0) return;
+    // position lissée entre deux pas de simulation (60 par seconde) pour un mouvement fluide
+    const s = Object.create(s0), r = this.run;
+    if (r && !r.done && r.px != null) { const a = Math.min(1, r.acc / (1000 / Luge.HZ)); s.x = r.px + (s0.x - r.px) * a; s.z = r.pz + (s0.z - r.pz) * a; }
+    else if (!r && !shown && this.demoPx != null) { const a = Math.min(1, this.demoAcc || 0); s.x = this.demoPx + (s0.x - this.demoPx) * a; s.z = this.demoPz + (s0.z - this.demoPz) * a; }
     const cam = this.cam(s), live = !!this.run || shown, sp = cam.sp, T = this.TRACK;
     // traces des patins (mémoire de la position de la luge)
-    if (this.trailS !== s) { this.trailS = s; this.trail = []; this.nearSeen = s.near || 0; this.pops = []; }
+    if (this.trailS !== s0) { this.trailS = s0; this.trail = []; this.nearSeen = s0.near || 0; this.pops = []; }
     const lastT = this.trail[this.trail.length - 1];
     if (!lastT || s.z - lastT.z > 0.6) { this.trail.push({ x: s.x * T, z: s.z, h: s.h || 0 }); if (this.trail.length > 40) this.trail.shift(); }
     if ((s.near || 0) > this.nearSeen) { this.nearSeen = s.near; if (this.run) this.pops.push({ t: now, txt: L('Frôlé !', 'Close call!') }); }
     ctx.save();
-    if (this.shake > 0) { ctx.translate((Math.random() - 0.5) * 14 * this.shake, (Math.random() - 0.5) * 10 * this.shake); this.shake = Math.max(0, this.shake - dt * 2.5); }
+    if (this.shake > 0) { const a = this.shake * this.shake; ctx.translate(Math.sin(now * 0.07) * 6 * a, Math.cos(now * 0.09) * 4 * a); this.shake = Math.max(0, this.shake - dt * 3); }
     ctx.translate(W / 2, H * 0.6); ctx.rotate(-this.camRoll); ctx.translate(-W / 2, -H * 0.6);
     // ciel de nuit, aurore boréale et lune
     const hy = H * 0.34;
@@ -7429,6 +7507,7 @@ const Sled = {
     for (const row of s.rows) {
       if (row.z < s.z - 2 || row.z > zMax) continue;
       for (const t of row.trees) items.push({ z: t.z, x: t.x * T, h: t.h, kind: 'tree', ref: t, lit: this.deco(t.z * 7.3)[0] < 0.16 });
+      if (row.gift && !row.gift.taken && row.gift.z > s.z - 1) items.push({ z: row.gift.z, x: row.gift.x * T, kind: 'gift' });
       const rr = this.deco(row.z);
       items.push({ z: row.z + rr[0] * 3, x: -T - 3.2 - rr[1] * 9, h: 0.9 + rr[2] * 0.6, kind: 'tree' });
       items.push({ z: row.z + rr[3] * 3, x: T + 3.2 + rr[4] * 9, h: 0.9 + rr[5] * 0.6, kind: 'tree' });
@@ -7453,7 +7532,8 @@ const Sled = {
         const gl = ctx.createRadialGradient(p.x, p.y - p.k * 1.85, 0, p.x, p.y - p.k * 1.85, p.k * 1.4); gl.addColorStop(0, 'rgba(255,214,140,.55)'); gl.addColorStop(1, 'rgba(255,214,140,0)');
         ctx.fillStyle = gl; ctx.fillRect(p.x - p.k * 1.4, p.y - p.k * 3.3, p.k * 2.8, p.k * 2.8);
         ctx.fillStyle = '#FFE2A8'; ctx.beginPath(); ctx.arc(p.x, p.y - p.k * 1.85, Math.max(1.2, p.k * 0.14), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-      } else this.sledArt(ctx, p, s, now, dt);
+      } else if (it.kind === 'gift') this.giftArt(ctx, p, fog, now);
+      else this.sledArt(ctx, p, s, now, dt);
     }
     // gerbe de neige du choc
     this.burst = this.burst.filter(b => (b.life -= dt * 1.2) > 0);
@@ -7486,7 +7566,7 @@ const Sled = {
     for (const q of this.pops) {
       const a = (now - q.t) / 900; ctx.save(); ctx.globalAlpha = 1 - a; ctx.textAlign = 'center';
       ctx.font = `700 ${Math.round(Math.min(W * 0.04, 22))}px Archivo, sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,16,12,.6)';
-      ctx.strokeText(q.txt, W / 2, H * 0.52 - a * 40); ctx.fillStyle = '#9FF0C8'; ctx.fillText(q.txt, W / 2, H * 0.52 - a * 40); ctx.restore();
+      ctx.strokeText(q.txt, W / 2, H * 0.52 - a * 40); ctx.fillStyle = q.gold ? '#F4DDA0' : '#9FF0C8'; ctx.fillText(q.txt, W / 2, H * 0.52 - a * 40); ctx.restore();
     }
     // texte au centre (Partez !, Sapin !, gain)
     const age = (now - this.msgT) / 1000;
@@ -7503,6 +7583,20 @@ const Sled = {
       ctx.fillText(L('← → pour tourner · Espace pour lancer et encaisser', '← → to steer · Space to launch and cash out'), W / 2, H * 0.44 + Math.min(W * 0.06, 34));
       ctx.restore();
     }
+  },
+  giftArt(ctx, p, fog, now) { // paquet cadeau qui flotte en tournant, avec son ombre
+    const k = p.k, u = k * 0.42, bob = Math.sin(now * 0.005 + p.dz) * k * 0.12, x = p.x, y = p.y - k * 0.55 + bob;
+    if (u < 1.5) return;
+    ctx.globalAlpha = 1 - fog;
+    ctx.fillStyle = 'rgba(40,70,100,.25)'; ctx.beginPath(); ctx.ellipse(x, p.y, u * 0.9, u * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+    const gl = ctx.createRadialGradient(x, y, 0, x, y, u * 2.2); gl.addColorStop(0, 'rgba(255,215,120,.45)'); gl.addColorStop(1, 'rgba(255,215,120,0)');
+    ctx.fillStyle = gl; ctx.fillRect(x - u * 2.2, y - u * 2.2, u * 4.4, u * 4.4);
+    const sq = 0.75 + 0.25 * Math.abs(Math.cos(now * 0.003 + p.dz)); // rotation simulée
+    ctx.fillStyle = '#C8323C'; ctx.fillRect(x - u * sq, y - u, u * 2 * sq, u * 1.7);
+    ctx.fillStyle = '#E04848'; ctx.fillRect(x - u * sq * 1.08, y - u * 1.2, u * 2.16 * sq, u * 0.42);
+    ctx.fillStyle = '#F4DDA0'; ctx.fillRect(x - u * 0.13, y - u * 1.2, u * 0.26, u * 1.9); ctx.fillRect(x - u * sq * 1.08, y - u * 0.92, u * 2.16 * sq, u * 0.2);
+    ctx.beginPath(); ctx.ellipse(x - u * 0.28, y - u * 1.38, u * 0.3, u * 0.18, -0.5, 0, Math.PI * 2); ctx.ellipse(x + u * 0.28, y - u * 1.38, u * 0.3, u * 0.18, 0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
   },
   deco(z) { let h = Math.floor(z * 1000) >>> 0; const out = []; for (let i = 0; i < 8; i++) { h = Math.imul(h ^ (h >>> 13), 2246822519) + 0x9E3779B9 >>> 0; out.push((h >>> 8) / 16777216); } return out; },
   tree(ctx, p, h, fog, hit, lit, now) {
@@ -7572,7 +7666,7 @@ const Sled = {
 };
 
 /* ---------- Banque : coffre-fort à intérêts (tout est vérifié par le serveur) ---------- */
-const BANK = { rate: 0.01, lockMs: 24 * 3600 * 1000, maxDays: 7, min: 100, slots: 5 };
+const BANK = { rate: 0.035, lockMs: 24 * 3600 * 1000, maxDays: 7, min: 100, slots: 5 };
 const Bank = {
   busy: false,
   list() { return Array.isArray(S.bank) ? S.bank : []; },
@@ -7787,6 +7881,12 @@ const Casier = {
     $('#view-casier').addEventListener('click', e => {
       const b = e.target.closest('[data-wear]');
       if (b) { if (!user) return showAuth(); this.wear(b.dataset.wear); return; }
+      const th = e.target.closest('[data-cs-theme]');
+      if (th) { const t = THEMES.find(x => x.id === th.dataset.csTheme); if (t && (t.price === 0 || S.inventory['theme_' + t.id])) { S.theme = t.id; applyTheme(t.id); saveNow(); toast(L(`Thème ${t.name} appliqué.`, `${t.name} theme applied.`), 'info'); renderShop(); this.render(); } return; }
+      const gm = e.target.closest('[data-cs-gem]');
+      if (gm) { S.coinSkin = gm.dataset.csGem; Clicker.renderSkin(); scheduleSave(); toast(L('Gemme du clicker changée.', 'Clicker gem changed.'), 'info'); this.render(); return; }
+      const bo = e.target.closest('[data-cs-boost]');
+      if (bo) { Boost.use(Number(bo.dataset.csBoost)); setTimeout(() => this.render(), 800); return; }
       if (e.target.closest('[data-go-shop]')) go('boutique');
       if (e.target.closest('[data-go-pass]')) go('pass');
     });
@@ -7803,6 +7903,20 @@ const Casier = {
     (S.passTitles || []).forEach(t => add(t, 'season', t === 'ESPRIT DE NOËL' ? L('Calendrier de l’Avent', 'Advent calendar') : L(`Pass de la saison ${Season.num()}`, `Season ${Season.num()} pass`), L('Saison en cours', 'Current season')));
     SHOP_ALL().filter(i => S.inventory[i.id]).forEach(i => add(i.tag, i.seasonal ? 'season' : 'shop', i.name, i.seasonal ? L('Boutique de la saison', 'Season shop') : L('Boutique', 'Shop')));
     return out;
+  },
+  themes() { return THEMES.filter(t => t.price === 0 || S.inventory['theme_' + t.id]); },
+  gems() { const SK = { or: ['Diamant', '#DDF1FF'], argent: ['Saphir', '#3D7BDB'], onyx: ['Onyx', '#2A2A33'], emeraude: ['Émeraude', '#2FAE78'] }; return Object.keys(SK).filter(k => k === 'or' || S.inventory['coin_' + k]).map(k => ({ id: k, name: SK[k][0], color: SK[k][1] })); },
+  items() { // thèmes, gemmes et boosts en réserve
+    if (!user) return '';
+    const th = this.themes(), gm = this.gems(), bo = BOOSTS.filter(b => S.boostItems[b.mult] > 0), cur = S.theme || 'tapis';
+    const themeCard = t => { const v = { ...THEMES[0].vars, ...t.vars }; return `<div class="cs-item${t.id === cur ? ' on' : ''}"><span class="swatches">${[v['--bg'] || '#0D1C18', v['--panel'] || '#162D27', v['--brass'] || '#E6BE62'].map(c => `<i style="background:${c}"></i>`).join('')}</span><small>${esc(t.name)}</small><em>${t.pass ? L('Récompense du pass', 'Pass reward') : t.price ? L('Acheté en boutique', 'Bought in the shop') : L('Thème de base', 'Default theme')}</em>
+      ${t.id === cur ? `<span class="done-mark">${L('Utilisé', 'In use')}</span>` : `<button type="button" class="btn btn-ghost" data-cs-theme="${t.id}">${L('Utiliser', 'Use')}</button>`}</div>`; };
+    const gemCard = g => `<div class="cs-item${g.id === (S.coinSkin || 'or') ? ' on' : ''}"><span class="cs-gem" style="--g:${g.color}"></span><small>${esc(g.name)}</small><em>${L('Gemme du clicker', 'Clicker gem')}</em>
+      ${g.id === (S.coinSkin || 'or') ? `<span class="done-mark">${L('Utilisée', 'In use')}</span>` : `<button type="button" class="btn btn-ghost" data-cs-gem="${g.id}">${L('Utiliser', 'Use')}</button>`}</div>`;
+    const boostCard = b => `<div class="cs-item"><span class="cs-boost">×${b.mult}</span><small>${L(`Boost ×${b.mult}`, `×${b.mult} boost`)} <span class="muted">· ${S.boostItems[b.mult]}</span></small><em>${L('5 minutes, en réserve', '5 minutes, in reserve')}</em><button type="button" class="btn btn-go" data-cs-boost="${b.mult}">${L('Activer', 'Activate')}</button></div>`;
+    return `<div class="panel"><h3 class="panel-title">${L('Thèmes', 'Themes')}</h3><div class="cs-grid">${th.map(themeCard).join('')}</div></div>`
+      + `<div class="panel"><h3 class="panel-title">${L('Gemmes du clicker', 'Clicker gems')}</h3><div class="cs-grid">${gm.map(gemCard).join('')}</div></div>`
+      + (bo.length ? `<div class="panel"><h3 class="panel-title">${L('Boosts en réserve', 'Boosts in reserve')}</h3><div class="cs-grid">${bo.map(boostCard).join('')}</div></div>` : '');
   },
   locked() {
     const own = new Set(this.owned().map(t => t.tag)), out = [];
@@ -7821,7 +7935,8 @@ const Casier = {
     const own = this.owned(), cur = S.equippedBadge || '';
     const fa = Factions.data && Factions.data.mine;
     $('#casier-preview').innerHTML = `${fa ? ftag(fa.tag, fa.color) + ' ' : ''}${cur ? `<span class="tag sm">${esc(cur)}</span> ` : ''}<b>${esc(user || L('Vous', 'You'))}</b><span>${L('Bonsoir tout le monde !', 'Good evening everyone!')}</span>`;
-    $('#casier-count').textContent = L(`${own.length} titre${own.length > 1 ? 's' : ''} dans votre casier`, `${own.length} title${own.length > 1 ? 's' : ''} in your locker`);
+    const nItems = own.length + this.themes().length + this.gems().length + BOOSTS.reduce((t, b) => t + (S.boostItems[b.mult] || 0), 0);
+    $('#casier-count').textContent = L(`${nItems} objet${nItems > 1 ? 's' : ''} dans votre casier`, `${nItems} item${nItems > 1 ? 's' : ''} in your locker`);
     const card = t => `<div class="cs-item${t.tag === cur ? ' on' : ''} k-${t.kind}"><span class="tag">${esc(t.tag)}</span><small>${esc(t.name || '')}</small><em>${esc(t.desc)}</em>
       ${t.tag === cur ? `<button type="button" class="btn btn-ghost" data-wear="">${L('Retirer', 'Remove')}</button>` : `<button type="button" class="btn btn-brass" data-wear="${esc(t.tag)}">${L('Porter', 'Wear')}</button>`}</div>`;
     const group = (kind, title, note) => { const list = own.filter(t => t.kind === kind); return list.length ? `<div class="panel"><h3 class="panel-title">${title}</h3>${note ? `<p class="hint">${note}</p>` : ''}<div class="cs-grid">${list.map(card).join('')}</div></div>` : ''; };
@@ -7831,7 +7946,47 @@ const Casier = {
       + group('heritage', L('Titres d’Héritage', 'Legacy titles'), L('Gagnés en fin de saison : ils restent à vie.', 'Earned at the end of a season: they stay forever.'))
       + group('season', L('Titres de la saison', 'Season titles'), L('Pass, calendrier et boutique de la saison : ils disparaissent à la fin de la saison.', 'Pass, calendar and season shop: they disappear when the season ends.'))
       + group('shop', L('Titres achetés', 'Bought titles'), L('Achetés en boutique pendant cette saison.', 'Bought in the shop this season.'))
+      + this.items()
       + (lockedList.length ? `<div class="panel"><h3 class="panel-title">${L('À débloquer', 'To unlock')}</h3><div class="cs-grid locked">${lockedList.map(t => `<div class="cs-item locked"><span class="tag">${esc(t.tag)}</span><em>${esc(t.how)}</em>${t.go === 'shop' ? `<button type="button" class="btn btn-ghost" data-go-shop>${L('Boutique', 'Shop')}</button>` : t.go === 'pass' ? `<button type="button" class="btn btn-ghost" data-go-pass>${L('Pass', 'Pass')}</button>` : ''}</div>`).join('')}</div></div>` : '');
+  }
+};
+
+/* ---------- Décor de fond : montagnes, forêt, et selon la saison un village enneigé ou la ville du casino ---------- */
+const BgScene = {
+  init() {
+    const box = $('#bg-scene'); if (!box) return;
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const W = 1600, H = 360;
+    const ridge = (base, amp, step) => { let d = `M0 ${H}`; for (let x = 0; x <= W; x += step) d += ` L${x} ${(base - amp * (0.35 + 0.65 * rnd())).toFixed(1)}`; return d + ` L${W} ${H} Z`; };
+    const far = ridge(170, 120, 70), mid = ridge(250, 70, 46);
+    // forêt de sapins sur la colline du premier plan
+    let trees = '';
+    for (let x = -10; x < W + 20; x += 9 + rnd() * 14) { const h = 26 + rnd() * 34, y = 300 + Math.sin(x * 0.006) * 14 + rnd() * 8; trees += `M${x.toFixed(0)} ${y.toFixed(0)} l${(h * 0.32).toFixed(0)} ${0} l${(-h * 0.32).toFixed(0)} ${(-h).toFixed(0)} l${(-h * 0.32).toFixed(0)} ${h.toFixed(0)} Z `; }
+    // village enneigé (saison de Noël)
+    let village = '', wins = '', smoke = '';
+    [180, 300, 640, 760, 1120, 1290, 1420].forEach((x, i) => {
+      const w = 46 + (i % 3) * 14, h = 30 + (i % 2) * 10, y = 316 - h;
+      village += `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="bs-house"/><path d="M${x - 6} ${y} L${x + w / 2} ${y - 22} L${x + w + 6} ${y} Z" class="bs-roof"/><path d="M${x - 6} ${y} L${x + w / 2} ${y - 22} L${x + w + 6} ${y} L${x + w + 2} ${y + 4} L${x + w / 2} ${y - 16} L${x - 2} ${y + 4} Z" class="bs-snow"/>`;
+      village += `<rect x="${x + w - 14}" y="${y - 20}" width="7" height="14" class="bs-house"/>`;
+      for (let k = 0; k < 2; k++) wins += `<rect x="${x + 8 + k * (w - 26)}" y="${y + 9}" width="10" height="10" rx="1.5" class="bs-win" style="animation-delay:${(i * 0.7 + k * 1.3).toFixed(1)}s"/>`;
+      smoke += `<circle cx="${x + w - 10.5}" cy="${y - 24}" r="4" class="bs-smoke" style="animation-delay:${(i * 0.9).toFixed(1)}s"/><circle cx="${x + w - 10.5}" cy="${y - 24}" r="4" class="bs-smoke" style="animation-delay:${(i * 0.9 + 2).toFixed(1)}s"/>`;
+    });
+    // la ville du casino (design classique) : immeubles et fenêtres qui s'allument
+    let city = '', cwins = '';
+    for (let x = 40; x < W - 40; x += 70 + rnd() * 60) {
+      const w = 40 + rnd() * 50, h = 60 + rnd() * 120, y = 320 - h;
+      city += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="2" class="bs-bld"/>`;
+      for (let wy = y + 10; wy < 312; wy += 14) for (let wx = x + 7; wx < x + w - 8; wx += 12) if (rnd() < 0.35) cwins += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="5" height="7" class="bs-cwin" style="animation-delay:${(rnd() * 9).toFixed(1)}s"/>`;
+    }
+    box.innerHTML = `<div class="bs-aurora"></div><div class="bs-star"></div><div class="bs-sleigh"><svg viewBox="0 0 120 30"><path d="M4 22 Q10 28 30 26 L34 18 L14 18 Z M30 26 L40 26" class="bs-sl"/><path d="M50 18 l4 -6 l6 0 l2 -6 m-2 6 l4 6 l-3 6 M70 18 l4 -6 l6 0 l2 -6 m-2 6 l4 6 l-3 6 M90 18 l4 -6 l6 0 l2 -6 m-2 6 l4 6 l-3 6 M34 18 L96 12" class="bs-deer"/></svg></div>
+      <svg class="bs-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">
+        <path d="${far}" class="bs-far"/><path d="${far}" class="bs-far-snow"/>
+        <g class="bs-cityg">${city}${cwins}<rect x="${W / 2 - 70}" y="120" width="140" height="200" rx="3" class="bs-bld"/><text x="${W / 2}" y="112" text-anchor="middle" class="bs-neon">CARAT</text></g>
+        <path d="${mid}" class="bs-mid"/>
+        <g class="bs-villg">${village}${wins}${smoke}</g>
+        <path d="${trees}" class="bs-trees"/>
+        <rect x="0" y="318" width="${W}" height="${H - 318}" class="bs-ground"/>
+      </svg>`;
   }
 };
 
@@ -7903,16 +8058,16 @@ function renderLobby() {
 const CLICK_BASE = 0.1;
 const GROWTH = 1.18;
 const UPGRADES = [
-  { id: 'gants', kind: 'click', name: 'Gants de croupier', desc: '+0,025 $ par clic', value: 0.05, base: 60 },
-  { id: 'jetons', kind: 'click', name: 'Jetons gravés', desc: '+0,25 $ par clic', value: 0.5, base: 3000 },
-  { id: 'mallette', kind: 'click', name: 'Mallette de billets', desc: '+2,50 $ par clic', value: 5, base: 150000 },
-  { id: 'coffre', kind: 'click', name: 'Clé du coffre-fort', desc: '+25 $ par clic', value: 50, base: 7500000 },
-  { id: 'tirelire', kind: 'auto', name: 'Tirelire', desc: '+0,05 $ par seconde', value: 0.1, base: 150 },
-  { id: 'distrib', kind: 'auto', name: 'Distributeur de jetons', desc: '+0,50 $ par seconde', value: 1, base: 4000 },
-  { id: 'bandit', kind: 'auto', name: 'Bandit manchot', desc: '+4 $ par seconde', value: 8, base: 65000 },
-  { id: 'poker', kind: 'auto', name: 'Table de poker privée', desc: '+30 $ par seconde', value: 60, base: 1000000 },
-  { id: 'robot', kind: 'auto', name: 'Croupier robot', desc: '+200 $ par seconde', value: 400, base: 15000000 },
-  { id: 'yacht', kind: 'auto', name: 'Casino flottant', desc: '+1 500 $ par seconde', value: 3000, base: 225000000 }
+  { id: 'gants', kind: 'click', name: 'Gants de croupier', desc: '+0,005 $ par clic', value: 0.05, base: 60 },
+  { id: 'jetons', kind: 'click', name: 'Jetons gravés', desc: '+0,05 $ par clic', value: 0.5, base: 3000 },
+  { id: 'mallette', kind: 'click', name: 'Mallette de billets', desc: '+0,50 $ par clic', value: 5, base: 150000 },
+  { id: 'coffre', kind: 'click', name: 'Clé du coffre-fort', desc: '+5 $ par clic', value: 50, base: 7500000 },
+  { id: 'tirelire', kind: 'auto', name: 'Tirelire', desc: '+0,01 $ par seconde', value: 0.1, base: 150 },
+  { id: 'distrib', kind: 'auto', name: 'Distributeur de jetons', desc: '+0,10 $ par seconde', value: 1, base: 4000 },
+  { id: 'bandit', kind: 'auto', name: 'Bandit manchot', desc: '+0,80 $ par seconde', value: 8, base: 65000 },
+  { id: 'poker', kind: 'auto', name: 'Table de poker privée', desc: '+6 $ par seconde', value: 60, base: 1000000 },
+  { id: 'robot', kind: 'auto', name: 'Croupier robot', desc: '+40 $ par seconde', value: 400, base: 15000000 },
+  { id: 'yacht', kind: 'auto', name: 'Casino flottant', desc: '+300 $ par seconde', value: 3000, base: 225000000 }
 ];
 const BOOSTS = [
   { mult: 2, price: 5000 },
@@ -7945,10 +8100,12 @@ const malusOn = id => {
   if (!m) return false;
   return id === 'halve' ? m.games > 0 : m.until > Date.now();
 };
-const INCOME = 0.5; // rendement du clicker, identique au serveur (regles.js)
+const INCOME = 0.1; // rendement du clicker, identique au serveur (regles.js)
 const clickerFactor = () => INCOME * (malusOn('clicker') ? 0.5 : 1);
 const boostMult = () => (boostActive() && !malusOn('noboost') ? S.boost.mult : 1);
-const perSec = n => money(n) + '/s';
+/* Petits montants (gains du clicker) : jusqu'à 3 décimales au lieu de 2 */
+const fineMoney = n => { const v = +n || 0; if (Math.abs(v) >= 0.1 || v === 0) return money(v); const t = (Math.round(v * 1000) / 1000).toLocaleString(LOC, { minimumFractionDigits: 3, maximumFractionDigits: 3 }); return LANG === 'en' ? '$' + t : t + '\u00a0$'; };
+const perSec = n => fineMoney(n) + '/s';
 
 /* Met à jour une liste sans recréer les lignes inchangées (les clics sur les boutons ne se perdent pas) */
 function patchList(container, rows) {
@@ -7994,9 +8151,9 @@ const Clicker = {
     if (this.times.length >= 12) { warn.textContent = 'Trop rapide : 12 clics par seconde au maximum.'; return; }
     warn.textContent = '';
     this.times.push(now);
-    const gain = r2(clickValue() * boostMult() * clickerFactor() * (Season.rules().clickMult || 1));
+    const gain = clickValue() * boostMult() * clickerFactor() * (Season.rules().clickMult || 1);
     // affiché tout de suite ; les clics sont envoyés par paquets au serveur, qui les limite et les paie
-    S.totalClicks++; S.balance = r2(S.balance + gain);
+    S.totalClicks++; S.balance = Math.round((S.balance + gain) * 10000) / 10000;
     this.pending++; this.lastGain = gain;
     if (!this.flushTimer) this.flushTimer = setTimeout(() => this.flush(), 400);
     markDirty();
@@ -8013,7 +8170,7 @@ const Clicker = {
     }
     const area = $('#chip-area'), rect = area.getBoundingClientRect();
     const f = document.createElement('span');
-    f.className = 'floater'; f.textContent = '+' + money(gain);
+    f.className = 'floater'; f.textContent = '+' + fineMoney(gain);
     const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
     const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
     f.style.left = `${x - 24}px`; f.style.top = `${y - 26}px`;
@@ -8072,8 +8229,8 @@ const Clicker = {
   render() {
     const mult = boostMult(), f = clickerFactor();
     const cm = Season.rules().clickMult || 1;
-    $('#chip-value').textContent = '+' + money(r2(clickValue() * mult * f * cm));
-    $('#rate-click').textContent = money(r2(clickValue() * mult * f * cm));
+    $('#chip-value').textContent = '+' + fineMoney(clickValue() * mult * f * cm);
+    $('#rate-click').textContent = fineMoney(clickValue() * mult * f * cm);
     $('#rate-auto').textContent = perSec(autoRate() * mult * f);
     $('#clicks-count').textContent = S.totalClicks.toLocaleString(LOC);
     setHTML($('#clicker-boost'), malusOn('noboost') && boostActive()
@@ -9296,7 +9453,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); Casier.init(); applySeasonLayout(); Countdown.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Bank.init(); Factions.init(); Casier.init(); BgScene.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
