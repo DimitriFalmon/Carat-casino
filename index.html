@@ -1526,73 +1526,13 @@ html.lay-noel .garland::before{content:none!important}
 .ng-seg button[aria-pressed="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--panel-2))}
 .ng-seg button:disabled{cursor:default;opacity:.6}.ng-seg button[aria-pressed="true"]:disabled{opacity:1}
 .luge-table div.on{outline:1px solid var(--brass)}
-/* ---------- La Hotte ---------- */
-.hotte-stage{background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(154,38,50,.22),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(230,190,98,.12),transparent 60%),linear-gradient(180deg,#140F12,#0C0A0C)!important;border-color:rgba(230,190,98,.25)!important}
-.hotte-sack{position:relative;z-index:1;width:min(260px,62%);padding:0;border:0;background:none;cursor:default;transition:transform .3s var(--ease-out)}
-.hotte-stage.live .hotte-sack{cursor:pointer}
-.hotte-stage.live .hotte-sack:hover{transform:translateY(-3px) rotate(-1deg)}
-.hotte-sack svg{width:100%;display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
-.hotte-stage.pulling .hotte-sack{animation:sackShake .45s ease-in-out infinite}
-@keyframes sackShake{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
-.hs-peek{transition:transform .4s var(--ease-out)}.hotte-stage:not(.live) .hs-peek{transform:translateY(10px)}
-.hotte-pop{position:absolute;left:50%;top:42%;width:120px;margin-left:-60px;z-index:3;pointer-events:none;animation:giftOut 1.3s var(--ease-out) forwards}
-.hotte-pop svg{width:100%}
-.hotte-pop.gift .gift-lid{animation:lidOff 1.3s ease-out forwards;transform-box:fill-box;transform-origin:0 100%}
-.hotte-pop.coal{animation:coalOut 1.3s var(--ease-out) forwards}
-.coal-svg .ember path{animation:ember .5s ease-in-out infinite alternate}
-@keyframes ember{to{opacity:.3}}
-@keyframes giftOut{0%{transform:translateY(40px) scale(.4);opacity:0}25%{transform:translateY(-70px) scale(1.05);opacity:1}70%{transform:translateY(-80px) scale(1)}100%{transform:translateY(120px) scale(.35);opacity:0}}
-@keyframes lidOff{0%,25%{transform:none}55%,100%{transform:translate(-4px,-14px) rotate(-22deg)}}
-@keyframes coalOut{0%{transform:translateY(40px) scale(.4);opacity:0}25%{transform:translateY(-70px) scale(1.15);opacity:1}80%{transform:translateY(-74px) scale(1.1) rotate(8deg);opacity:1}100%{opacity:0}}
-.hotte-stage.burnt::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,90,40,.25),rgba(20,0,0,.55));animation:burnt 1.2s ease-out forwards}
-@keyframes burnt{from{opacity:1}to{opacity:0}}
-.hotte-tray{position:relative;z-index:1;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;width:100%;max-width:640px;padding:10px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(230,190,98,.18)}
-.ht-slot{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);display:grid;place-items:center;overflow:hidden}
-.ht-slot svg{width:92%;height:92%}
-.ht-slot.got{background:rgba(230,190,98,.08)}
-.ht-slot.got svg{animation:slotIn .4s var(--ease-out)}
-@keyframes slotIn{from{transform:scale(.4);opacity:0}}
-.ht-slot.ghost{opacity:.35;filter:saturate(.4)}
-.ht-slot.coal.ghost{opacity:.7;filter:none}
-.ht-slot.fatal{background:rgba(224,72,72,.25);box-shadow:inset 0 0 0 1px rgba(224,72,72,.7)}
-@media (max-width:720px){ .hotte-tray{grid-template-columns:repeat(8,minmax(0,1fr))} .ng-risk{min-width:0} }
-/* ---------- Le Lac gelé ---------- */
-.lac-stage{background:linear-gradient(180deg,#06101E 0%,#0B1A2E 22%,#0E2238 60%,#081422 100%)!important;border-color:rgba(160,200,230,.2)!important;padding-top:0}
-.lac-sky{position:absolute;left:0;right:0;top:0;height:80px;pointer-events:none}
-.lac-sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:40px}
-.lac-moon{position:absolute;right:12%;top:12px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFFBEA,#D9C99A);box-shadow:0 0 30px 8px rgba(255,240,200,.18)}
-.lac-scene{position:relative;z-index:1;width:100%;perspective:900px;perspective-origin:50% 0%;margin-top:56px}
-@media (max-width:720px){ .lac-scene{margin-top:40px} .lac-sky{height:60px} }
-.lac-board{display:flex;flex-direction:column;gap:7px;transform:rotateX(38deg);transform-origin:50% 100%;padding:0 8% 6px}
-.lac-board::before{content:"";position:absolute;inset:-20px -10%;z-index:-1;background:radial-gradient(ellipse 30% 60% at 70% 10%,rgba(255,240,200,.12),transparent 70%),repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 2px,transparent 2px 9px)}
-.lac-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center}
-.lac-x{font:600 11px/1 var(--display,sans-serif);white-space:nowrap;color:rgba(200,220,240,.45);text-align:right;font-variant-numeric:tabular-nums}
-.lac-row.active .lac-x{color:var(--brass)}.lac-row.passed .lac-x{color:var(--jade)}
-.lac-slabs{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px}
-.slab{position:relative;height:38px;border:0;padding:0;cursor:default;background:linear-gradient(160deg,rgba(220,238,250,.55),rgba(150,190,220,.28) 55%,rgba(110,150,190,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s var(--ease-out),filter .2s,background .3s}
-.slab::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 52%) no-repeat;background-size:200% 100%;background-position:150% 0;opacity:.6}
-.lac-row.active .slab{cursor:pointer;background:linear-gradient(160deg,rgba(235,246,255,.8),rgba(170,210,240,.45) 55%,rgba(120,170,215,.5));animation:slabGlow 2.4s ease-in-out infinite}
-.lac-row.active .slab:hover{transform:translateY(-3px);filter:brightness(1.15)}
-.lac-row.active .slab:hover::after{background-position:-50% 0;transition:background-position .7s ease}
-@keyframes slabGlow{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 18px rgba(170,220,255,.35)}}
-.lac-row:not(.active):not(.passed) .slab{opacity:.55}
-.slab.press{filter:brightness(1.3)}
-.slab.chosen{background:linear-gradient(160deg,rgba(200,250,230,.75),rgba(90,200,160,.4));opacity:1!important}
-.slab.bad{background:linear-gradient(160deg,rgba(40,60,80,.9),rgba(10,20,35,.95));opacity:.9!important}
-.slab.bad::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23DCEBFA' stroke-width='.8' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M52 18 L30 8 L18 10 M30 8 L26 2 M52 18 L74 6 L88 9 M74 6 L78 0 M52 18 L70 30 L84 36 M52 18 L36 32 L22 34 M36 32 L34 40 M52 18 L58 40 M52 18 L10 22'/%3E%3Ccircle cx='52' cy='18' r='2.2' fill='%23DCEBFA'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
-.slab.fatal{animation:shatter .6s ease-in forwards}
-@keyframes shatter{30%{transform:scale(1.05)}100%{transform:scale(.85) translateY(10px);opacity:.4;filter:brightness(.5)}}
-.lac-lantern{position:absolute;left:50%;top:50%;width:14px;height:18px;margin:-12px 0 0 -7px;border-radius:4px 4px 6px 6px;background:radial-gradient(circle at 50% 60%,#FFE7A8,#E6A43A);box-shadow:0 0 18px 6px rgba(255,200,110,.55);animation:lantern 1.6s ease-in-out infinite}
-.lac-lantern::before{content:"";position:absolute;left:3px;right:3px;top:-5px;height:5px;border:2px solid #2A2A30;border-bottom:0;border-radius:6px 6px 0 0}
-@keyframes lantern{50%{box-shadow:0 0 24px 9px rgba(255,200,110,.65)}}
-.lac-shore{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;width:84%;height:44px;border-radius:50% 50% 12px 12px / 30% 30% 12px 12px;background:linear-gradient(180deg,#E8EEF4,#C2CFDB);color:#2A3A4E;font-size:12px;font-weight:700;letter-spacing:.06em}
-.lac-shore .lac-lantern{position:relative;left:auto;top:auto;margin:0;display:none}
-.lac-shore.here .lac-lantern{display:block}
-.lac-stage.crack{animation:crackShake .5s ease-in-out}
-@keyframes crackShake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
-@media (max-width:720px){ .lac-board{padding:0 2% 6px} .lac-row{grid-template-columns:48px minmax(0,1fr)} .slab{height:32px} }
+/* ---------- La Cheminée / Le Lac gelé (canvas) ---------- */
+.chem-canvas-wrap{position:relative;z-index:1;width:100%;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(230,190,98,.16),0 20px 40px -20px rgba(0,0,0,.6);background:#060B18}
+.chem-canvas-wrap canvas{display:block;width:100%;touch-action:manipulation}
+#hotte-canvas{cursor:pointer}
+.ng-risk{min-width:0}
 /* ---------- Boules de neige ---------- */
-.neige-wrap{cursor:crosshair}
+.neige-wrap{cursor:crosshair}.neige-wrap.running canvas{cursor:none}
 #neige-canvas{display:block;width:100%}
 .neige-hud{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:8px;pointer-events:none}
 .nh-box{padding:6px 12px;border-radius:12px;background:rgba(8,14,26,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#FFF3D6}
@@ -1984,50 +1924,32 @@ html.lay-noel .garland::before{content:none!important}
       <div id="hall-list" class="stack"></div>
     </section>
 
-    <!-- ===== La Hotte du Père Noël ===== -->
+    <!-- ===== La Cheminée ===== -->
     <section class="view" id="view-hotte" aria-labelledby="h-hotte">
       <header class="view-head">
-        <h2 id="h-hotte">La Hotte</h2>
-        <p>Jeu de saison. La hotte contient quinze paquets, dont quelques morceaux de charbon. Chaque cadeau sorti fait grimper le multiplicateur ; un seul charbon, et la mise est perdue. Arrêtez-vous quand vous voulez.</p>
+        <h2 id="h-hotte">La Cheminée</h2>
+        <p>Jeu de saison. Le Père Noël descend le conduit d’une maison de dix étages. À chaque étage, il atterrit dans un âtre : s’il est éteint, le multiplicateur grimpe et vous choisissez d’encaisser ou de continuer ; s’il est allumé, la mise est perdue.</p>
       </header>
       <div class="game-grid">
-        <div class="panel ng-stage hotte-stage" id="hotte-stage">
+        <div class="panel ng-stage chem-stage" id="hotte-stage">
           <div class="ng-hud"><div><small>Multiplicateur</small><b id="hotte-mult" data-noi18n>1,00×</b><span id="hotte-next"></span></div>
             <div class="ng-risk"><span id="hotte-risk"></span><div class="bar"><i id="hotte-riskbar"></i></div></div></div>
-          <button type="button" class="hotte-sack" id="hotte-sack" aria-label="Tirer un paquet de la hotte">
-            <svg viewBox="0 0 240 220" aria-hidden="true"><defs>
-              <radialGradient id="hs-cloth" cx=".38" cy=".35" r=".8"><stop offset="0" stop-color="#9A2632"/><stop offset=".6" stop-color="#6E1621"/><stop offset="1" stop-color="#3E0A12"/></radialGradient>
-              <linearGradient id="hs-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E1EA"/></linearGradient>
-              <linearGradient id="hs-cord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6B1C"/><stop offset=".5" stop-color="#F4DDA0"/><stop offset="1" stop-color="#9A6B1C"/></linearGradient></defs>
-              <ellipse cx="120" cy="208" rx="86" ry="10" fill="#000" opacity=".35"/>
-              <path d="M44 92 C30 140 34 196 120 204 C206 196 210 140 196 92 Z" fill="url(#hs-cloth)"/>
-              <path d="M70 110 C66 150 74 182 92 196" stroke="#000" stroke-opacity=".18" stroke-width="6" fill="none"/>
-              <path d="M170 112 C176 150 170 180 150 196" stroke="#fff" stroke-opacity=".06" stroke-width="8" fill="none"/>
-              <path d="M52 70 C80 56 160 56 188 70 L196 92 C160 104 80 104 44 92 Z" fill="#5A1019"/>
-              <path d="M58 64 C90 46 150 46 182 64 C170 74 70 74 58 64 Z" fill="#1A0A0D"/>
-              <path d="M40 88 C80 104 160 104 200 88 L204 100 C160 116 80 116 36 100 Z" fill="url(#hs-fur)"/>
-              <path d="M66 100 C90 108 150 108 174 100" stroke="url(#hs-cord)" stroke-width="4" fill="none"/>
-              <path d="M150 104 C156 124 148 140 140 150 M156 104 C168 120 170 138 166 152" stroke="url(#hs-cord)" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="140" cy="152" r="5" fill="#E6BE62"/><circle cx="166" cy="154" r="5" fill="#E6BE62"/>
-              <g class="hs-peek"><rect x="96" y="48" width="30" height="22" rx="2" fill="#1F4A3A"/><rect x="108" y="48" width="6" height="22" fill="#D9B25A"/><rect x="128" y="44" width="26" height="26" rx="2" fill="#EFE8DA"/><rect x="139" y="44" width="5" height="26" fill="#A3202C"/></g>
-            </svg>
-          </button>
-          <div class="hotte-tray" id="hotte-tray" aria-label="Contenu de la hotte"></div>
+          <div class="chem-canvas-wrap"><canvas id="hotte-canvas" aria-label="La maison et le conduit de cheminée"></canvas></div>
           <p class="result-line center" id="hotte-msg"></p>
         </div>
         <div class="panel stack">
           <div class="field"><span>Mise</span><div data-bet="hotte" data-min="1" data-value="10.00"></div></div>
-          <div class="field"><span>Hotte</span>
-            <div class="ng-seg" id="hotte-modes" role="group" aria-label="Choix de la hotte">
-              <button type="button" data-coal="1"><b>Légère</b><small>1 charbon</small></button>
-              <button type="button" data-coal="3"><b>Garnie</b><small>3 charbons</small></button>
-              <button type="button" data-coal="6"><b>Noire</b><small>6 charbons</small></button>
+          <div class="field"><span>Maison</span>
+            <div class="ng-seg" id="hotte-modes" role="group" aria-label="Choix de la maison">
+              <button type="button" data-coal="1"><b>Chalet</b><small>1 feu</small></button>
+              <button type="button" data-coal="3"><b>Manoir</b><small>3 feux</small></button>
+              <button type="button" data-coal="5"><b>Château</b><small>5 feux</small></button>
             </div></div>
-          <button class="btn btn-brass btn-lg" id="hotte-go" type="button">Ouvrir la hotte</button>
-          <button class="btn btn-brass btn-lg" id="hotte-pull" type="button" hidden>Sortir un paquet</button>
+          <button class="btn btn-brass btn-lg" id="hotte-go" type="button">Monter sur le toit</button>
+          <button class="btn btn-brass btn-lg" id="hotte-pull" type="button" hidden>Descendre</button>
           <button class="btn btn-go btn-lg" id="hotte-cash" type="button" hidden>Encaisser</button>
-          <div><h3 class="panel-title">Multiplicateur selon les paquets sortis</h3><dl class="luge-table" id="hotte-table"></dl></div>
-          <p class="hint">Les quinze paquets sont tirés dès l’ouverture de la hotte : rien ne change pendant la partie. Taux de retour : 97 %.</p>
+          <div><h3 class="panel-title">Multiplicateur par étage</h3><dl class="luge-table" id="hotte-table"></dl></div>
+          <p class="hint">Les cheminées allumées sont tirées dès le départ : rien ne change pendant la descente. Toutes sont montrées à la fin. Taux de retour : 97 %.</p>
         </div>
       </div>
     </section>
@@ -2036,13 +1958,12 @@ html.lay-noel .garland::before{content:none!important}
     <section class="view" id="view-lac" aria-labelledby="h-lac">
       <header class="view-head">
         <h2 id="h-lac">Le Lac gelé</h2>
-        <p>Jeu de saison. Traversez le lac rangée après rangée : sur chaque rangée, une plaque de glace est fissurée. Chaque pas réussi fait grimper le multiplicateur ; revenez sur la rive quand vous voulez.</p>
+        <p>Jeu de saison. Guidez le manchot à travers le lac, rangée après rangée : sur chaque rangée, une partie des plaques de glace est fissurée. Chaque saut réussi fait grimper le multiplicateur ; revenez sur la rive quand vous voulez.</p>
       </header>
       <div class="game-grid">
         <div class="panel ng-stage lac-stage" id="lac-stage">
-          <div class="lac-sky" aria-hidden="true"><i class="lac-moon"></i><svg viewBox="0 0 600 60" preserveAspectRatio="none"><path d="M0 60 L0 36 L20 30 L34 38 L50 22 L64 34 L84 18 L100 32 L118 26 L136 36 L150 20 L170 34 L190 28 L210 40 L232 24 L250 34 L270 18 L290 30 L310 26 L330 38 L350 22 L370 34 L392 28 L410 40 L430 20 L450 32 L470 26 L490 36 L510 22 L530 34 L550 28 L570 38 L600 30 L600 60 Z" fill="#0C1626"/></svg></div>
-          <div class="lac-scene"><div class="lac-board" id="lac-board"></div></div>
-          <div class="lac-shore" id="lac-shore"><i class="lac-lantern"></i><span>Rive de départ</span></div>
+          <div class="ng-hud"><div><small>Multiplicateur</small><b id="lac-mult" data-noi18n>1,00×</b><span id="lac-next"></span></div></div>
+          <div class="chem-canvas-wrap"><canvas id="lac-canvas" aria-label="Le lac gelé"></canvas></div>
           <p class="result-line center" id="lac-msg"></p>
         </div>
         <div class="panel stack">
@@ -2057,7 +1978,7 @@ html.lay-noel .garland::before{content:none!important}
           <button class="btn btn-brass btn-lg" id="lac-go" type="button">S’avancer sur la glace</button>
           <button class="btn btn-go btn-lg" id="lac-cash" type="button" hidden>Encaisser</button>
           <div><h3 class="panel-title">Multiplicateur par rangée</h3><dl class="luge-table" id="lac-table"></dl></div>
-          <p class="hint">Les plaques fissurées sont tirées au départ. Elles sont toutes montrées à la fin de la traversée. Taux de retour : 97 %.</p>
+          <p class="hint">Cliquez sur une plaque (ou touches 1 à 4 sur ordinateur). Les plaques fissurées sont tirées au départ et toutes montrées à la fin. Taux de retour : 97 %.</p>
         </div>
       </div>
     </section>
@@ -2066,7 +1987,7 @@ html.lay-noel .garland::before{content:none!important}
     <section class="view" id="view-neige" aria-labelledby="h-neige">
       <header class="view-head">
         <h2 id="h-neige">Bataille de boules de neige</h2>
-        <p>Jeu de saison, d’adresse. Pendant 45 secondes, des adversaires surgissent derrière les murets : touchez-les avant qu’ils ne se cachent. Les silhouettes à l’écharpe dorée valent trois points. Trois bonshommes de neige touchés, et la mise est perdue.</p>
+        <p>Jeu de saison, d’adresse. Pendant 28 secondes, des adversaires surgissent derrière les murets : touchez-les avant qu’ils ne se cachent. Les silhouettes à l’écharpe dorée valent trois points. Trois bonshommes de neige touchés, et la mise est perdue.</p>
       </header>
       <div class="game-grid">
         <div class="panel luge-stage">
@@ -2088,7 +2009,7 @@ html.lay-noel .garland::before{content:none!important}
           <button class="btn btn-go btn-lg" id="neige-cash" type="button" hidden>Encaisser</button>
           <div class="luge-keys"><span>Clic ou doigt sur un muret, ou touches</span> <kbd>1</kbd>…<kbd>7</kbd> · <kbd>Espace</kbd> <span>pour encaisser</span></div>
           <div><h3 class="panel-title">Multiplicateur selon les points</h3><dl class="luge-table" id="neige-table"></dl></div>
-          <p class="hint">Silhouette : 1 point. Écharpe dorée : 3 points. Il faut 34 points pour récupérer sa mise ; le gain monte ensuite jusqu’à ×5. Vous pouvez encaisser à tout moment, et la partie s’encaisse seule au bout de 45 secondes.</p>
+          <p class="hint">Silhouette : 1 point. Écharpe dorée : 3 points. Il faut 23 points pour récupérer sa mise ; le gain monte ensuite jusqu’à ×5. Vous pouvez encaisser à tout moment, et la partie s’encaisse seule au bout de 28 secondes.</p>
         </div>
       </div>
     </section>
@@ -4687,13 +4608,16 @@ ${glint(60, 28, .7)}${glint(282, 24, .5)}${glint(186, 120, .4, '#fff')}`,
     <g transform="translate(120 90) rotate(15)"><rect x="-24" y="-12" width="42" height="9" rx="2" fill="#C8323C"/><path d="M-26-1h44q10 0 8-10" fill="none" stroke="#E9C46A" stroke-width="3"/><circle cx="-6" cy="-20" r="8" fill="#2B4A6B"/><path d="M-13-26h14l-5-12z" fill="#E04848"/><circle cx="-4" cy="-38" r="3" fill="#fff"/></g>
     <text x="300" y="38" text-anchor="end" font-family="Unbounded, Archivo, sans-serif" font-weight="600" font-size="26" fill="#E9C46A">3,42×</text></svg>`;
 
-  A.hotte = `<svg viewBox="0 0 320 150" aria-hidden="true"><defs><radialGradient id="a-ho-bg" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#3A1016"/><stop offset="1" stop-color="#0C0A0C"/></radialGradient><radialGradient id="a-ho-cl" cx=".38" cy=".35" r=".8"><stop offset="0" stop-color="#9A2632"/><stop offset="1" stop-color="#3E0A12"/></radialGradient></defs>
-    <rect width="320" height="150" fill="url(#a-ho-bg)"/><ellipse cx="160" cy="142" rx="90" ry="8" fill="#000" opacity=".5"/>
-    <path d="M108 70 C98 104 102 136 160 140 C218 136 222 104 212 70 Z" fill="url(#a-ho-cl)"/><path d="M104 66 C130 78 190 78 216 66 L219 76 C190 88 130 88 101 76 Z" fill="#EEF3F7"/>
-    <g transform="translate(128 26) rotate(-12)"><rect width="30" height="24" rx="2" fill="#1F4A3A"/><rect x="12" width="6" height="24" fill="#D9B25A"/><path d="M15 0c-5-8-12-6-11-2 1 3 7 3 11 2zM15 0c5-8 12-6 11-2-1 3-7 3-11 2z" fill="#D9B25A"/></g>
-    <g transform="translate(166 22) rotate(10)"><rect width="28" height="28" rx="2" fill="#EFE8DA"/><rect x="11" width="6" height="28" fill="#A3202C"/><path d="M14 0c-5-8-12-6-11-2 1 3 7 3 11 2zM14 0c5-8 12-6 11-2-1 3-7 3-11 2z" fill="#A3202C"/></g>
-    <g transform="translate(236 96)"><path d="M0 20 6 6 16 2 28 6 32 16 26 26 10 28Z" fill="#1A1A1E"/><path d="M12 14l3 2-2 3z" fill="#FF6A2A"/></g>
-    <g fill="#F4DDA0" opacity=".8"><circle cx="60" cy="30" r="1.4"/><circle cx="270" cy="40" r="1.2"/><circle cx="40" cy="100" r="1"/><circle cx="290" cy="20" r="1.5"/></g></svg>`;
+  A.hotte = `<svg viewBox="0 0 320 150" aria-hidden="true"><defs><linearGradient id="a-ch-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060B18"/><stop offset="1" stop-color="#1A2A46"/></linearGradient><radialGradient id="a-ch-fire" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FF8A3C"/><stop offset="1" stop-color="#FF8A3C" stop-opacity="0"/></radialGradient></defs>
+<rect width="320" height="150" fill="url(#a-ch-sky)"/><circle cx="272" cy="26" r="10" fill="#F4EBCF"/><g fill="#fff" opacity=".6"><circle cx="40" cy="20" r="1"/><circle cx="90" cy="34" r="1"/><circle cx="220" cy="14" r="1"/><circle cx="300" cy="60" r="1"/></g>
+<path d="M70 62 L160 22 L250 62 Z" fill="#3A2420"/><path d="M66 63 L160 19 L254 63 L248 66 L160 26 L72 66 Z" fill="#EEF3F7"/>
+<rect x="78" y="64" width="164" height="90" fill="#2A1C18"/>
+<g><rect x="84" y="70" width="64" height="38" fill="#3A2A24"/><rect x="172" y="70" width="64" height="38" fill="#22323A"/><rect x="84" y="112" width="64" height="38" fill="#2C3F48"/><rect x="172" y="112" width="64" height="38" fill="#48303C"/></g>
+<rect x="148" y="0" width="24" height="150" fill="#6E2E22"/><rect x="152" y="0" width="16" height="150" fill="#0E0A09"/><rect x="144" y="2" width="32" height="6" fill="#EEF3F7"/>
+<rect x="134" y="94" width="52" height="6" fill="#E2D6C2"/><rect x="138" y="100" width="44" height="8" fill="#0B0807"/>
+<rect x="134" y="136" width="52" height="6" fill="#E2D6C2"/><path d="M140 150 C146 128 152 136 160 118 C168 136 174 128 180 150 Z" fill="url(#a-ch-fire)"/>
+<g transform="translate(160 70)"><rect x="-7" y="-4" width="14" height="14" rx="3" fill="#C8323C"/><rect x="-8" y="-1" width="16" height="3" fill="#F4F1EA"/><circle cy="-9" r="5" fill="#F0C8A4"/><path d="M-5 -9 C-5 -2 5 -2 5 -9 Z" fill="#F7F5F0"/><path d="M-5 -12 C-2 -20 6 -18 7 -14 L5 -12 Z" fill="#C8323C"/><path d="M-7 -4 L-10 -18 M7 -4 L10 -18" stroke="#B42832" stroke-width="3" stroke-linecap="round"/></g>
+<g fill="#7FE0B0" font-family="Archivo,sans-serif" font-size="9" font-weight="700"><text x="92" y="82">×1,07</text><text x="92" y="124" fill="#F4DDA0">×1,49</text></g></svg>`;
   A.lac = `<svg viewBox="0 0 320 150" aria-hidden="true"><defs><linearGradient id="a-lc-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06101E"/><stop offset="1" stop-color="#0E2238"/></linearGradient><linearGradient id="a-lc-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F1FA" stop-opacity=".85"/><stop offset="1" stop-color="#7FA8CC" stop-opacity=".4"/></linearGradient></defs>
     <rect width="320" height="150" fill="url(#a-lc-bg)"/><circle cx="250" cy="22" r="9" fill="#F4EBCF"/><circle cx="250" cy="22" r="22" fill="#F4EBCF" opacity=".08"/>
     <path d="M0 44 20 36 36 42 54 30 70 40 92 28 112 38 136 32 160 42 184 30 206 40 228 34 250 42 272 30 296 40 320 34 320 50 0 50Z" fill="#0A1524"/>
@@ -4909,7 +4833,7 @@ const MAX_LEVEL = 50;
 const levelCost = L => { const k = L - 1; return 150 + 40 * k + 3 * k * k; }; // XP pour passer du niveau L au niveau L + 1
 const xpForLevel = L => { if (L <= 1) return 0; const n = L - 1; return 5 * (150 * n + 20 * n * (n - 1) + (n - 1) * n * (2 * n - 1) / 2); }; // ×5 : niveaux plus longs à monter
 // XP d'une partie selon le jeu : les jeux très courts (une bille, un lancer) rapportent moins qu'une vraie manche
-const XP_WEIGHT = { 'Hotte': 1, 'Lac gelé': 1, 'Boules de neige': 1.2, 'Descente': 1.2, 'Plinko': 0.3, 'Pile ou face': 0.5, 'Machine à sous': 0.6, 'Roue de la fortune': 0.7, 'Grattage': 0.8, 'Mines': 1, 'Hilo': 1, 'Duel': 1, 'Blackjack': 1.2, 'Aviateur': 1.5, 'Course': 1.5 };
+const XP_WEIGHT = { 'Cheminée': 1, 'Lac gelé': 1, 'Boules de neige': 1.2, 'Descente': 1.2, 'Plinko': 0.3, 'Pile ou face': 0.5, 'Machine à sous': 0.6, 'Roue de la fortune': 0.7, 'Grattage': 0.8, 'Mines': 1, 'Hilo': 1, 'Duel': 1, 'Blackjack': 1.2, 'Aviateur': 1.5, 'Course': 1.5 };
 const XP_DAILY_CAP = 4000;     // XP des parties par jour à taux plein, ensuite réduite
 const XP_OVER_CAP = 0.25;      // au-delà du plafond, l'XP des parties est divisée par 4
 const XP_DAILY_MAX = 6000;     // et elle s'arrête à 6 000 XP de parties par jour (les objectifs comptent toujours)
@@ -5744,25 +5668,27 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `La Hotte ⇒ The Sack
+const I18N_DICT = `La Cheminée ⇒ The Chimney
 Le Lac gelé ⇒ The Frozen Lake
 Bataille de boules de neige ⇒ Snowball fight
 Boules de neige ⇒ Snowballs
-Jeu de saison. La hotte contient quinze paquets, dont quelques morceaux de charbon. Chaque cadeau sorti fait grimper le multiplicateur ; un seul charbon, et la mise est perdue. Arrêtez-vous quand vous voulez. ⇒ Seasonal game. The sack holds fifteen parcels, including a few lumps of coal. Each gift you pull raises the multiplier; a single lump of coal and the bet is lost. Stop whenever you like.
-Jeu de saison. Traversez le lac rangée après rangée : sur chaque rangée, une plaque de glace est fissurée. Chaque pas réussi fait grimper le multiplicateur ; revenez sur la rive quand vous voulez. ⇒ Seasonal game. Cross the lake row by row: on each row, one slab of ice is cracked. Every safe step raises the multiplier; head back to shore whenever you like.
-Jeu de saison, d’adresse. Pendant 45 secondes, des adversaires surgissent derrière les murets : touchez-les avant qu’ils ne se cachent. Les silhouettes à l’écharpe dorée valent trois points. Trois bonshommes de neige touchés, et la mise est perdue. ⇒ Seasonal skill game. For 45 seconds, opponents pop up behind the snow walls: hit them before they hide. Figures with a gold scarf are worth three points. Hit three snowmen and the bet is lost.
+Jeu de saison, d’adresse. Pendant 28 secondes, des adversaires surgissent derrière les murets : touchez-les avant qu’ils ne se cachent. Les silhouettes à l’écharpe dorée valent trois points. Trois bonshommes de neige touchés, et la mise est perdue. ⇒ Seasonal skill game. For 28 seconds, opponents pop up behind the snow walls: hit them before they hide. Figures with a gold scarf are worth three points. Hit three snowmen and the bet is lost.
 Multiplicateur ⇒ Multiplier
-Hotte ⇒ Sack
-Légère ⇒ Light
-Garnie ⇒ Full
-Noire ⇒ Black
-1 charbon ⇒ 1 coal
-3 charbons ⇒ 3 coal
-6 charbons ⇒ 6 coal
-Ouvrir la hotte ⇒ Open the sack
-Sortir un paquet ⇒ Pull a parcel
-Multiplicateur selon les paquets sortis ⇒ Multiplier by parcels pulled
-Les quinze paquets sont tirés dès l’ouverture de la hotte : rien ne change pendant la partie. Taux de retour : 97 %. ⇒ All fifteen parcels are drawn when the sack opens: nothing changes during the game. Return to player: 97%.
+Jeu de saison. Le Père Noël descend le conduit d’une maison de dix étages. À chaque étage, il atterrit dans un âtre : s’il est éteint, le multiplicateur grimpe et vous choisissez d’encaisser ou de continuer ; s’il est allumé, la mise est perdue. ⇒ Seasonal game. Santa climbs down the flue of a ten-storey house. On each floor he lands in a fireplace: if it is out, the multiplier rises and you choose to cash out or carry on; if it is lit, the bet is lost.
+Jeu de saison. Guidez le manchot à travers le lac, rangée après rangée : sur chaque rangée, une partie des plaques de glace est fissurée. Chaque saut réussi fait grimper le multiplicateur ; revenez sur la rive quand vous voulez. ⇒ Seasonal game. Guide the penguin across the lake, row after row: on each row, some of the ice slabs are cracked. Every successful jump raises the multiplier; head back to the shore whenever you like.
+Maison ⇒ House
+Chalet ⇒ Chalet
+Manoir ⇒ Manor
+Château ⇒ Castle
+1 feu ⇒ 1 fire
+3 feux ⇒ 3 fires
+5 feux ⇒ 5 fires
+Monter sur le toit ⇒ Climb onto the roof
+Descendre ⇒ Go down
+Multiplicateur par étage ⇒ Multiplier per floor
+Les cheminées allumées sont tirées dès le départ : rien ne change pendant la descente. Toutes sont montrées à la fin. Taux de retour : 97 %. ⇒ Lit fireplaces are drawn at the start: nothing changes during the descent. All are shown at the end. Return to player: 97%.
+Cliquez sur une plaque (ou touches 1 à 4 sur ordinateur). Les plaques fissurées sont tirées au départ et toutes montrées à la fin. Taux de retour : 97 %. ⇒ Click a slab (or keys 1 to 4 on a computer). Cracked slabs are drawn at the start and all shown at the end. Return to player: 97%.
+Jeu de saison : le Père Noël descend la cheminée étage par étage. Encaissez avant de tomber sur un feu. ⇒ Seasonal game: Santa goes down the chimney floor by floor. Cash out before you land on a fire.
 Difficulté ⇒ Difficulty
 Facile ⇒ Easy
 Difficile ⇒ Hard
@@ -5773,15 +5699,13 @@ Extrême ⇒ Extreme
 2 sur 3 ⇒ 2 in 3
 S’avancer sur la glace ⇒ Step onto the ice
 Multiplicateur par rangée ⇒ Multiplier per row
-Rive de départ ⇒ Starting shore
-Les plaques fissurées sont tirées au départ. Elles sont toutes montrées à la fin de la traversée. Taux de retour : 97 %. ⇒ Cracked slabs are drawn at the start. They are all shown when the crossing ends. Return to player: 97%.
 Points ⇒ Points
 Vies ⇒ Lives
 Commencer la bataille ⇒ Start the fight
 Clic ou doigt sur un muret, ou touches ⇒ Click or tap a snow wall, or keys
 Multiplicateur selon les points ⇒ Multiplier by points
 Dernières parties ⇒ Recent games
-Silhouette : 1 point. Écharpe dorée : 3 points. Il faut 34 points pour récupérer sa mise ; le gain monte ensuite jusqu’à ×5. Vous pouvez encaisser à tout moment, et la partie s’encaisse seule au bout de 45 secondes. ⇒ Figure: 1 point. Gold scarf: 3 points. You need 34 points to get your bet back; winnings then climb up to ×5. You can cash out at any time, and the game cashes out on its own after 45 seconds.
+Silhouette : 1 point. Écharpe dorée : 3 points. Il faut 23 points pour récupérer sa mise ; le gain monte ensuite jusqu’à ×5. Vous pouvez encaisser à tout moment, et la partie s’encaisse seule au bout de 28 secondes. ⇒ Figure: 1 point. Gold scarf: 3 points. You need 23 points to get your bet back; winnings then climb up to ×5. You can cash out at any time, and the game cashes out on its own after 28 seconds.
 Touches du clavier ⇒ Keyboard keys
 Par défaut ⇒ Default
 Cliquez sur une touche pour la changer, puis appuyez sur la nouvelle. Échap annule, Retour arrière efface. ⇒ Click a key to change it, then press the new one. Esc cancels, Backspace clears.
@@ -7351,7 +7275,7 @@ const TopHour = {
 /* ---------- Grosses victoires (tous les joueurs) ---------- */
 const GAME_AT = {
   'Aviateur': 'à l’Aviateur', 'Machine à sous': 'à la machine à sous', 'Course': 'à la course de chevaux', 'Plinko': 'au Plinko',
-  'Mines': 'aux Mines', 'Blackjack': 'au blackjack', 'Hilo': 'au Hilo', 'Roue de la fortune': 'à la roue de la fortune', 'Pile ou face': 'à pile ou face', 'Grattage': 'au Grattage', 'Duel': 'en duel', 'Descente': 'à la Descente', 'Hotte': 'à la Hotte', 'Lac gelé': 'au Lac gelé', 'Boules de neige': 'à la bataille de boules de neige'
+  'Mines': 'aux Mines', 'Blackjack': 'au blackjack', 'Hilo': 'au Hilo', 'Roue de la fortune': 'à la roue de la fortune', 'Pile ou face': 'à pile ou face', 'Grattage': 'au Grattage', 'Duel': 'en duel', 'Descente': 'à la Descente', 'Cheminée': 'à la Cheminée', 'Lac gelé': 'au Lac gelé', 'Boules de neige': 'à la bataille de boules de neige'
 };
 const gameAt = g => GAME_AT[g] || `à ${g}`;
 const BigWins = {
@@ -8508,160 +8432,323 @@ const Caisse = {
 };
 
 /* =====================================================================
-   JEUX DE LA SAISON DE NOËL : la Hotte, le Lac gelé, les Boules de neige
+   JEUX DE LA SAISON DE NOËL : la Cheminée, le Lac gelé, les Boules de neige
    (tout est tiré et vérifié par le serveur ; ici, seulement l'affichage)
    ===================================================================== */
-const HOTTE_N = 15, HOTTE_COAL = [1, 3, 6], NOEL_HOUSE = 0.97;
-const LAC_ROWS = 8, LAC_MODES = { facile: [4, 1], normal: [3, 1], difficile: [2, 1], extreme: [3, 2] };
+/* ----------------------------- LA CHEMINÉE -----------------------------
+   Le Père Noël descend le conduit d'une maison de dix étages. À chaque étage,
+   on encaisse ou on continue ; si la cheminée de l'étage est allumée, c'est perdu.
+   (tout est tiré par le serveur au départ ; ici, seulement le décor et l'animation) */
+const HOTTE_N = 10, HOTTE_COAL = [1, 3, 5], NOEL_HOUSE = 0.97;
 const floorX = n => Math.floor(n * 100 + 1e-9) / 100;
-const hotteMult = (coal, k) => { let m = NOEL_HOUSE; for (let i = 0; i < k; i++) m *= (HOTTE_N - i) / (HOTTE_N - coal - i); return floorX(m); };
-const lacMult = (mode, k) => { const [c, b] = LAC_MODES[mode]; let m = NOEL_HOUSE; for (let i = 0; i < k; i++) m *= c / (c - b); return floorX(m); };
-
-/* Paquets cadeaux : six papiers, dessinés en SVG (papier kraft, velours, ivoire…) */
-const GIFT_WRAPS = [
-  { paper: '#B98A5E', dark: '#8C6440', ribbon: '#F2E6CF', pattern: 'twine' },   // kraft et ficelle
-  { paper: '#1F4A3A', dark: '#143326', ribbon: '#D9B25A', pattern: 'none' },    // velours vert, ruban or
-  { paper: '#EFE8DA', dark: '#D3C9B5', ribbon: '#A3202C', pattern: 'dots' },    // ivoire, ruban rouge
-  { paper: '#1D2B4A', dark: '#121C33', ribbon: '#C9D3DE', pattern: 'stars' },   // nuit, ruban argent
-  { paper: '#7A1F2B', dark: '#55131C', ribbon: '#E6BE62', pattern: 'stripes' }, // bordeaux rayé
-  { paper: '#2E2E33', dark: '#1C1C20', ribbon: '#E6BE62', pattern: 'none' }     // noir mat, or
-];
-function giftSVG(v, opened) {
-  const w = GIFT_WRAPS[((v % 6) + 6) % 6], id = 'gp' + v;
-  const pat = w.pattern === 'dots' ? `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" fill="${w.dark}"/></pattern>`
-    : w.pattern === 'stars' ? `<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M6 3l.9 2.1 2.2.2-1.7 1.4.5 2.2L6 7.7 4.1 8.9l.5-2.2L2.9 5.3l2.2-.2z" fill="${w.ribbon}" opacity=".45"/></pattern>`
-    : w.pattern === 'stripes' ? `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="${w.dark}"/></pattern>` : '';
-  const fillP = pat ? `url(#${id})` : w.paper;
-  return `<svg viewBox="0 0 64 64" class="gift-svg" aria-hidden="true"><defs>${pat}<linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
-    <ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#000" opacity=".35"/>
-    <rect x="12" y="26" width="40" height="30" rx="2" fill="${w.paper}"/><rect x="12" y="26" width="40" height="30" rx="2" fill="${fillP}"/>
-    <rect x="12" y="26" width="40" height="30" rx="2" fill="url(#${id}s)"/>
-    <rect x="29" y="26" width="6" height="30" fill="${w.ribbon}"/>
-    <g class="gift-lid" ${opened ? 'transform="translate(0 -9) rotate(-14 10 24)"' : ''}><rect x="9" y="19" width="46" height="9" rx="2" fill="${w.paper}"/><rect x="9" y="19" width="46" height="9" rx="2" fill="${fillP}"/><rect x="9" y="19" width="46" height="9" rx="2" fill="url(#${id}s)"/><rect x="29" y="19" width="6" height="9" fill="${w.ribbon}"/>
-    <path d="M32 19c-6-9-15-8-14-3 1 4 9 4 14 3zM32 19c6-9 15-8 14-3-1 4-9 4-14 3z" fill="${w.ribbon}"/><circle cx="32" cy="19" r="2.6" fill="${w.ribbon}"/>${w.pattern === 'twine' ? '<path d="M12 41h40" stroke="#F2E6CF" stroke-width="1.4"/>' : ''}</g></svg>`;
-}
-const COAL_SVG = `<svg viewBox="0 0 64 64" class="coal-svg" aria-hidden="true"><ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#000" opacity=".4"/>
-  <path d="M14 46 20 30 31 24 45 27 52 39 47 52 30 55 18 53Z" fill="#1A1A1E"/><path d="M20 30 31 24 34 36 22 42Z" fill="#2C2C33"/><path d="M34 36 45 27 52 39 40 45Z" fill="#232329"/><path d="M22 42 34 36 40 45 30 55 18 53Z" fill="#141417"/>
-  <g class="ember"><path d="M27 39l3 2-2 3z" fill="#FF6A2A"/><path d="M40 37l2 1-1 2z" fill="#FFB347"/><path d="M33 47l2 1-2 2z" fill="#FF4A1A"/></g></svg>`;
-
-/* ----------------------------- LA HOTTE ----------------------------- */
+const hotteMult = (fires, k) => { let m = NOEL_HOUSE; for (let i = 0; i < k; i++) m *= (HOTTE_N - i) / (HOTTE_N - fires - i); return floorX(m); };
 const Hotte = {
-  coal: 3, g: null, busy: false,
+  coal: 3, g: null, busy: false, cv: null, ctx: null, w: 0, h: 0, raf: 0,
+  santa: { y: -150, from: -150, to: -150, t0: 0, dur: 1, state: 'roof' }, cam: -260, soot: [], fx: [], last: null,
+  FH: 170, // hauteur d'un étage (unités du monde : la maison fait 600 de large)
   init() {
-    $('#hotte-modes').addEventListener('click', e => { const b = e.target.closest('[data-coal]'); if (!b || this.g) return; this.coal = Number(b.dataset.coal); this.render(); });
+    this.cv = $('#hotte-canvas'); this.ctx = this.cv.getContext('2d');
+    $('#hotte-modes').addEventListener('click', e => { const b = e.target.closest('[data-coal]'); if (!b || this.g) return; this.coal = Number(b.dataset.coal); this.last = null; this.render(); });
     $('#hotte-go').addEventListener('click', () => this.start());
     $('#hotte-pull').addEventListener('click', () => this.pull());
-    $('#hotte-sack').addEventListener('click', () => { if (this.g) this.pull(); });
     $('#hotte-cash').addEventListener('click', () => this.cash());
+    this.cv.addEventListener('click', () => { if (this.g && !this.busy) this.pull(); });
+    window.addEventListener('resize', () => { if (currentView === 'hotte') this.resize(); });
     this.render();
   },
+  resize() {
+    const r = this.cv.parentElement.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    this.w = Math.max(280, Math.round(r.width)); this.h = Math.round(Math.min(620, Math.max(380, this.w * 0.82)));
+    this.cv.width = this.w * dpr; this.cv.height = this.h * dpr; this.cv.style.height = this.h + 'px';
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  },
+  loop() {
+    if (this.raf) return;
+    let last = performance.now();
+    const f = now => { this.raf = 0; if (currentView !== 'hotte' || document.hidden) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; this.draw(now, dt); this.raf = requestAnimationFrame(f); };
+    this.raf = requestAnimationFrame(f);
+  },
+  moveSanta(to, dur, state) { const s = this.santa, now = performance.now(); s.from = this.santaY(now); s.to = to; s.t0 = now; s.dur = dur; s.state = state; },
+  santaY(now) { const s = this.santa, p = Math.min(1, (now - s.t0) / (s.dur * 1000)); const e = s.state === 'up' ? 1 - Math.pow(1 - p, 2) : p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; return s.from + (s.to - s.from) * e; },
+  floorY(k) { return k * this.FH + this.FH - 34; }, // le Père Noël posé dans l'âtre de l'étage k (0 = dernier étage)
   async start() {
     if (this.g || this.busy) return;
     const bet = readBet('hotte'); if (bet == null) return;
     this.busy = true;
     const res = await Srv.act('hotte_start', { amount: bet, coal: this.coal });
     this.busy = false; if (!res) return;
-    this.g = { bet: res.bet, coal: res.coal, k: 0, items: [] };
+    this.g = { bet: res.bet, coal: res.coal, k: 0, decor: [] }; this.last = null;
+    this.santa = { y: -150, from: -150, to: -150, t0: 0, dur: 1, state: 'roof' }; this.fx = [];
     lockBet('hotte', true);
-    setResult($('#hotte-msg'), L('La hotte est ouverte. Tirez un paquet, ou encaissez quand vous voulez.', 'The sack is open. Pull a parcel, or cash out whenever you like.'), '');
+    setResult($('#hotte-msg'), L('Le Père Noël est sur le toit. Descendez d’un étage, ou arrêtez-vous quand vous voulez.', 'Santa is on the roof. Go down one floor, or stop whenever you like.'), '');
     this.render();
   },
   async pull() {
     if (!this.g || this.busy) return;
     this.busy = true;
-    $('#hotte-stage').classList.add('pulling');
+    const k = this.g.k;
+    this.moveSanta(this.floorY(k) - 46, 0.5, 'down'); // il se glisse dans le conduit pendant que le serveur répond
     const res = await Srv.act('hotte_pull');
-    $('#hotte-stage').classList.remove('pulling');
-    this.busy = false;
-    if (!res) return;
-    if (res.coal) { this.reveal(res, false); return; }
-    this.g.items.push(res.gift); this.g.k = res.k || this.g.items.length;
-    this.pop(giftSVG(res.gift, true), 'gift');
-    if (res.cashed) { this.reveal(res, true); return; }
-    setResult($('#hotte-msg'), L(`Cadeau ! Gain actuel : ${money(r2(this.g.bet * res.m))}. Prochain paquet : ${fmtX(res.next)}, risque de charbon ${String(res.risk).replace('.', ',')} %.`, `A gift! Current win: ${money(r2(this.g.bet * res.m))}. Next parcel: ${fmtX(res.next)}, ${res.risk}% chance of coal.`), 'win');
-    this.render();
+    if (!res) { this.busy = false; this.moveSanta(k ? this.floorY(k - 1) : -150, 0.4, 'up'); return; }
+    await new Promise(r => setTimeout(r, 380));
+    if (res.coal) {
+      this.moveSanta(this.floorY(k) - 10, 0.35, 'down');
+      setTimeout(() => { this.fx.push({ kind: 'fire', floor: k, t0: performance.now() }); this.moveSanta(this.floorY(k) - 150, 0.6, 'up'); }, 330);
+      setTimeout(() => { this.busy = false; this.end(res, false); }, 1000);
+      return;
+    }
+    this.moveSanta(this.floorY(k), 0.45, 'land');
+    this.g.k = res.k || k + 1; this.g.decor.push(res.gift);
+    setTimeout(() => {
+      this.busy = false;
+      this.fx.push({ kind: 'gain', floor: k, t0: performance.now(), m: res.m || hotteMult(this.g ? this.g.coal : this.coal, k + 1) });
+      if (res.cashed) { this.end(res, true); return; }
+      setResult($('#hotte-msg'), L(`Étage ${k + 1} : la cheminée est éteinte. Gain actuel : ${money(r2(this.g.bet * res.m))}. Étage suivant : ${fmtX(res.next)}.`, `Floor ${k + 1}: the fireplace is out. Current win: ${money(r2(this.g.bet * res.m))}. Next floor: ${fmtX(res.next)}.`), 'win');
+      this.render();
+    }, 460);
   },
   async cash() {
     if (!this.g || this.busy || !this.g.k) return;
     this.busy = true;
     const res = await Srv.act('hotte_cash');
     this.busy = false; if (!res) return;
-    this.reveal(res, true);
+    this.end(res, true);
   },
-  pop(svg, kind) { // le paquet sort de la hotte
-    const el = document.createElement('div');
-    el.className = 'hotte-pop ' + kind; el.innerHTML = svg;
-    $('#hotte-stage').appendChild(el);
-    setTimeout(() => el.remove(), 1400);
-  },
-  reveal(res, won) {
-    const g = this.g; this.g = null;
-    lockBet('hotte', false);
-    this.last = { bag: res.bag, k: res.k, won, items: g.items };
-    if (won) {
-      setResult($('#hotte-msg'), L(`Encaissé à ${fmtX(res.m)} : ${money(res.got)}.`, `Cashed out at ${fmtX(res.m)}: ${money(res.got)}.`), 'win');
-      if (res.m >= 5) celebrate();
-    } else {
-      this.pop(COAL_SVG, 'coal');
-      $('#hotte-stage').classList.add('burnt'); setTimeout(() => $('#hotte-stage').classList.remove('burnt'), 1300);
-      setResult($('#hotte-msg'), L(`Du charbon ! Mise de ${money(res.bet)} perdue.`, `Coal! ${money(res.bet)} bet lost.`), 'lose');
-    }
+  end(res, won) {
+    const g = this.g; this.g = null; lockBet('hotte', false);
+    this.last = { bag: res.bag, k: res.k, won, coal: g ? g.coal : this.coal };
+    if (won) { setResult($('#hotte-msg'), L(`Le Père Noël s’arrête au ${ordFr(res.k)} étage : ${fmtX(res.m)}, soit ${money(res.got)}.`, `Santa stops at floor ${res.k}: ${fmtX(res.m)}, i.e. ${money(res.got)}.`), 'win'); if (res.m >= 5) celebrate(); }
+    else { setResult($('#hotte-msg'), L(`Cheminée allumée au ${ordFr(res.k + 1)} étage ! Mise de ${money(res.bet)} perdue.`, `Lit fireplace on floor ${res.k + 1}! ${money(res.bet)} bet lost.`), 'lose'); }
     this.render();
   },
   render() {
-    const g = this.g, coal = g ? g.coal : this.coal, k = g ? g.k : 0;
+    const g = this.g, coal = g ? g.coal : (this.last ? this.last.coal : this.coal), k = g ? g.k : 0;
     $$('#hotte-modes [data-coal]').forEach(b => { b.setAttribute('aria-pressed', String(Number(b.dataset.coal) === coal)); b.disabled = !!g; });
     $('#hotte-go').hidden = !!g; $('#hotte-pull').hidden = !g; $('#hotte-cash').hidden = !g;
     $('#hotte-cash').disabled = !g || !k;
     const m = g && k ? hotteMult(coal, k) : 0;
     $('#hotte-cash').textContent = g && k ? L(`Encaisser ${money(r2(g.bet * m))}`, `Cash out ${money(r2(g.bet * m))}`) : L('Encaisser', 'Cash out');
+    $('#hotte-pull').textContent = g ? L(`Descendre au ${ordFr(k + 1)} étage (${fmtX(hotteMult(coal, k + 1))})`, `Go down to floor ${k + 1} (${fmtX(hotteMult(coal, k + 1))})`) : '';
     $('#hotte-mult').textContent = fmtX(g ? (k ? m : 1) : 1);
-    $('#hotte-next').textContent = g ? L(`Prochain : ${fmtX(hotteMult(coal, k + 1))}`, `Next: ${fmtX(hotteMult(coal, k + 1))}`) : L(`${coal} charbon${coal > 1 ? 's' : ''} sur ${HOTTE_N}`, `${coal} coal in ${HOTTE_N}`);
+    $('#hotte-next').textContent = g ? L(`Étage ${k} sur ${HOTTE_N}`, `Floor ${k} of ${HOTTE_N}`) : L(`${coal} cheminée${coal > 1 ? 's' : ''} allumée${coal > 1 ? 's' : ''} sur ${HOTTE_N}`, `${coal} lit fireplace${coal > 1 ? 's' : ''} in ${HOTTE_N}`);
     const risk = g ? coal / (HOTTE_N - k) : coal / HOTTE_N;
-    $('#hotte-risk').textContent = L(`Risque de charbon : ${(risk * 100).toLocaleString(LOC, { maximumFractionDigits: 1 })} %`, `Chance of coal: ${(risk * 100).toLocaleString(LOC, { maximumFractionDigits: 1 })}%`);
+    $('#hotte-risk').textContent = L(`Risque à l’étage suivant : ${(risk * 100).toLocaleString(LOC, { maximumFractionDigits: 1 })} %`, `Risk on the next floor: ${(risk * 100).toLocaleString(LOC, { maximumFractionDigits: 1 })}%`);
     $('#hotte-riskbar').style.width = (risk * 100).toFixed(1) + '%';
-    // les 15 places de la hotte : ce qui est sorti, puis à la fin tout le contenu
-    const last = !g && this.last;
-    $('#hotte-tray').innerHTML = Array.from({ length: HOTTE_N }, (_, i) => {
-      if (g && i < g.items.length) return `<span class="ht-slot got">${giftSVG(g.items[i], true)}</span>`;
-      if (last) { const t = last.bag[i], drawn = i < last.k || (!last.won && i === last.k); return `<span class="ht-slot ${t === 'charbon' ? 'coal' : 'gift'}${drawn ? ' got' : ' ghost'}${!last.won && i === last.k ? ' fatal' : ''}">${t === 'charbon' ? COAL_SVG : giftSVG(i < last.items.length ? last.items[i] : i, true)}</span>`; }
-      return `<span class="ht-slot"></span>`;
-    }).join('');
-    $('#hotte-table').innerHTML = Array.from({ length: Math.min(HOTTE_N - coal, 9) }, (_, i) => i + 1).concat(HOTTE_N - coal > 9 ? [HOTTE_N - coal] : [])
-      .map(n => `<div class="${g && n === k ? 'on' : ''}"><dt>${n} ${L(n > 1 ? 'paquets' : 'paquet', n > 1 ? 'parcels' : 'parcel')}</dt><dd>${fmtX(hotteMult(coal, n))}</dd></div>`).join('');
-    $('#hotte-stage').classList.toggle('live', !!g);
+    $('#hotte-table').innerHTML = Array.from({ length: HOTTE_N - coal }, (_, i) => i + 1).map(n => `<div class="${g && n === k ? 'on' : ''}"><dt>${L('Étage', 'Floor')} ${n}</dt><dd>${fmtX(hotteMult(coal, n))}</dd></div>`).join('');
+    if (currentView === 'hotte') { if (!this.w) this.resize(); this.loop(); }
+  },
+  /* ----- Dessin : coupe d'une maison, conduit de cheminée, pièces éclairées ----- */
+  draw(now, dt) {
+    const ctx = this.ctx, W = this.w, H = this.h; if (!W) return;
+    const sc = W / 600, FH = this.FH, sy = this.santaY(now);
+    const target = Math.min(sy - H / sc * 0.42, HOTTE_N * FH + 40 - H / sc);
+    this.cam += (target - this.cam) * Math.min(1, dt * 4);
+    const Y = y => (y - this.cam) * sc, X = x => x * sc;
+    // ciel de nuit
+    let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060B18'); g.addColorStop(1, '#152642');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 40; i++) { const x = (i * 97.3) % W, y = Y(-420 + (i * 53) % 260); if (y < -5 || y > H) continue; ctx.globalAlpha = 0.3 + 0.3 * Math.sin(now * 0.002 + i); ctx.fillRect(x, y, 1.5, 1.5); }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#F4EBCF'; ctx.beginPath(); ctx.arc(X(520), Y(-330), 18 * sc, 0, Math.PI * 2); ctx.fill();
+    // toit enneigé et souche de cheminée
+    ctx.fillStyle = '#3A2420'; ctx.beginPath(); ctx.moveTo(X(10), Y(0)); ctx.lineTo(X(300), Y(-150)); ctx.lineTo(X(590), Y(0)); ctx.fill();
+    ctx.fillStyle = '#EEF3F7'; ctx.beginPath(); ctx.moveTo(X(4), Y(2)); ctx.lineTo(X(300), Y(-156)); ctx.lineTo(X(596), Y(2)); ctx.lineTo(X(580), Y(6)); ctx.lineTo(X(300), Y(-140)); ctx.lineTo(X(20), Y(6)); ctx.fill();
+    this.bricks(ctx, X(262), Y(-230), X(338) - X(262), Y(-110) - Y(-230), sc);
+    ctx.fillStyle = '#EEF3F7'; ctx.fillRect(X(256), Y(-238), X(344) - X(256), 10 * sc);
+    // étages
+    const last = !this.g && this.last;
+    for (let i = 0; i < HOTTE_N; i++) {
+      const top = i * FH, y0 = Y(top), y1 = Y(top + FH); if (y1 < 0 || y0 > H) continue;
+      const reached = this.g ? i < this.g.k : last && i < last.k;
+      this.room(ctx, i, X, Y, sc, now, reached);
+      // âtre et feu
+      const lit = last && last.bag[i] === 'feu', fatal = last && !last.won && i === last.k;
+      this.fireplace(ctx, i, X, Y, sc, now, lit || fatal, fatal);
+      // plancher
+      ctx.fillStyle = '#2A1A12'; ctx.fillRect(X(30), Y(top + FH - 8), X(570) - X(30), 10 * sc);
+      // étiquette de l'étage
+      const coal = this.g ? this.g.coal : last ? last.coal : this.coal, active = this.g && i === this.g.k;
+      ctx.font = `600 ${Math.round(11 * sc + 3)}px Archivo, sans-serif`; ctx.textAlign = 'right';
+      ctx.fillStyle = active ? '#F4DDA0' : reached ? '#7FE0B0' : 'rgba(230,230,240,.55)';
+      ctx.fillText(`${L('Étage', 'Floor')} ${i + 1} · ${fmtX(hotteMult(coal, i + 1))}`, X(560), Y(top + 22));
+    }
+    // murs extérieurs
+    ctx.fillStyle = '#20140F'; ctx.fillRect(X(20), Y(0), 12 * sc, Y(HOTTE_N * FH) - Y(0)); ctx.fillRect(X(568), Y(0), 12 * sc, Y(HOTTE_N * FH) - Y(0));
+    // le Père Noël
+    this.drawSanta(ctx, X(300), Y(sy), sc, now, this.santa.state);
+    // suie pendant la descente
+    if (this.santa.state === 'down' && now - this.santa.t0 < this.santa.dur * 1000) for (let i = 0; i < 2; i++) this.soot.push({ x: 300 + (Math.random() - 0.5) * 50, y: sy - 30, vx: (Math.random() - 0.5) * 30, vy: -20 - Math.random() * 30, life: 1 });
+    this.soot = this.soot.filter(p => (p.life -= dt * 1.4) > 0);
+    for (const p of this.soot) { p.x += p.vx * dt; p.y += p.vy * dt; ctx.fillStyle = `rgba(40,36,36,${p.life * 0.5})`; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), (4 + (1 - p.life) * 8) * sc, 0, Math.PI * 2); ctx.fill(); }
+    // effets : gain, flammes
+    this.fx = this.fx.filter(f => now - f.t0 < 1600);
+    for (const f of this.fx) {
+      const a = (now - f.t0) / 1600;
+      if (f.kind === 'gain') { ctx.save(); ctx.globalAlpha = 1 - a; ctx.textAlign = 'center'; ctx.font = `700 ${Math.round(26 * sc)}px Unbounded, Archivo, sans-serif`; ctx.fillStyle = '#F4DDA0'; ctx.fillText(fmtX(f.m), X(300), Y(this.floorY(f.floor) - 110 - a * 40)); ctx.restore(); }
+      if (f.kind === 'fire') { ctx.save(); ctx.globalAlpha = Math.max(0, 0.45 * (1 - a)); ctx.fillStyle = '#FF6A2A'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    }
+    // vignette
+    g = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  },
+  bricks(ctx, x, y, w, h, sc) {
+    ctx.fillStyle = '#6E2E22'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = 'rgba(30,12,8,.55)'; ctx.lineWidth = Math.max(1, sc);
+    const bh = 10 * sc, bw = 22 * sc;
+    for (let r = 0, yy = y; yy < y + h; r++, yy += bh) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); for (let xx = x + (r % 2 ? bw / 2 : 0); xx < x + w; xx += bw) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, Math.min(y + h, yy + bh)); ctx.stroke(); } }
+  },
+  room(ctx, i, X, Y, sc, now, lit) {
+    const FH = this.FH, top = i * FH;
+    const papers = [['#3B2A24', '#4A352C'], ['#22323A', '#2C3F48'], ['#3A2630', '#48303C'], ['#2A3326', '#343F2F'], ['#3A3324', '#47402D']];
+    const [p1, p2] = papers[i % papers.length];
+    for (const [a, b] of [[32, 262], [338, 568]]) {
+      const gr = ctx.createLinearGradient(0, Y(top), 0, Y(top + FH)); gr.addColorStop(0, p1); gr.addColorStop(1, p2);
+      ctx.fillStyle = gr; ctx.fillRect(X(a), Y(top), X(b) - X(a), Y(top + FH) - Y(top));
+      ctx.fillStyle = 'rgba(255,255,255,.035)'; for (let x = a + 8; x < b; x += 16) ctx.fillRect(X(x), Y(top), 2 * sc, Y(top + FH - 40) - Y(top)); // papier peint rayé
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(X(a), Y(top + FH - 40), X(b) - X(a), Y(top + FH) - Y(top + FH - 40)); // lambris
+    }
+    // fenêtre côté extérieur, avec la lune et la neige dehors
+    const wx = i % 2 ? 60 : 470;
+    ctx.fillStyle = '#0B1426'; ctx.fillRect(X(wx), Y(top + 30), 64 * sc, 70 * sc);
+    ctx.fillStyle = 'rgba(220,235,250,.5)'; for (let s2 = 0; s2 < 6; s2++) ctx.fillRect(X(wx + (s2 * 23 + i * 7) % 60), Y(top + 34 + ((now * 0.02 + s2 * 13) % 62)), 1.6 * sc, 1.6 * sc);
+    ctx.strokeStyle = '#5A3A24'; ctx.lineWidth = 4 * sc; ctx.strokeRect(X(wx), Y(top + 30), 64 * sc, 70 * sc);
+    ctx.beginPath(); ctx.moveTo(X(wx + 32), Y(top + 30)); ctx.lineTo(X(wx + 32), Y(top + 100)); ctx.moveTo(X(wx), Y(top + 65)); ctx.lineTo(X(wx + 64), Y(top + 65)); ctx.stroke();
+    // sapin décoré un étage sur deux, sinon une lampe et un fauteuil
+    const fx = i % 2 ? 470 : 80;
+    if (i % 2 === 0) {
+      ctx.fillStyle = '#163A26'; for (let t = 0; t < 3; t++) { ctx.beginPath(); ctx.moveTo(X(fx + 30), Y(top + FH - 120 + t * 22)); ctx.lineTo(X(fx + 58 - t * 2), Y(top + FH - 66 + t * 16)); ctx.lineTo(X(fx + 2 + t * 2), Y(top + FH - 66 + t * 16)); ctx.fill(); }
+      const cols = ['#FFD36B', '#FF6B6B', '#7FD3FF'];
+      for (let b = 0; b < 8; b++) { ctx.fillStyle = cols[b % 3]; ctx.globalAlpha = lit ? 0.6 + 0.4 * Math.sin(now * 0.005 + b) : 0.35; ctx.beginPath(); ctx.arc(X(fx + 14 + (b * 13) % 34), Y(top + FH - 100 + (b * 17) % 52), 2 * sc, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1; ctx.fillStyle = '#7A1F2B'; ctx.fillRect(X(fx + 6), Y(top + FH - 22), 14 * sc, 12 * sc); ctx.fillStyle = '#1F4A3A'; ctx.fillRect(X(fx + 36), Y(top + FH - 20), 12 * sc, 10 * sc);
+    } else {
+      ctx.fillStyle = '#2A1C18'; ctx.fillRect(X(fx - 20), Y(top + FH - 48), 46 * sc, 30 * sc); ctx.fillRect(X(fx - 24), Y(top + FH - 62), 10 * sc, 44 * sc);
+      ctx.fillStyle = '#1C1410'; ctx.fillRect(X(fx + 48), Y(top + FH - 92), 3 * sc, 76 * sc);
+      ctx.fillStyle = lit ? '#FFDFA0' : '#6A5A40'; ctx.beginPath(); ctx.moveTo(X(fx + 38), Y(top + FH - 92)); ctx.lineTo(X(fx + 61), Y(top + FH - 92)); ctx.lineTo(X(fx + 56), Y(top + FH - 108)); ctx.lineTo(X(fx + 43), Y(top + FH - 108)); ctx.fill();
+    }
+    // lumière chaude quand le Père Noël est passé par là
+    if (lit) { const gl = ctx.createRadialGradient(X(300), Y(top + FH - 40), 0, X(300), Y(top + FH - 40), 260 * sc); gl.addColorStop(0, 'rgba(255,190,110,.22)'); gl.addColorStop(1, 'rgba(255,190,110,0)'); ctx.fillStyle = gl; ctx.fillRect(X(32), Y(top), X(568) - X(32), Y(top + FH) - Y(top)); }
+    else { ctx.fillStyle = 'rgba(4,8,18,.35)'; ctx.fillRect(X(32), Y(top), X(568) - X(32), Y(top + FH) - Y(top)); }
+  },
+  fireplace(ctx, i, X, Y, sc, now, fire, fatal) {
+    const FH = this.FH, top = i * FH, b = top + FH - 8;
+    // conduit (briques) qui traverse l'étage
+    this.bricks(ctx, X(262), Y(top), X(338) - X(262), Y(b - 70) - Y(top), sc);
+    ctx.fillStyle = '#0E0A09'; ctx.fillRect(X(278), Y(top), X(322) - X(278), Y(b - 70) - Y(top));
+    // manteau de cheminée et âtre
+    ctx.fillStyle = '#E2D6C2'; ctx.fillRect(X(232), Y(b - 86), X(368) - X(232), 16 * sc); ctx.fillRect(X(238), Y(b - 72), 14 * sc, 72 * sc); ctx.fillRect(X(348), Y(b - 72), 14 * sc, 72 * sc);
+    ctx.fillStyle = '#0B0807'; ctx.fillRect(X(252), Y(b - 70), X(348) - X(252), 70 * sc);
+    // chaussettes accrochées
+    ['#A3202C', '#1F4A3A', '#EFE8DA'].forEach((c, n) => { const sx = 250 + n * 40; ctx.fillStyle = c; ctx.fillRect(X(sx), Y(b - 70), 10 * sc, 18 * sc); ctx.fillRect(X(sx), Y(b - 56), 16 * sc, 8 * sc); ctx.fillStyle = '#fff'; ctx.fillRect(X(sx - 1), Y(b - 72), 12 * sc, 5 * sc); });
+    // bûches
+    ctx.fillStyle = '#4A2E1A'; ctx.fillRect(X(270), Y(b - 14), 60 * sc, 8 * sc); ctx.fillRect(X(276), Y(b - 22), 48 * sc, 8 * sc);
+    if (fire) { // flammes qui vacillent
+      for (let f = 0; f < 7; f++) {
+        const fxp = 278 + f * 7.5, hgt = (34 + 18 * Math.sin(now * 0.012 + f * 1.7)) * (fatal ? 1.6 : 1), wgt = 9;
+        const gr = ctx.createLinearGradient(0, Y(b - 14), 0, Y(b - 14 - hgt)); gr.addColorStop(0, '#FFE08A'); gr.addColorStop(0.4, '#FF9A3C'); gr.addColorStop(1, 'rgba(220,50,20,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(X(fxp - wgt), Y(b - 14)); ctx.quadraticCurveTo(X(fxp - wgt), Y(b - 14 - hgt * 0.6), X(fxp + Math.sin(now * 0.01 + f) * 4), Y(b - 14 - hgt)); ctx.quadraticCurveTo(X(fxp + wgt), Y(b - 14 - hgt * 0.6), X(fxp + wgt), Y(b - 14)); ctx.fill();
+      }
+      const gl = ctx.createRadialGradient(X(300), Y(b - 30), 0, X(300), Y(b - 30), 140 * sc); gl.addColorStop(0, 'rgba(255,140,60,.35)'); gl.addColorStop(1, 'rgba(255,140,60,0)');
+      ctx.fillStyle = gl; ctx.fillRect(X(160), Y(b - 170), 280 * sc, 170 * sc);
+    }
+  },
+  drawSanta(ctx, x, y, sc, now, state) {
+    const u = 15 * sc, wob = state === 'down' ? Math.sin(now * 0.03) * 2 * sc : 0;
+    ctx.save(); ctx.translate(x + wob, y);
+    if (state === 'up') ctx.rotate(Math.sin(now * 0.04) * 0.12);
+    // hotte sur le dos
+    ctx.fillStyle = '#6B4A2E'; ctx.beginPath(); ctx.ellipse(u * 0.9, -u * 1.9, u * 0.8, u * 1.1, 0.3, 0, Math.PI * 2); ctx.fill();
+    // jambes et bottes
+    ctx.fillStyle = '#A3202C'; ctx.fillRect(-u * 0.55, -u * 0.9, u * 0.45, u * 0.8); ctx.fillRect(u * 0.1, -u * 0.9, u * 0.45, u * 0.8);
+    ctx.fillStyle = '#141414'; ctx.fillRect(-u * 0.62, -u * 0.18, u * 0.6, u * 0.3); ctx.fillRect(u * 0.05, -u * 0.18, u * 0.6, u * 0.3);
+    // manteau
+    const gr = ctx.createLinearGradient(-u, 0, u, 0); gr.addColorStop(0, '#8E1A24'); gr.addColorStop(0.5, '#C8323C'); gr.addColorStop(1, '#7A141D');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(-u * 0.85, -u * 0.8); ctx.quadraticCurveTo(-u * 1.0, -u * 2.4, -u * 0.2, -u * 2.7); ctx.lineTo(u * 0.2, -u * 2.7); ctx.quadraticCurveTo(u * 1.0, -u * 2.4, u * 0.85, -u * 0.8); ctx.fill();
+    ctx.fillStyle = '#F4F1EA'; ctx.fillRect(-u * 0.9, -u * 0.98, u * 1.8, u * 0.22); ctx.fillRect(-u * 0.1, -u * 2.6, u * 0.2, u * 1.7);
+    ctx.fillStyle = '#1A1A1A'; ctx.fillRect(-u * 0.85, -u * 1.55, u * 1.7, u * 0.22); ctx.fillStyle = '#D9B25A'; ctx.fillRect(-u * 0.16, -u * 1.57, u * 0.32, u * 0.26);
+    // bras levés, comme s'il se retenait au conduit
+    ctx.strokeStyle = '#B42832'; ctx.lineWidth = u * 0.38; ctx.lineCap = 'round';
+    const arm = state === 'down' ? -u * 3.6 : -u * 2.6;
+    ctx.beginPath(); ctx.moveTo(-u * 0.7, -u * 2.3); ctx.lineTo(-u * 1.05, arm); ctx.moveTo(u * 0.7, -u * 2.3); ctx.lineTo(u * 1.05, arm); ctx.stroke();
+    ctx.fillStyle = '#F4F1EA'; ctx.beginPath(); ctx.arc(-u * 1.05, arm, u * 0.22, 0, Math.PI * 2); ctx.arc(u * 1.05, arm, u * 0.22, 0, Math.PI * 2); ctx.fill();
+    // visage, barbe, bonnet
+    ctx.fillStyle = '#F0C8A4'; ctx.beginPath(); ctx.arc(0, -u * 3.1, u * 0.45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F7F5F0'; ctx.beginPath(); ctx.moveTo(-u * 0.5, -u * 3.05); ctx.quadraticCurveTo(-u * 0.55, -u * 2.3, 0, -u * 2.2); ctx.quadraticCurveTo(u * 0.55, -u * 2.3, u * 0.5, -u * 3.05); ctx.fill();
+    ctx.fillStyle = '#C8323C'; ctx.beginPath(); ctx.moveTo(-u * 0.5, -u * 3.35); ctx.quadraticCurveTo(0, -u * 4.3, u * 0.75, -u * 3.7); ctx.lineTo(u * 0.5, -u * 3.35); ctx.fill();
+    ctx.fillStyle = '#F7F5F0'; ctx.fillRect(-u * 0.55, -u * 3.45, u * 1.1, u * 0.2); ctx.beginPath(); ctx.arc(u * 0.78, -u * 3.68, u * 0.16, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 };
+const ordFr = n => LANG === 'fr' ? (n === 1 ? '1er' : `${n}e`) : String(n);
 
-/* ---------------------------- LE LAC GELÉ ---------------------------- */
+/* ---------------------------- LE LAC GELÉ ----------------------------
+   Un pingouin traverse un lac gelé, rangée après rangée. Vue en perspective,
+   plaques de glace irrégulières, sauts, fissures qui s'étendent, plongeon. */
+const LAC_ROWS = 8, LAC_MODES = { facile: [4, 1], normal: [3, 1], difficile: [2, 1], extreme: [3, 2] };
+const lacMult = (mode, k) => { const [c, b] = LAC_MODES[mode]; let m = 0.97; for (let i = 0; i < k; i++) m *= c / (c - b); return Math.floor(m * 100 + 1e-9) / 100; };
 const Lac = {
-  mode: 'normal', g: null, busy: false,
+  mode: 'normal', g: null, busy: false, cv: null, ctx: null, w: 0, h: 0, raf: 0, last: null,
+  pen: { x: 0, z: -3, fx: 0, fz: -3, tx: 0, tz: -3, t0: 0, dur: 0.6, state: 'idle', face: 1 },
+  camZ: -12, hover: null, fx: [], cracks: {}, ROW: 6, COL: 3.1,
   init() {
-    $('#lac-modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b || this.g) return; this.mode = b.dataset.mode; this.last = null; this.render(); });
+    this.cv = $('#lac-canvas'); this.ctx = this.cv.getContext('2d');
+    $('#lac-modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b || this.g) return; this.mode = b.dataset.mode; this.last = null; this.cracks = {}; this.render(); });
     $('#lac-go').addEventListener('click', () => this.start());
     $('#lac-cash').addEventListener('click', () => this.cash());
-    $('#lac-board').addEventListener('click', e => { const p = e.target.closest('[data-col]'); if (p && this.g && Number(p.dataset.row) === this.g.k) this.step(Number(p.dataset.col)); });
+    this.cv.addEventListener('pointermove', e => { const p = this.pick(e); this.hover = p; this.cv.style.cursor = p != null ? 'pointer' : 'default'; });
+    this.cv.addEventListener('pointerleave', () => { this.hover = null; });
+    this.cv.addEventListener('click', e => { const c = this.pick(e); if (c != null) this.step(c); });
+    document.addEventListener('keydown', e => { if (currentView !== 'lac' || !this.g || e.target.closest('input,textarea')) return; const n = Number(e.key); if (n >= 1 && n <= this.cols()) { e.preventDefault(); this.step(n - 1); } });
+    window.addEventListener('resize', () => { if (currentView === 'lac') this.resize(); });
     this.render();
   },
+  cols() { const m = this.g ? this.g.mode : this.last ? this.last.mode : this.mode; return LAC_MODES[m][0]; },
+  resize() {
+    const r = this.cv.parentElement.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    this.w = Math.max(280, Math.round(r.width)); this.h = Math.round(Math.min(560, Math.max(340, this.w * 0.66)));
+    this.cv.width = this.w * dpr; this.cv.height = this.h * dpr; this.cv.style.height = this.h + 'px';
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  },
+  loop() {
+    if (this.raf) return;
+    let last = performance.now();
+    const f = now => { this.raf = 0; if (currentView !== 'lac' || document.hidden) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; this.draw(now, dt); this.raf = requestAnimationFrame(f); };
+    this.raf = requestAnimationFrame(f);
+  },
+  colX(c, cols) { return (c - (cols - 1) / 2) * this.COL; },
+  rowZ(r) { return (r + 1) * this.ROW; },
+  hop(x, z, dur, state) { const p = this.pen, now = performance.now(); const cur = this.penPos(now); p.fx = cur.x; p.fz = cur.z; p.tx = x; p.tz = z; p.t0 = now; p.dur = dur; p.state = state; p.face = x >= cur.x ? 1 : -1; },
+  penPos(now) { const p = this.pen, k = Math.min(1, (now - p.t0) / (p.dur * 1000)), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; return { x: p.fx + (p.tx - p.fx) * e, z: p.fz + (p.tz - p.fz) * e, k, y: p.state === 'hop' ? Math.sin(k * Math.PI) * 1.4 : 0 }; },
   async start() {
     if (this.g || this.busy) return;
     const bet = readBet('lac'); if (bet == null) return;
     this.busy = true;
     const res = await Srv.act('lac_start', { amount: bet, mode: this.mode });
     this.busy = false; if (!res) return;
-    this.g = { bet: res.bet, mode: res.mode, k: 0, path: [] }; this.last = null;
+    this.g = { bet: res.bet, mode: res.mode, k: 0, path: [] }; this.last = null; this.cracks = {}; this.fx = [];
+    this.pen = { x: 0, z: -3, fx: 0, fz: -3, tx: 0, tz: -3, t0: 0, dur: 0.1, state: 'idle', face: 1 };
     lockBet('lac', true);
-    setResult($('#lac-msg'), L('Choisissez une plaque sur la première rangée.', 'Pick a slab on the first row.'), '');
+    setResult($('#lac-msg'), L('Cliquez sur une plaque de la première rangée.', 'Click a slab on the first row.'), '');
     this.render();
   },
   async step(col) {
-    if (this.busy) return;
+    if (!this.g || this.busy) return;
+    const cols = this.cols(); if (!(col >= 0 && col < cols)) return;
     this.busy = true;
-    const cell = $(`#lac-board [data-row="${this.g.k}"][data-col="${col}"]`); if (cell) cell.classList.add('press');
-    const res = await Srv.act('lac_step', { col });
-    this.busy = false; if (!res) return;
-    if (res.broke) { this.end(res, false, col); return; }
+    const r = this.g.k;
+    this.hop(this.colX(col, cols), this.rowZ(r), 0.55, 'hop');
+    const [res] = await Promise.all([Srv.act('lac_step', { col }), new Promise(ok => setTimeout(ok, 560))]);
+    this.busy = false;
+    if (!res) { this.hop(r ? this.colX(this.g.path[r - 1], cols) : 0, r ? this.rowZ(r - 1) : -3, 0.4, 'hop'); return; }
+    if (res.broke) {
+      this.cracks[`${r}:${col}`] = performance.now();
+      this.fx.push({ kind: 'splash', x: this.colX(col, cols), z: this.rowZ(r), t0: performance.now() + 650 });
+      this.pen.state = 'sink'; this.pen.t0 = performance.now(); this.pen.dur = 1.3;
+      setTimeout(() => this.end(res, false, col), 900);
+      return;
+    }
     this.g.path.push(col); this.g.k = res.k || this.g.path.length;
+    this.fx.push({ kind: 'safe', x: this.colX(col, cols), z: this.rowZ(r), t0: performance.now() });
     if (res.cashed) { this.end(res, true); return; }
     setResult($('#lac-msg'), L(`La glace tient. Gain actuel : ${money(r2(this.g.bet * res.m))}. Rangée suivante : ${fmtX(res.next)}.`, `The ice holds. Current win: ${money(r2(this.g.bet * res.m))}. Next row: ${fmtX(res.next)}.`), 'win');
     this.render();
@@ -8675,45 +8762,153 @@ const Lac = {
   },
   end(res, won, col) {
     const g = this.g; this.g = null; lockBet('lac', false);
-    this.last = { rows: res.rows, path: won ? g.path : g.path.concat([col]), won, mode: g.mode };
-    if (won) { setResult($('#lac-msg'), res.k === LAC_ROWS ? L(`Traversée complète ! ${fmtX(res.m)} : ${money(res.got)}.`, `Crossing complete! ${fmtX(res.m)}: ${money(res.got)}.`) : L(`Retour sur la rive à ${fmtX(res.m)} : ${money(res.got)}.`, `Back on the shore at ${fmtX(res.m)}: ${money(res.got)}.`), 'win'); if (res.m >= 5) celebrate(); }
-    else { setResult($('#lac-msg'), L(`La glace cède ! Mise de ${money(res.bet)} perdue.`, `The ice gives way! ${money(res.bet)} bet lost.`), 'lose'); $('#lac-stage').classList.add('crack'); setTimeout(() => $('#lac-stage').classList.remove('crack'), 900); }
+    this.last = { rows: res.rows, path: won ? g.path : g.path.concat([col]), won, mode: g.mode, k: res.k };
+    const t = performance.now(); res.rows.forEach((bad, r) => bad.forEach(c => { if (!this.cracks[`${r}:${c}`]) this.cracks[`${r}:${c}`] = t + 300 + r * 90; }));
+    if (won) {
+      if (res.k < LAC_ROWS) this.hop(0, -3, 1.2, 'slide'); // retour sur la rive en glissant sur le ventre
+      setResult($('#lac-msg'), res.k === LAC_ROWS ? L(`Traversée complète ! ${fmtX(res.m)} : ${money(res.got)}.`, `Crossing complete! ${fmtX(res.m)}: ${money(res.got)}.`) : L(`Retour sur la rive à ${fmtX(res.m)} : ${money(res.got)}.`, `Back on the shore at ${fmtX(res.m)}: ${money(res.got)}.`), 'win');
+      if (res.m >= 5) celebrate();
+    } else setResult($('#lac-msg'), L(`La glace cède ! Mise de ${money(res.bet)} perdue.`, `The ice gives way! ${money(res.bet)} bet lost.`), 'lose');
     this.render();
   },
-  shape(r, c) { // contour irrégulier d'une plaque de glace, toujours le même pour une case
-    let h = (r * 73 + c * 151 + 17) >>> 0; const n = () => { h = (Math.imul(h ^ (h >>> 13), 2246822519) + 0x9E3779B9) >>> 0; return 3 + (h >>> 8) % 9; };
-    return `polygon(${n()}% ${n()}%, ${50 + n() - 6}% ${n() - 2}%, ${100 - n()}% ${n()}%, ${100 - n() + 2}% ${50 + n() - 6}%, ${100 - n()}% ${100 - n()}%, ${50 + n() - 6}% ${100 - n() + 2}%, ${n()}% ${100 - n()}%, ${n() - 2}% ${50 + n() - 6}%)`;
-  },
   render() {
-    const g = this.g, mode = g ? g.mode : (this.last ? this.last.mode : this.mode), [cols] = LAC_MODES[mode], last = !g && this.last;
+    const g = this.g, mode = g ? g.mode : (this.last ? this.last.mode : this.mode);
     $$('#lac-modes [data-mode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); b.disabled = !!g; });
     $('#lac-go').hidden = !!g; $('#lac-cash').hidden = !g;
     const k = g ? g.k : 0, m = g && k ? lacMult(mode, k) : 0;
     $('#lac-cash').disabled = !g || !k;
     $('#lac-cash').textContent = g && k ? L(`Revenir sur la rive avec ${money(r2(g.bet * m))}`, `Head back with ${money(r2(g.bet * m))}`) : L('Encaisser', 'Cash out');
-    let html = '';
-    for (let r = LAC_ROWS - 1; r >= 0; r--) {
-      const active = g && r === k, passed = g ? r < k : last && r < last.path.length;
-      html += `<div class="lac-row${active ? ' active' : ''}${passed ? ' passed' : ''}"><span class="lac-x" data-noi18n>${fmtX(lacMult(mode, r + 1))}</span><div class="lac-slabs" style="--cols:${cols}">`;
-      for (let c = 0; c < cols; c++) {
-        const chosen = g ? g.path[r] === c : last && last.path[r] === c;
-        const bad = last && last.rows[r] && last.rows[r].includes(c), fatal = last && !last.won && r === last.path.length - 1 && chosen;
-        html += `<button type="button" class="slab${chosen ? ' chosen' : ''}${bad ? ' bad' : ''}${fatal ? ' fatal' : ''}" data-row="${r}" data-col="${c}" ${active ? '' : 'tabindex="-1"'} aria-label="${L(`Rangée ${r + 1}, plaque ${c + 1}`, `Row ${r + 1}, slab ${c + 1}`)}" style="clip-path:${this.shape(r, c)}">${chosen && !fatal ? '<i class="lac-lantern"></i>' : ''}</button>`;
-      }
-      html += '</div></div>';
-    }
-    $('#lac-board').innerHTML = html;
-    $('#lac-shore').classList.toggle('here', !!g && k === 0);
+    $('#lac-mult').textContent = fmtX(g && k ? m : 1);
+    $('#lac-next').textContent = g ? (k < LAC_ROWS ? L(`Rangée ${k + 1} : ${fmtX(lacMult(mode, k + 1))}`, `Row ${k + 1}: ${fmtX(lacMult(mode, k + 1))}`) : '') : L(`${LAC_MODES[mode][1]} plaque${LAC_MODES[mode][1] > 1 ? 's' : ''} fissurée${LAC_MODES[mode][1] > 1 ? 's' : ''} sur ${LAC_MODES[mode][0]} par rangée`, `${LAC_MODES[mode][1]} cracked slab${LAC_MODES[mode][1] > 1 ? 's' : ''} in ${LAC_MODES[mode][0]} per row`);
     $('#lac-table').innerHTML = Array.from({ length: LAC_ROWS }, (_, i) => `<div class="${g && i + 1 === k ? 'on' : ''}"><dt>${L('Rangée', 'Row')} ${i + 1}</dt><dd>${fmtX(lacMult(mode, i + 1))}</dd></div>`).join('');
-    $('#lac-stage').classList.toggle('live', !!g);
+    if (currentView === 'lac') { if (!this.w) this.resize(); this.loop(); }
+  },
+  /* ----- Perspective ----- */
+  proj(x, y, z) { const dz = z - this.camZ; if (dz < 0.5) return null; const f = this.h * 1.1, hy = this.h * 0.3; return { x: this.w / 2 + x * f / dz, y: hy + (5.2 - y) * f / dz, k: f / dz }; },
+  slabPts(r, c, cols) { // contour irrégulier, toujours le même pour une plaque
+    let h = (r * 73 + c * 151 + cols * 17 + 5) >>> 0; const n = () => { h = (Math.imul(h ^ (h >>> 13), 2246822519) + 0x9E3779B9) >>> 0; return ((h >>> 8) % 1000) / 1000; };
+    const cx = this.colX(c, cols), cz = this.rowZ(r), rx = this.COL * 0.42, rz = 1.9, pts = [];
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, j = 0.82 + n() * 0.24; pts.push([cx + Math.cos(a) * rx * j, cz + Math.sin(a) * rz * j]); }
+    return pts;
+  },
+  pick(e) {
+    if (!this.g || this.busy) return null;
+    const rc = this.cv.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top, r = this.g.k, cols = this.cols();
+    for (let c = 0; c < cols; c++) {
+      const pts = this.slabPts(r, c, cols).map(([x, z]) => this.proj(x, 0, z)); if (pts.some(p => !p)) continue;
+      let inside = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if ((a.y > py) !== (b.y > py) && px < (b.x - a.x) * (py - a.y) / (b.y - a.y) + a.x) inside = !inside; }
+      if (inside) return c;
+    }
+    return null;
+  },
+  draw(now, dt) {
+    const ctx = this.ctx, W = this.w, H = this.h; if (!W) return;
+    const pos = this.penPos(now), cols = this.cols(), mode = this.g ? this.g.mode : this.last ? this.last.mode : this.mode;
+    this.camZ += ((pos.z - 11) - this.camZ) * Math.min(1, dt * 3);
+    // ciel, aurore discrète, rive d'en face
+    let g = ctx.createLinearGradient(0, 0, 0, H * 0.32); g.addColorStop(0, '#040A16'); g.addColorStop(1, '#122440');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.32 + 2);
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.strokeStyle = '#6BE3B0'; ctx.lineWidth = H * 0.05; ctx.filter = 'blur(12px)';
+    ctx.beginPath(); for (let x = 0; x <= W; x += 20) { const y = H * 0.12 + Math.sin(x * 0.01 + now * 0.0003) * H * 0.03; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#F4EBCF'; ctx.beginPath(); ctx.arc(W * 0.78, H * 0.1, Math.max(8, W * 0.022), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0A1424';
+    ctx.beginPath(); ctx.moveTo(0, H * 0.3); for (let x = 0; x <= W; x += 14) { const hh = H * (0.03 + 0.03 * Math.abs(Math.sin(x * 0.05)) + ((x * 7) % 5) / 300); ctx.lineTo(x, H * 0.3 - hh); ctx.lineTo(x + 7, H * 0.3); } ctx.lineTo(W, H * 0.3); ctx.fill();
+    // eau sombre et reflet de lune
+    g = ctx.createLinearGradient(0, H * 0.3, 0, H); g.addColorStop(0, '#0B1A2C'); g.addColorStop(1, '#06101C');
+    ctx.fillStyle = g; ctx.fillRect(0, H * 0.3, W, H * 0.7);
+    for (let i = 0; i < 14; i++) { const y = H * (0.34 + i * 0.045), w = W * (0.015 + i * 0.004); ctx.fillStyle = `rgba(244,235,207,${0.05 - i * 0.003})`; ctx.fillRect(W * 0.78 - w / 2 + Math.sin(now * 0.002 + i) * 4, y, w, 1.5); }
+    // rive de départ (neige)
+    const s1 = this.proj(-30, 0, -1.5), s2 = this.proj(30, 0, -1.5), s3 = this.proj(30, 0, -12), s4 = this.proj(-30, 0, -12);
+    if (s1 && s2) { ctx.fillStyle = '#DCE6EF'; ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.lineTo(W + 50, H + 50); ctx.lineTo(-50, H + 50); ctx.fill(); }
+    // rive d'arrivée avec une cabane éclairée
+    const fz = this.rowZ(LAC_ROWS) + 4, f1 = this.proj(-30, 0, fz), f2 = this.proj(30, 0, fz);
+    if (f1 && f2 && f1.y > H * 0.3) { const sg = ctx.createLinearGradient(0, H * 0.3, 0, f1.y); sg.addColorStop(0, '#3A4C66'); sg.addColorStop(1, '#8094AE'); ctx.fillStyle = sg; ctx.fillRect(0, H * 0.3, W, f1.y - H * 0.3 + 1); const cb = this.proj(0, 0, fz + 3); if (cb) { ctx.fillStyle = '#2A1C16'; ctx.fillRect(cb.x - cb.k * 1.6, cb.y - cb.k * 2, cb.k * 3.2, cb.k * 2); ctx.fillStyle = '#FFC86B'; ctx.fillRect(cb.x - cb.k * 0.5, cb.y - cb.k * 1.4, cb.k * 0.8, cb.k * 0.6); } }
+    // plaques, de la plus lointaine à la plus proche
+    const last = !this.g && this.last;
+    for (let r = LAC_ROWS - 1; r >= 0; r--) {
+      const active = this.g && r === this.g.k, passed = this.g ? r < this.g.k : last && r < last.path.length;
+      for (let c = 0; c < cols; c++) {
+        const pts = this.slabPts(r, c, cols).map(([x, z]) => this.proj(x, 0, z)); if (pts.some(p => !p)) continue;
+        const key = `${r}:${c}`, crackT = this.cracks[key], chosen = this.g ? this.g.path[r] === c : last && last.path[r] === c;
+        const broken = crackT && now > crackT && last && !last.won && r === last.path.length - 1 && chosen;
+        const sink = broken ? Math.min(1, (now - crackT - 400) / 900) : 0;
+        const fog = Math.min(1, Math.max(0, (this.rowZ(r) - this.camZ - 18) / 30));
+        // ombre bleutée sous la plaque (épaisseur de la glace)
+        ctx.fillStyle = `rgba(20,40,70,${0.8 * (1 - sink)})`; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y + p.k * 0.25) : ctx.moveTo(p.x, p.y + p.k * 0.25)); ctx.fill();
+        ctx.save();
+        if (sink > 0) { ctx.globalAlpha = Math.max(0, 1 - sink); ctx.translate(0, sink * pts[0].k * 0.6); }
+        const top = pts.reduce((a, p) => Math.min(a, p.y), Infinity), bot = pts.reduce((a, p) => Math.max(a, p.y), -Infinity);
+        g = ctx.createLinearGradient(0, top, 0, bot);
+        const lit = active ? (this.hover === c ? 0.95 : 0.8) : passed && chosen ? 0.75 : 0.55;
+        g.addColorStop(0, chosen && passed ? `rgba(190,245,225,${lit})` : `rgba(225,240,252,${lit})`); g.addColorStop(1, chosen && passed ? `rgba(80,180,150,${lit * 0.6})` : `rgba(120,165,205,${lit * 0.55})`);
+        ctx.fillStyle = g; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = `rgba(255,255,255,${active ? 0.7 : 0.35})`; ctx.lineWidth = active && this.hover === c ? 2 : 1; ctx.stroke();
+        // reflet et bulles prises dans la glace
+        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[5].x, pts[5].y); ctx.lineTo(pts[7].x, pts[7].y); ctx.stroke();
+        // fissures qui s'étendent depuis le point d'impact
+        if (crackT && now > crackT) {
+          const grow = Math.min(1, (now - crackT) / 450), cx = (pts[0].x + pts[4].x) / 2, cy = (pts[2].y + pts[6].y) / 2;
+          ctx.strokeStyle = 'rgba(20,35,55,.9)'; ctx.lineWidth = Math.max(1, pts[0].k * 0.05);
+          for (let i = 0; i < 9; i++) { const p = pts[i]; ctx.beginPath(); ctx.moveTo(cx, cy); const mx = cx + (p.x - cx) * 0.5 + Math.sin(i * 7) * p.k * 0.2, my = cy + (p.y - cy) * 0.5; ctx.lineTo(cx + (mx - cx) * Math.min(1, grow * 2), cy + (my - cy) * Math.min(1, grow * 2)); if (grow > 0.5) ctx.lineTo(mx + (p.x - mx) * (grow - 0.5) * 2, my + (p.y - my) * (grow - 0.5) * 2); ctx.stroke(); }
+          if (!broken) { ctx.fillStyle = 'rgba(10,20,35,.35)'; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.fill(); }
+        }
+        ctx.restore();
+        if (fog > 0) { ctx.fillStyle = `rgba(11,26,44,${fog})`; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.fill(); }
+      }
+      // multiplicateur de la rangée, à gauche
+      const lp = this.proj(this.colX(0, cols) - this.COL * 0.8, 0, this.rowZ(r));
+      if (lp && (active || lp.k > 13)) { ctx.font = `600 ${Math.round(Math.max(9, Math.min(15, lp.k * 0.38)))}px Unbounded, Archivo, sans-serif`; ctx.textAlign = 'right'; ctx.fillStyle = active ? '#F4DDA0' : passed ? '#7FE0B0' : 'rgba(200,220,240,.45)'; ctx.fillText(fmtX(lacMult(mode, r + 1)), lp.x, lp.y + 4); }
+    }
+    // effets : éclats de glace, éclaboussures
+    this.fx = this.fx.filter(f => now - f.t0 < 1400);
+    for (const f of this.fx) {
+      const p = this.proj(f.x, 0, f.z); if (!p || now < f.t0) continue; const a = (now - f.t0) / 1400;
+      if (f.kind === 'safe') { ctx.strokeStyle = `rgba(200,255,235,${0.6 * (1 - a)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.k * (0.6 + a * 1.6), p.k * (0.2 + a * 0.5), 0, 0, Math.PI * 2); ctx.stroke(); }
+      if (f.kind === 'splash') { for (let i = 0; i < 3; i++) { const aa = Math.max(0, a - i * 0.12); ctx.strokeStyle = `rgba(180,210,240,${0.7 * (1 - aa)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.k * (0.3 + aa * 2), p.k * (0.1 + aa * 0.6), 0, 0, Math.PI * 2); ctx.stroke(); } ctx.fillStyle = `rgba(220,240,255,${1 - a})`; for (let i = 0; i < 10; i++) { const an = i / 10 * Math.PI, d = a * p.k * 1.2; ctx.beginPath(); ctx.arc(p.x + Math.cos(an) * d * (i % 2 ? 1 : -1), p.y - Math.sin(an) * d * 1.3 + a * a * p.k * 2, 2, 0, Math.PI * 2); ctx.fill(); } }
+    }
+    // le pingouin
+    const pp = this.proj(pos.x, pos.y, pos.z);
+    if (pp) this.penguin(ctx, pp, now, pos);
+    // brume basse et vignette
+    g = ctx.createLinearGradient(0, H * 0.28, 0, H * 0.5); g.addColorStop(0, 'rgba(180,200,225,.18)'); g.addColorStop(1, 'rgba(180,200,225,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, H * 0.28, W, H * 0.22);
+    g = ctx.createRadialGradient(W / 2, H * 0.6, H * 0.3, W / 2, H * 0.6, W * 0.8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  },
+  penguin(ctx, p, now, pos) {
+    const st = this.pen.state, u = p.k * 0.42;
+    const sinkK = st === 'sink' ? Math.min(1, (now - this.pen.t0 - 350) / 900) : 0;
+    if (sinkK >= 1) return;
+    ctx.save(); ctx.translate(p.x, p.y);
+    ctx.fillStyle = 'rgba(10,25,45,.35)'; ctx.beginPath(); ctx.ellipse(0, (pos.y ? 0 : 0) + (st === 'hop' ? pos.y * u * 0.2 : 0), u * 0.9, u * 0.25, 0, 0, Math.PI * 2); ctx.fill();
+    if (sinkK > 0) { ctx.beginPath(); ctx.rect(-u * 3, -u * 6, u * 6, u * 6); ctx.clip(); ctx.translate(0, sinkK * u * 3.4); ctx.rotate(Math.sin(now * 0.03) * 0.2); }
+    if (st === 'slide') { ctx.rotate(Math.PI / 2 * 0.9 * -this.pen.face); ctx.translate(0, -u * 0.6); }
+    const waddle = st === 'idle' ? Math.sin(now * 0.004) * 0.04 : st === 'hop' ? (pos.k < 1 ? -0.1 * this.pen.face : 0) : 0;
+    ctx.rotate(waddle);
+    // corps, ventre, ailes
+    ctx.fillStyle = '#16181E'; ctx.beginPath(); ctx.ellipse(0, -u * 1.15, u * 0.72, u * 1.15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F3F1EA'; ctx.beginPath(); ctx.ellipse(u * 0.06 * this.pen.face, -u * 0.95, u * 0.48, u * 0.86, 0, 0, Math.PI * 2); ctx.fill();
+    const flap = st === 'hop' && pos.k < 1 ? -0.9 : st === 'sink' ? -1.6 : 0;
+    ctx.fillStyle = '#16181E';
+    for (const s of [-1, 1]) { ctx.save(); ctx.translate(s * u * 0.62, -u * 1.4); ctx.rotate(s * (0.25 - flap * 0.5)); ctx.beginPath(); ctx.ellipse(0, u * 0.45, u * 0.16, u * 0.55, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    // tête, bec, joue jaune (manchot empereur)
+    ctx.beginPath(); ctx.arc(0, -u * 2.25, u * 0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(240,190,70,.85)'; ctx.beginPath(); ctx.ellipse(u * 0.3 * this.pen.face, -u * 2.05, u * 0.14, u * 0.22, 0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F3F1EA'; ctx.beginPath(); ctx.arc(u * 0.2 * this.pen.face, -u * 2.35, u * 0.12, 0, Math.PI * 2); ctx.fill();
+    const blink = (now % 3800) < 140; ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(u * 0.22 * this.pen.face, -u * 2.35, u * 0.06, blink ? u * 0.01 : u * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#E89A3C'; ctx.beginPath(); ctx.moveTo(u * 0.4 * this.pen.face, -u * 2.25); ctx.lineTo(u * 0.78 * this.pen.face, -u * 2.15); ctx.lineTo(u * 0.4 * this.pen.face, -u * 2.08); ctx.fill();
+    // écharpe et pattes
+    ctx.fillStyle = '#8E2C34'; ctx.fillRect(-u * 0.5, -u * 1.85, u, u * 0.16); ctx.fillRect(u * 0.18 * this.pen.face, -u * 1.8, u * 0.16, u * 0.5);
+    ctx.fillStyle = '#E89A3C'; ctx.beginPath(); ctx.ellipse(-u * 0.25, 0, u * 0.22, u * 0.08, 0, 0, Math.PI * 2); ctx.ellipse(u * 0.25, 0, u * 0.22, u * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 };
 
 /* ----------------------- BATAILLE DE BOULES DE NEIGE ----------------------- */
 const Neige = (() => {
-  const DUR = 45000, HOLES = 7, LIVES = 3, COOL = 220, MAX_MULT = 5, MAX_BET = 5000;
+  const DUR = 28000, HOLES = 7, LIVES = 3, COOL = 220, MAX_MULT = 5, MAX_BET = 5000;
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  const multAt = score => Math.min(MAX_MULT, Math.floor(Math.max(0, score - 14) * 5) / 100);
+  const multAt = score => Math.min(MAX_MULT, Math.floor(Math.max(0, score - 8) * 7) / 100);
   function schedule(seed) {
     const r = rng(seed), ev = [], busyUntil = Array(HOLES).fill(0);
     let t = 1100;
@@ -8760,6 +8955,10 @@ const Snow = {
     $('#neige-go').addEventListener('click', () => this.start());
     $('#neige-cash').addEventListener('click', () => this.finish(false));
     this.cv.addEventListener('pointerdown', e => this.throwAt(e));
+    // viseur bien visible : suit la souris, s'accroche au muret visé
+    const aim = e => { const r = this.cv.getBoundingClientRect(); this.aim = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now(), touch: e.pointerType === 'touch' }; };
+    this.cv.addEventListener('pointermove', aim); this.cv.addEventListener('pointerdown', aim);
+    this.cv.addEventListener('pointerleave', () => { if (this.aim && !this.aim.touch) this.aim = null; });
     document.addEventListener('keydown', e => {
       if (currentView !== 'neige' || !this.run || e.target.closest('input,textarea')) return;
       const n = Number(e.key); if (n >= 1 && n <= 7) { e.preventDefault(); this.shoot([0, 4, 1, 5, 2, 6, 3][n - 1]); }
@@ -8861,7 +9060,7 @@ const Snow = {
     el.innerHTML = this.hist.length ? this.hist.map(h => `<span class="hchip${h.m >= 2 ? ' moon' : h.m >= 1 ? ' hi' : ''}${h.m ? '' : ' lost'}" title="${h.s} pts">${h.m ? fmtX(h.m) : '✕'}</span>`).join('') : `<span class="muted-sm">${L('Aucune partie pour l’instant.', 'No games yet.')}</span>`;
   },
   renderTable() {
-    $('#neige-table').innerHTML = [20, 30, 34, 40, 50, 60, 80].map(s => `<div><dt>${s} pts</dt><dd>${fmtX(Neige.multAt(s))}</dd></div>`).join('');
+    $('#neige-table').innerHTML = [12, 16, 20, 23, 30, 40, 50].map(s => `<div><dt>${s} pts</dt><dd>${fmtX(Neige.multAt(s))}</dd></div>`).join('');
   },
   /* ----- Dessin : bois de bouleaux au crépuscule, murets de neige, cibles qui surgissent ----- */
   draw(now, dt) {
@@ -8942,9 +9141,28 @@ const Snow = {
       ctx.save(); ctx.fillStyle = 'rgba(8,14,26,.45)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#FFF3D6';
       ctx.font = `600 ${Math.round(Math.min(W * 0.05, 28))}px Unbounded, Archivo, sans-serif`; ctx.fillText(L('Bataille de boules de neige', 'Snowball fight'), W / 2, H * 0.42);
       ctx.font = `600 ${Math.round(Math.min(W * 0.03, 14))}px Archivo, sans-serif`; ctx.fillStyle = 'rgba(255,243,214,.8)';
-      ctx.fillText(L('Cliquez sur un muret pour lancer · 45 secondes · 3 bonshommes et c’est perdu', 'Click a snow wall to throw · 45 seconds · 3 snowmen and you lose'), W / 2, H * 0.42 + Math.min(W * 0.055, 30));
+      ctx.fillText(L('Cliquez sur un muret pour lancer · 28 secondes · 3 bonshommes et c’est perdu', 'Click a snow wall to throw · 28 seconds · 3 snowmen and you lose'), W / 2, H * 0.42 + Math.min(W * 0.055, 30));
       ctx.restore();
     }
+    this.drawAim(now);
+  },  drawAim(now) {
+    const a = this.aim, ctx = this.ctx; if (!a || !this.run || this.run.done) return;
+    if (a.touch && now - a.t > 450) return; // au doigt, le viseur s'efface juste après le tir
+    const h = this.holeAt(a.x, a.y), W = this.w, H = this.h, k = H / 460;
+    let x = a.x, y = a.y;
+    if (h != null && h >= 0) { // repère le muret visé
+      const [hx, hy, sc] = this.HOLE_POS[h], cx = hx * W, cy = hy * H - 50 * sc * k;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,214,120,.9)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.lineDashOffset = -now * 0.03;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 58 * sc * k, 46 * sc * k, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    const r = Math.max(12, 16 * k), pulse = 1 + Math.sin(now * 0.012) * 0.06;
+    ctx.save(); ctx.translate(x, y); ctx.scale(pulse, pulse);
+    for (const [col, lw] of [['rgba(0,0,0,.55)', 5], ['#FFFFFF', 2]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(dx * r * 0.45, dy * r * 0.45); ctx.lineTo(dx * r * 1.45, dy * r * 1.45); } ctx.stroke();
+    }
+    ctx.fillStyle = h != null && h >= 0 ? '#FFD36B' : '#E04848'; ctx.beginPath(); ctx.arc(0, 0, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   },
   figure(ctx, x, base, s, rise, type, hit, now) { // silhouette en manteau d'hiver, ou bonhomme de neige
     const u = 44 * s, y = base + (1 - rise) * u * 2.6;
@@ -8983,9 +9201,9 @@ const LOBBY = [
   { id: 'hilo', name: 'Hilo', icon: 'hilo', rtp: '98 %', desc: 'La carte suivante sera-t-elle plus haute ou plus basse ?' },
   { id: 'roue-fortune', name: 'Roue de la fortune', icon: 'wheel2', rtp: '97 à 98 %', desc: 'Trois niveaux de risque, jusqu’à ×29,4.' },
   { id: 'descente', name: 'La Descente', icon: 'race', rtp: L('selon votre adresse', 'skill-based'), seasonal: true, desc: 'Jeu de saison : slalom en luge entre les sapins, plus vous tenez, plus vous gagnez, jusqu’à ×50.' },
-  { id: 'hotte', name: 'La Hotte', icon: 'ticket', rtp: '97 %', seasonal: true, desc: 'Jeu de saison : sortez des cadeaux de la hotte du Père Noël, et arrêtez-vous avant le charbon.' },
+  { id: 'hotte', name: 'La Cheminée', icon: 'ticket', rtp: '97 %', seasonal: true, desc: 'Jeu de saison : le Père Noël descend la cheminée étage par étage. Encaissez avant de tomber sur un feu.' },
   { id: 'lac', name: 'Le Lac gelé', icon: 'mines', rtp: '97 %', seasonal: true, desc: 'Jeu de saison : traversez le lac plaque après plaque, sans marcher sur la glace fissurée.' },
-  { id: 'neige', name: 'Boules de neige', icon: 'race', rtp: L('selon votre adresse', 'skill-based'), seasonal: true, desc: 'Jeu de saison : 45 secondes de bataille, touchez les adversaires, épargnez les bonshommes de neige.' },
+  { id: 'neige', name: 'Boules de neige', icon: 'race', rtp: L('selon votre adresse', 'skill-based'), seasonal: true, desc: 'Jeu de saison : 28 secondes de bataille, touchez les adversaires, épargnez les bonshommes de neige.' },
   { id: 'grattage', name: 'Grattage', icon: 'ticket', rtp: '95 %', seasonal: true, desc: 'Jeu de saison : grattez 9 cases, trois symboles identiques pour gagner, jusqu’à ×500.' },
   { id: 'duel', name: 'Duels', icon: 'duel', rtp: '95 %', desc: 'Défiez un joueur : même mise des deux côtés, le gagnant tiré au sort rafle le pot, moins 5 % pour le casino.' },
   { id: 'pile-face', name: 'Pile ou face', icon: 'coin', rtp: '97,5 %', desc: 'Une chance sur deux, gain ×1,95.' },
@@ -9744,7 +9962,7 @@ const AdminUI = {
       case 'blackjack': return `Blackjack : ${money(x.amount)}`;
       case 'grattage': return `${L('Grattage', 'Scratch card')} : ${money(x.amount)}`;
       case 'tir': return L('Tir de précision en cours', 'Target shooting in progress');
-      case 'hotte': return `${L('La Hotte', 'The Sack')} : ${money(x.amount)} ${L('en jeu', 'in play')}, ${x.k} ${L('paquet(s)', 'parcel(s)')}`;
+      case 'hotte': return `${L('La Cheminée', 'The Chimney')} : ${money(x.amount)} ${L('en jeu', 'in play')}, ${L('étage', 'floor')} ${x.k}`;
       case 'lac': return `${L('Lac gelé', 'Frozen Lake')} : ${money(x.amount)} ${L('en jeu', 'in play')}, ${L('rangée', 'row')} ${x.k}`;
       case 'neige': return `${L('Boules de neige', 'Snowball fight')} : ${money(x.amount)} ${L('en jeu', 'in play')}`;
       case 'descente': return `${L('La Descente', 'The Sled Run')} : ${money(x.amount)} ${L('en jeu', 'in play')}${x.since ? ` · ${Math.round((Date.now() - x.since) / 1000)} s` : ''}`;
@@ -10158,7 +10376,7 @@ const VIEWS = [
   { id: 'pantheon', label: 'Panthéon', group: 'Saison', icon: 'columns' },
   { id: 'grattage', label: 'Grattage', group: 'Jeux', icon: 'ticket' },
   { id: 'descente', label: 'La Descente', group: 'Jeux', icon: 'race' },
-  { id: 'hotte', label: 'La Hotte', group: 'Jeux', icon: 'ticket' },
+  { id: 'hotte', label: 'La Cheminée', group: 'Jeux', icon: 'ticket' },
   { id: 'lac', label: 'Le Lac gelé', group: 'Jeux', icon: 'mines' },
   { id: 'neige', label: 'Boules de neige', group: 'Jeux', icon: 'race' },
   { id: 'banque', label: 'Banque', group: 'Gagner', icon: 'vault' },
