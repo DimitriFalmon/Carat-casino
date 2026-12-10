@@ -1601,6 +1601,65 @@ html.stk-editing .stk.sel{outline:2px solid var(--brass);outline-offset:6px;bord
 #ui-body .btn{max-width:100%;white-space:normal}
 #ui-body .ui-bgc .btn{white-space:nowrap}
 @media (max-width:600px){ .ui-bgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .ui-sw{height:54px} #ui-body .ui-bgc .btn{font-size:12.5px;padding:8px 4px;min-height:0} .ui-packs{grid-template-columns:1fr} }
+
+/* ---------- Disposition libre ---------- */
+#view-salle.active{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;align-items:start}
+#view-salle>[data-hb]{grid-column:span var(--hw,6);min-width:0}
+#view-salle>[data-hb="games"]{--hw:4}#view-salle>[data-hb="top"]{--hw:2}
+#view-salle>[data-hb][hidden]{display:none}
+@media (max-width:900px){ #view-salle>[data-hb]{grid-column:1/-1} }
+html:not(.lay-edit) .hb-off{display:none!important}
+html.lay-edit .hb-off{opacity:.4}
+.lb.lb-docked{position:static;transform:none;z-index:auto;inset:auto}
+.lb.lb-docked .lb-tab,.lb.lb-docked .lb-close{display:none!important}
+.lb.lb-docked .lb-panel{display:block;position:static!important;width:auto;max-height:none;margin:0;transform:none}
+@media (min-width:901px){
+  html.lbd-right .lb{left:auto;right:0}
+  html.lbd-right .lb-tab{border-left:1px solid var(--hair-strong);border-right:0;border-radius:12px 0 0 12px}
+  html.lbd-right .lb-panel{margin-left:0;margin-right:12px}
+  .gs-right{grid-template-columns:minmax(0,1fr) 320px!important}
+  .gs-left{grid-template-columns:320px minmax(0,1fr)!important}
+  .gs-below{grid-template-columns:minmax(0,1fr)!important}
+  .gs-left>.gs-bet{order:-1}.gs-right>.gs-bet,.gs-below>.gs-bet{order:5}
+}
+@media (min-width:1321px){
+  html.lay-noel.lbd-left .lb{right:auto;left:232px}
+  html.lay-noel.lbd-left .lb-tab{border-right:1px solid var(--hair-strong);border-left:0;border-radius:0 12px 12px 0}
+  html.lay-noel.lbd-left body.lb-open .shell{margin-right:28px!important;margin-left:500px!important}
+}
+html.lay-edit .lay-on{position:relative;outline:2px dashed rgba(230,190,98,.5);outline-offset:3px}
+html.lay-edit #lb.lay-on{position:fixed}
+html.lay-edit #lb.lay-on.lb-docked{position:static}
+.lay-ctl{position:absolute;top:8px;right:8px;z-index:8;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px);padding:5px 6px;border-radius:10px;background:rgba(10,9,8,.9);border:1px solid rgba(230,190,98,.4);font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.lay-ctl.mini{top:auto;bottom:calc(100% + 6px);right:auto;left:4px;padding:3px}
+.lay-ctl.tb{inset:-4px;top:-4px;right:-4px;padding:0;background:rgba(230,190,98,.10);border-style:dashed;box-shadow:none;max-width:none}
+.lay-ctl.tb .lay-grip{width:100%;height:100%;border:0;background:transparent;font-size:0}
+.lay-grip{display:grid;place-items:center;width:30px;height:28px;border-radius:8px;border:1px solid rgba(230,190,98,.5);background:rgba(230,190,98,.14);color:var(--brass);font-size:16px;line-height:1;cursor:grab;touch-action:none}
+.lay-grip:active{cursor:grabbing}
+.lay-name{font-weight:600;color:var(--ink);padding-right:4px}
+.lay-ws{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lay-ws button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:5px 8px;cursor:pointer}
+.lay-ws button[aria-pressed="true"]{background:rgba(230,190,98,.2);color:var(--brass)}
+.lay-eye{border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:5px 8px;border-radius:8px;cursor:pointer}
+@media (max-width:900px){ .lay-ws{display:none} }
+.lay-ghost{position:fixed;left:0;top:0;z-index:120;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--gold-grad);color:#2A1E08;font-weight:700;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap}
+html.lay-dragging,html.lay-dragging *{cursor:grabbing!important;user-select:none}
+.drop-before{box-shadow:inset 0 4px 0 var(--brass),inset 4px 0 0 var(--brass)!important}
+.drop-after{box-shadow:inset 0 -4px 0 var(--brass),inset -4px 0 0 var(--brass)!important}
+[data-tb].drop-before{box-shadow:-4px 0 0 var(--brass)!important}[data-tb].drop-after{box-shadow:4px 0 0 var(--brass)!important}
+.dock-zone{position:fixed;top:calc(var(--tb) + 24px);bottom:24px;width:110px;z-index:70;display:none;align-items:center;justify-content:center;border:2px dashed rgba(230,190,98,.55);border-radius:16px;background:rgba(10,9,8,.7);color:var(--brass);font-weight:600;writing-mode:vertical-rl;pointer-events:auto}
+.dock-zone[data-dock="left"]{left:10px}.dock-zone[data-dock="right"]{right:10px}
+html.lay-drag-board .dock-zone{display:flex}
+.dz-on{background:rgba(230,190,98,.28)!important;border-style:solid!important}
+html.lay-edit :is(.game-grid,.crash-grid,.mines-layout){position:relative}
+.gz-wrap{position:absolute;inset:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 90px;gap:10px}
+.gz{display:flex;align-items:center;justify-content:center;border:2px dashed rgba(230,190,98,.55);border-radius:14px;background:rgba(10,9,8,.72);color:var(--brass);font-weight:600}
+.gz.below{grid-column:1/-1}
+.lay-bar{z-index:61}
+.lay-bar .stk-hint.short{display:none}
+@media (max-width:600px){ .lay-bar{padding:8px} .lay-bar .stk-hint.long{display:none} .lay-bar .stk-hint.short{display:block;font-size:12px;margin-bottom:6px}
+  .lay-bar .stk-tools{gap:4px;flex-wrap:nowrap} .lay-bar .stk-tools .btn{padding:6px 8px;font-size:12px;white-space:nowrap} .lay-bar [data-lay="game"],.lay-bar [data-lay="home"],.lay-bar .stk-sp{display:none}
+  .lay-ctl{top:6px;right:6px;padding:3px 4px;gap:4px} .lay-name{font-size:11.5px} .lay-eye{padding:4px 6px;font-size:11px} .lay-grip{width:28px;height:26px} }
 /* ---------- La Cheminée / Le Lac gelé (canvas) ---------- */
 .chem-canvas-wrap{position:relative;z-index:1;width:100%;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(230,190,98,.16),0 20px 40px -20px rgba(0,0,0,.6);background:#060B18}
 .chem-canvas-wrap canvas{display:block;width:100%;touch-action:manipulation}
@@ -1726,18 +1785,18 @@ html.stk-editing .stk.sel{outline:2px solid var(--brass);outline-offset:6px;bord
       <span class="brand-word"><span class="bw-main">Carat</span></span>
     </a>
     <nav class="topnav" id="topnav" aria-label="Navigation principale"></nav>
-    <button class="jump-btn" id="jump-btn" type="button" aria-label="Rechercher une page ou un jeu" title="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="jb-label">Rechercher</span><kbd>Ctrl K</kbd></button>
+    <button class="jump-btn" id="jump-btn" data-tb="jump" type="button" aria-label="Rechercher une page ou un jeu" title="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="jb-label">Rechercher</span><kbd>Ctrl K</kbd></button>
     <div class="top-chips">
       <span class="malus-chip" id="malus-chip" hidden></span>
       <button class="boost-chip" id="boost-chip" type="button" hidden onclick="go('clicker')"></button>
     </div>
-    <button class="fast-toggle" id="fast-toggle" type="button" aria-pressed="false" title="Mode rapide : accélère les animations des jeux solo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 2 5 13.5h6L10 22l8.5-11.5h-6z"/></svg><span class="ft-label">Rapide</span></button>
-    <div class="wallet">
+    <button class="fast-toggle" id="fast-toggle" data-tb="fast" type="button" aria-pressed="false" title="Mode rapide : accélère les animations des jeux solo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 2 5 13.5h6L10 22l8.5-11.5h-6z"/></svg><span class="ft-label">Rapide</span></button>
+    <div class="wallet" data-tb="wallet">
       <span class="wallet-label">Solde</span>
       <span class="wallet-amount" id="wallet" aria-live="polite">—</span>
     </div>
-    <button class="lvl-chip" id="lvl-chip" type="button" hidden onclick="go('pass')"><span>Niv. <b id="lvl-num">1</b></span><i class="lvl-bar"><i id="lvl-fill"></i></i></button>
-    <div class="me">
+    <button class="lvl-chip" id="lvl-chip" data-tb="lvl" type="button" hidden onclick="go('pass')"><span>Niv. <b id="lvl-num">1</b></span><i class="lvl-bar"><i id="lvl-fill"></i></i></button>
+    <div class="me" data-tb="me">
       <button class="me-btn" id="me-btn" type="button" aria-expanded="false" aria-controls="me-menu" aria-label="Mon profil"><span class="me-av" id="me-av">?</span></button>
       <div class="me-menu" id="me-menu" hidden>
         <div class="me-head"><span class="me-av big" id="me-av2">?</span><div><span class="user-name" id="user-name">—</span><span class="user-kind" id="user-kind"></span></div></div>
@@ -1781,39 +1840,38 @@ html.stk-editing .stk.sel{outline:2px solid var(--brass);outline-offset:6px;bord
     <!-- ===== Salle de jeux ===== -->
     <section class="view" id="view-salle" aria-labelledby="h-salle">
       <div class="stk-layer" id="stk-layer" aria-hidden="true"></div>
-      <header class="home-hero">
+      <header class="home-hero" data-hb="hero">
         <div><p class="hh-kicker" id="hh-kicker">Bonsoir</p><h2 id="h-salle">Salle de jeux</h2><p class="hh-sub" id="home-hello">9 jeux, des duels entre joueurs et un loto tiré chaque soir.</p></div>
         <button class="btn btn-brass btn-cta" type="button" id="home-resume" hidden></button>
       </header>
-      <div class="season-countdown" id="season-countdown" hidden aria-live="off">
+      <div class="season-countdown" id="season-countdown" data-hb="countdown" hidden aria-live="off">
         <span class="sc-label" id="sc-label">Nouvelle saison dans</span>
         <span class="sc-time" id="sc-time" data-noi18n>00:00:00</span>
         <span class="sc-sub" id="sc-sub"></span>
       </div>
-      <div class="panel home-caisse" id="home-caisse" hidden>
+      <div class="panel home-caisse" id="home-caisse" data-hb="caisse" hidden>
         <div class="panel-head"><h3 class="panel-title">Caisse du casino</h3><span class="muted-sm">Des rentrées régulières pour continuer à jouer</span></div>
         <div class="cz-grid" id="home-caisse-cards"></div>
       </div>
-      <div class="panel home-advent" id="home-advent" hidden>
+      <div class="panel home-advent" id="home-advent" data-hb="advent" hidden>
         <div class="panel-head"><h3 class="panel-title">Calendrier de l’Avent</h3><button class="link-more" type="button" onclick="go('avent')">Voir le calendrier →</button></div>
         <div id="home-advent-today"></div>
       </div>
-      <div class="home-tiles" id="home-tiles"></div>
-      <div class="panel season-banner" id="season-banner" hidden>
+      <div class="home-tiles" id="home-tiles" data-hb="tiles"></div>
+      <div class="panel season-banner" id="season-banner" data-hb="banner" hidden>
         <span class="sb-emblem" id="sb-emblem"></span>
         <div><p class="sb-num" id="sb-num"></p><p class="sb-name" id="sb-name"></p><p class="sb-tag" id="sb-tag"></p><ul class="sb-rules" id="sb-rules"></ul></div>
         <div class="sb-side"><p class="sb-time" id="sb-time"></p><div class="btn-row"><button class="btn btn-brass" type="button" onclick="go('pass')">Pass de saison</button><button class="btn btn-ghost" type="button" onclick="go('pantheon')">Panthéon</button></div></div>
       </div>
-      <div class="home-split">
-        <div>
+      <div class="hb-games" data-hb="games">
           <div class="section-head"><h3 class="section-title">À l’honneur</h3><button class="link-more" type="button" onclick="go('jeux')">Tous les jeux →</button></div>
           <div class="lobby compact" id="home-games"></div>
         </div>
-        <div class="panel top-hour">
+      <div class="panel top-hour" data-hb="top">
           <div class="panel-head"><h3 class="panel-title">Plus gros gains de l’heure</h3></div>
           <ol class="top-list" id="top-hour"></ol>
-        </div>
       </div>
+      <div class="hb-board" data-hb="board" hidden></div>
     </section>
 
     <!-- ===== Tous les jeux ===== -->
@@ -4479,11 +4537,13 @@ const LB = {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') this.set(false, false); });
   },
   set(open, remember = true) {
-    document.body.classList.toggle('lb-open', open);
+    const docked = $('#lb').classList.contains('lb-docked');
+    if (docked) open = true;
+    document.body.classList.toggle('lb-open', open && !docked);
     $('#lb-panel').hidden = !open;
     $('#lb-tab').hidden = open;
     $('#lb-tab').setAttribute('aria-expanded', String(open));
-    if (remember) store.set('cyber_casino_lb', open ? '1' : '0');
+    if (remember && !docked) store.set('cyber_casino_lb', open ? '1' : '0');
   }
 };
 
@@ -5757,7 +5817,9 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `Mon interface ⇒ My interface
+const I18N_DICT = `Classement à gauche ⇒ Leaderboard on the left
+Classement à droite ⇒ Leaderboard on the right
+Mon interface ⇒ My interface
 Faites du site le vôtre : l’ordre des onglets, le fond, des stickers sur la page d’accueil. Chaque option s’achète une fois et reste à vous, même d’une saison à l’autre. ⇒ Make the site your own: the order of the tabs, the background, stickers on the home page. Each option is bought once and stays yours, even from one season to the next.
 La Cheminée ⇒ The Chimney
 Le Lac gelé ⇒ The Frozen Lake
@@ -10559,6 +10621,12 @@ const UI_FEATURES = [
   { id: 'tabs_hide', price: 100000, name: ['Masquer des onglets', 'Hide tabs'], desc: ['Retirez du menu les onglets que vous n’utilisez pas. Accueil, Boutique et Casier restent toujours visibles.', 'Remove the tabs you don’t use from the menu. Home, Shop and Locker always stay visible.'] },
   { id: 'tabs_pin', price: 150000, name: ['Épingler 3 jeux', 'Pin 3 games'], desc: ['Vos jeux favoris directement dans le menu.', 'Your favourite games right in the menu.'] }
 ];
+const LAYOUT_FEATURES = [
+  { id: 'layout_home', price: 200000, name: ['Blocs de l’accueil', 'Home blocks'], desc: ['Déplacez les blocs de l’accueil, changez leur largeur ou masquez-les.', 'Move the home blocks, change their width or hide them.'] },
+  { id: 'layout_board', price: 100000, name: ['Classement', 'Leaderboard'], desc: ['Posez le classement à gauche, à droite, ou directement dans l’accueil.', 'Put the leaderboard on the left, on the right, or right inside the home page.'] },
+  { id: 'layout_top', price: 150000, name: ['Barre du haut', 'Top bar'], desc: ['Réordonnez la recherche, le mode rapide, le solde, le niveau et le profil.', 'Reorder search, fast mode, balance, level and profile.'] },
+  { id: 'layout_games', price: 150000, name: ['Pages des jeux', 'Game pages'], desc: ['Le panneau de mise à gauche, à droite ou sous le jeu (sur ordinateur).', 'The bet panel on the left, on the right or below the game (on computer).'] }
+];
 const UI_BGS = [
   { id: 'nuit', price: 50000, name: ['Nuit', 'Night'], css: '#0A0C14' },
   { id: 'bordeaux', price: 50000, name: ['Bordeaux', 'Burgundy'], css: '#22090F' },
@@ -10581,7 +10649,7 @@ ICONS.brush = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M3
 
 const Custom = {
   sig: '', saveT: 0, edit: null, sel: -1, drag: null,
-  ui() { const u = (S && S.ui) || {}; return { order: u.order || [], hidden: u.hidden || [], pins: u.pins || [], bg: u.bg || '', stickers: u.stickers || [], slots: u.slots || 0 }; },
+  ui() { const u = (S && S.ui) || {}; return { order: u.order || [], hidden: u.hidden || [], pins: u.pins || [], bg: u.bg || '', stickers: u.stickers || [], slots: u.slots || 0, layout: u.layout || {} }; },
   owns(key) { return !!(S && S.inventory && S.inventory['ui_' + key]); },
   slots() { return UI_FREE_SLOTS + this.ui().slots; },
   init() {
@@ -10607,6 +10675,7 @@ const Custom = {
     const sig = JSON.stringify([this.ui(), user || '', !!Cloud.admin]);
     if (sig === this.sig && !force) return; this.sig = sig;
     this.applyNav(); this.applyBg(); if (!this.edit) this.renderStickers();
+    if (!Layout.d) Layout.apply();
     if (currentView === 'interface') this.render();
   },
   hubOrder() {
@@ -10719,6 +10788,7 @@ const Custom = {
   },
   startEdit() {
     if (!user) return showAuth();
+    if (Layout.d) Layout.stop(false);
     if (!STICKER_PACKS.some(p => this.owns('pack_' + p.id))) return toast(L('Achetez d’abord un pack de stickers.', 'Buy a sticker pack first.'), 'info');
     this.edit = this.ui().stickers.map(s => ({ ...s })); this.sel = this.edit.length - 1;
     $('#stk-bar').hidden = false; go('salle'); this.renderStickers();
@@ -10815,6 +10885,7 @@ const Custom = {
     if (b.dataset.uiPin) return this.togglePin(b.dataset.uiPin);
     if (b.dataset.uiReset != null) { this.saveSoon({ order: [], hidden: [], pins: [] }); toast(L('Menu remis comme à l’origine.', 'Menu back to the original layout.'), 'info'); return; }
     if (b.dataset.uiStickers != null) return this.startEdit();
+    if (b.dataset.uiLayout != null) return Layout.start();
     if (b.dataset.uiClear != null) { this.saveSoon({ stickers: [] }); toast(L('Stickers retirés de l’accueil.', 'Stickers removed from the home page.'), 'info'); return; }
   },
   btn(price, attr, owned, label) {
@@ -10844,6 +10915,9 @@ const Custom = {
     box.innerHTML = `
       <div class="panel"><h3 class="panel-title">${L('Onglets du menu', 'Menu tabs')}</h3><div class="ui-feats">${feat}</div>
         ${anyTab && user ? `<ul class="ui-rows">${rows}</ul>${pins}<button type="button" class="btn btn-ghost sm ui-reset" data-ui-reset>${L('Revenir au menu d’origine (gratuit)', 'Back to the original menu (free)')}</button>` : ''}</div>
+      <div class="panel"><h3 class="panel-title">${L('Disposition libre', 'Free layout')}</h3><p class="hint">${L('Attrapez les éléments et posez-les où vous voulez : ils s’alignent tout seuls dans une grille, sur ordinateur comme sur mobile.', 'Grab items and drop them wherever you like: they snap into a grid, on computer and on mobile.')}</p>
+        <div class="ui-feats">${LAYOUT_FEATURES.map(f => `<div class="ui-feat${this.owns(f.id) ? ' own' : ''}"><div><b>${L(...f.name)}</b><small>${L(...f.desc)}</small></div>${this.btn(f.price, `data-ui-buy="${f.id}"`, this.owns(f.id))}</div>`).join('')}</div>
+        <div class="ui-acts"><button type="button" class="btn btn-brass" data-ui-layout ${Layout.any() && user ? '' : 'disabled'}>${L('Modifier la disposition', 'Edit the layout')}</button></div></div>
       <div class="panel"><h3 class="panel-title">${L('Fond du site', 'Site background')}</h3><p class="hint">${L('Les fonds animés suivent le réglage « Fond animé » du menu du profil.', 'Animated backgrounds follow the “Animated background” setting in the profile menu.')}</p><div class="ui-bgs">${bgCard(null)}${UI_BGS.map(bgCard).join('')}</div></div>
       <div class="panel"><h3 class="panel-title">${L('Stickers', 'Stickers')}</h3><p class="hint">${L('Collez vos stickers où vous voulez sur la page d’accueil, tournez-les, agrandissez-les. Ils ne bloquent jamais les boutons.', 'Stick them anywhere on the home page, rotate them, resize them. They never block buttons.')}</p>
         <div class="ui-packs">${packs}</div>
@@ -10853,9 +10927,199 @@ const Custom = {
   },
   casierHTML() {
     if (!user) return '';
-    const items = [...UI_FEATURES.filter(f => this.owns(f.id)).map(f => L(...f.name)), ...UI_BGS.filter(b => this.owns('bg_' + b.id)).map(b => L('Fond ', 'Background ') + L(...b.name)), ...STICKER_PACKS.filter(p => this.owns('pack_' + p.id)).map(p => L('Stickers ', 'Stickers ') + L(...p.name))];
+    const items = [...UI_FEATURES.filter(f => this.owns(f.id)).map(f => L(...f.name)), ...LAYOUT_FEATURES.filter(f => this.owns(f.id)).map(f => L('Disposition : ', 'Layout: ') + L(...f.name)), ...UI_BGS.filter(b => this.owns('bg_' + b.id)).map(b => L('Fond ', 'Background ') + L(...b.name)), ...STICKER_PACKS.filter(p => this.owns('pack_' + p.id)).map(p => L('Stickers ', 'Stickers ') + L(...p.name))];
     if (this.ui().slots) items.push(L(`${this.ui().slots} emplacement(s) de sticker en plus`, `${this.ui().slots} extra sticker slot(s)`));
     return `<div class="panel"><h3 class="panel-title">${L('Mon interface', 'My interface')}</h3>${items.length ? `<div class="ui-chips">${items.map(t => `<span class="ui-chip static">${esc(t)}</span>`).join('')}</div>` : `<p class="muted">${L('Aucune personnalisation pour l’instant.', 'No customisation yet.')}</p>`}<button type="button" class="btn btn-ghost sm" data-go-ui>${L('Personnaliser mon interface', 'Customise my interface')}</button></div>`;
+  }
+};
+
+/* =====================================================================
+   DISPOSITION LIBRE : glisser-déposer dans une grille aimantée
+   (blocs de l'accueil, classement, barre du haut, pages des jeux)
+   ===================================================================== */
+const HB_DEFAULT = [['hero', 6], ['countdown', 6], ['caisse', 6], ['advent', 6], ['tiles', 6], ['banner', 6], ['games', 4], ['top', 2]];
+const HB_NAMES = { hero: ['Bienvenue', 'Welcome'], countdown: ['Compte à rebours', 'Countdown'], caisse: ['Caisse du casino', 'Casino cash desk'], advent: ['Calendrier de l’Avent', 'Advent calendar'], tiles: ['Raccourcis', 'Shortcuts'], banner: ['Bannière de saison', 'Season banner'], games: ['Jeux à l’honneur', 'Featured games'], top: ['Gains de l’heure', 'Top wins of the hour'], board: ['Classement', 'Leaderboard'] };
+const TB_DEFAULT = ['jump', 'fast', 'wallet', 'lvl', 'me'];
+const GAME_GRIDS = '.game-grid, .crash-grid, .mines-layout';
+const TB_NAMES = { jump: ['Recherche', 'Search'], fast: ['Mode rapide', 'Fast mode'], wallet: ['Solde', 'Balance'], lvl: ['Niveau', 'Level'], me: ['Profil', 'Profile'] };
+const W_LABELS = [[2, '⅓'], [3, '½'], [4, '⅔'], [6, '']];
+const Layout = {
+  d: null, drag: null,
+  owns(k) { return Custom.owns('layout_' + k); },
+  any() { return ['home', 'board', 'top', 'games'].some(k => this.owns(k)); },
+  cur() { return this.d || ((S && S.ui && S.ui.layout) || {}); },
+  /* liste effective des blocs de l'accueil, dans l'ordre, avec leur largeur */
+  homeList(lay) {
+    const out = [], seen = new Set(), def = Object.fromEntries(HB_DEFAULT);
+    (lay.home || []).forEach(b => { if ((def[b.id] || b.id === 'board') && !seen.has(b.id)) { seen.add(b.id); out.push({ id: b.id, w: b.w || 6 }); } });
+    HB_DEFAULT.forEach(([id, w]) => { if (!seen.has(id)) { seen.add(id); out.push({ id, w }); } });
+    if (lay.board === 'home' && !seen.has('board')) { const i = out.findIndex(b => b.id === 'hero'); out.splice(i + 1, 0, { id: 'board', w: 6 }); }
+    if (lay.board !== 'home') return out.filter(b => b.id !== 'board');
+    return out;
+  },
+  apply() {
+    const lay = this.cur(), root = document.documentElement, edit = !!this.d;
+    // accueil
+    const list = this.homeList(lay), hide = lay.hide || [];
+    $$('#view-salle [data-hb]').forEach(el => { el.style.order = 999; el.style.removeProperty('--hw'); el.classList.remove('hb-off'); });
+    list.forEach((b, i) => { const el = $(`#view-salle [data-hb="${b.id}"]`); if (!el) return; el.style.order = i; el.style.setProperty('--hw', b.w); el.classList.toggle('hb-off', hide.includes(b.id)); });
+    // classement : dans l'accueil, ou sur un bord
+    const lb = $('#lb'), slot = $('#view-salle [data-hb="board"]'), home = lay.board === 'home';
+    slot.hidden = !home;
+    if (home && lb.parentElement !== slot) { slot.appendChild(lb); lb.classList.add('lb-docked'); LB.set(true, false); }
+    if (!home && lb.parentElement === slot) { document.body.insertBefore(lb, document.body.firstChild); lb.classList.remove('lb-docked'); LB.set(store.get('cyber_casino_lb') === '1', false); }
+    root.classList.toggle('lbd-left', lay.board === 'left'); root.classList.toggle('lbd-right', lay.board === 'right');
+    // barre du haut
+    const top = [...(lay.top || []).filter(x => TB_DEFAULT.includes(x)), ...TB_DEFAULT.filter(x => !(lay.top || []).includes(x))];
+    top.forEach((id, i) => { const el = $(`[data-tb="${id}"]`); if (el) { el.style.order = 10 + i * 10; el.classList.toggle('tb-first', i === 0); } });
+    const chips = $('.top-chips'); if (chips) chips.style.order = 10 + top.indexOf('wallet') * 10 - 1;
+    // pages des jeux
+    $$(GAME_GRIDS).forEach(g => {
+      g.classList.remove('gs-left', 'gs-right', 'gs-below');
+      const bet = [...g.children].find(c => c.querySelector('[data-bet]'));
+      if (lay.game && bet) { g.classList.add('gs-' + lay.game); bet.classList.add('gs-bet'); }
+    });
+    root.classList.toggle('lay-edit', edit);
+    if (edit) this.decorate(); else this.undecorate();
+  },
+  /* ----- mode édition ----- */
+  start() {
+    if (!user) return showAuth();
+    if (!this.any()) return toast(L('Achetez d’abord une option de disposition.', 'Buy a layout option first.'), 'info');
+    if (Custom.edit) Custom.endEdit(false);
+    this.d = JSON.parse(JSON.stringify((S.ui && S.ui.layout) || {}));
+    if (currentView !== 'salle' && !(this.owns('games') && isGameView(currentView))) go('salle');
+    $('#lay-bar').hidden = false; this.apply(); this.renderBar();
+  },
+  async stop(save) {
+    if (!this.d) return;
+    if (save) { const res = await Srv.act('ui_save', { ui: { ...Custom.ui(), layout: this.d } }); if (!res) return; toast(L('Disposition enregistrée.', 'Layout saved.'), 'success'); }
+    this.d = null; $('#lay-bar').hidden = true; this.apply(); Custom.sig = ''; Custom.apply();
+  },
+  reset() { if (!this.d) return; this.d = {}; this.apply(); this.renderBar(); toast(L('Disposition d’origine remise. Enregistrez pour la garder.', 'Original layout restored. Save to keep it.'), 'info'); },
+  renderBar() {
+    const parts = [this.owns('home') && L('blocs de l’accueil', 'home blocks'), this.owns('board') && L('classement', 'leaderboard'), this.owns('top') && L('barre du haut', 'top bar'), this.owns('games') && L('pages des jeux', 'game pages')].filter(Boolean);
+    $('#lay-bar').innerHTML = `<p class="stk-hint short">${L('Glissez les éléments par leur poignée ⠿ : ils s’alignent tout seuls.', 'Drag items by their ⠿ handle: they snap into place.')}</p><p class="stk-hint long">${L(`Attrapez un élément par sa poignée ⠿ et lâchez-le où vous voulez : il s’aligne tout seul. Vous pouvez déplacer : ${parts.join(', ')}.`, `Grab an item by its ⠿ handle and drop it wherever you like: it snaps into place. You can move: ${parts.join(', ')}.`)}</p>
+      <div class="stk-tools">
+        <button type="button" class="btn btn-ghost sm" data-lay="home">${L('Accueil', 'Home')}</button>
+        ${this.owns('games') ? `<button type="button" class="btn btn-ghost sm" data-lay="game">${L('Une page de jeu', 'A game page')}</button>` : ''}
+        <span class="stk-sp"></span>
+        <button type="button" class="btn btn-ghost sm" data-lay="reset">${L('Disposition d’origine', 'Original layout')}</button>
+        <button type="button" class="btn btn-ghost sm" data-lay="cancel">${L('Annuler', 'Cancel')}</button>
+        <button type="button" class="btn btn-brass sm" data-lay="save">${L('Enregistrer', 'Save')}</button>
+      </div>`;
+  },
+  barClick(e) {
+    const b = e.target.closest('[data-lay]'); if (!b) return;
+    const a = b.dataset.lay;
+    if (a === 'save') return this.stop(true);
+    if (a === 'cancel') return this.stop(false);
+    if (a === 'reset') return this.reset();
+    if (a === 'home') return go('salle');
+    if (a === 'game') return go(isGameView(currentView) ? currentView : 'mines');
+  },
+  handle(kind, id, label) { return `<button type="button" class="lay-grip" data-grip="${kind}" data-gid="${id}" aria-label="${esc(L('Déplacer', 'Move') + ' ' + label)}" title="${esc(L('Glisser pour déplacer', 'Drag to move'))}">⠿</button>`; },
+  decorate() {
+    this.undecorate();
+    const lay = this.cur();
+    if (this.owns('home') || this.owns('board')) this.homeList(lay).forEach(b => {
+      const el = $(`#view-salle [data-hb="${b.id}"]`); if (!el) return;
+      const movable = this.owns('home') || b.id === 'board'; if (!movable) return;
+      const name = L(...HB_NAMES[b.id]), hidden = (lay.hide || []).includes(b.id);
+      el.classList.add('lay-on');
+      el.insertAdjacentHTML('afterbegin', `<div class="lay-ctl">${this.handle(b.id === 'board' ? 'board' : 'home', b.id, name)}<span class="lay-name">${esc(name)}</span>
+        ${this.owns('home') ? `<span class="lay-ws">${W_LABELS.map(([w, t]) => `<button type="button" data-lay-w="${w}" data-gid="${b.id}" aria-pressed="${b.w === w}">${t || L('Plein', 'Full')}</button>`).join('')}</span>
+        ${b.id === 'board' ? '' : `<button type="button" class="lay-eye" data-lay-hide="${b.id}">${hidden ? L('Afficher', 'Show') : L('Masquer', 'Hide')}</button>`}` : ''}</div>`);
+    });
+    if (this.owns('board') && lay.board !== 'home') { const t = $('#lb'); t.classList.add('lay-on'); t.insertAdjacentHTML('afterbegin', `<div class="lay-ctl mini">${this.handle('board', 'board', L('le classement', 'the leaderboard'))}</div>`); }
+    if (this.owns('top')) TB_DEFAULT.forEach(id => { const el = $(`[data-tb="${id}"]`); if (el) { el.classList.add('lay-on'); el.insertAdjacentHTML('afterbegin', `<span class="lay-ctl tb">${this.handle('top', id, L(...TB_NAMES[id]))}</span>`); } });
+    if (this.owns('games')) $$('.view.active :is(.game-grid, .crash-grid, .mines-layout)').forEach(g => { const side = [...g.children].find(c => c.querySelector('[data-bet]')); if (side) { side.classList.add('lay-on'); side.insertAdjacentHTML('afterbegin', `<div class="lay-ctl">${this.handle('game', 'side', L('le panneau de mise', 'the bet panel'))}<span class="lay-name">${L('Panneau de mise', 'Bet panel')}</span></div>`); } });
+  },
+  undecorate() { $$('.lay-ctl').forEach(n => n.remove()); $$('.lay-on').forEach(n => n.classList.remove('lay-on')); },
+  click(e) {
+    if (!this.d) return;
+    const w = e.target.closest('[data-lay-w]');
+    if (w) { e.preventDefault(); const list = this.homeList(this.d), b = list.find(x => x.id === w.dataset.gid); if (b) { b.w = Number(w.dataset.layW); this.d.home = list; this.apply(); } return; }
+    const h = e.target.closest('[data-lay-hide]');
+    if (h) { e.preventDefault(); const id = h.dataset.layHide, hide = new Set(this.d.hide || []); hide.has(id) ? hide.delete(id) : hide.add(id); this.d.hide = [...hide]; this.apply(); }
+  },
+  /* ----- glisser-déposer ----- */
+  down(e) {
+    const g = e.target.closest('[data-grip]'); if (!g || !this.d) return;
+    e.preventDefault(); e.stopPropagation();
+    const kind = g.dataset.grip, id = g.dataset.gid;
+    const label = kind === 'home' || kind === 'board' ? L(...HB_NAMES[id === 'board' ? 'board' : id]) : kind === 'top' ? L(...TB_NAMES[id]) : L('Panneau de mise', 'Bet panel');
+    const ghost = document.createElement('div'); ghost.className = 'lay-ghost'; ghost.textContent = label; document.body.appendChild(ghost);
+    this.drag = { kind, id, ghost, target: null };
+    document.documentElement.classList.add('lay-dragging', 'lay-drag-' + kind);
+    if (kind === 'game') this.gameZones(true);
+    this.move(e);
+    // défilement automatique quand on approche du haut ou du bas de l'écran
+    const tick = () => {
+      const d = this.drag; if (!d) return;
+      const y = d.y, top = 80, bot = innerHeight - ($('#lay-bar').offsetHeight || 0) - 50;
+      const v = y < top ? -Math.ceil((top - y) / 4) : y > bot ? Math.ceil((y - bot) / 4) : 0;
+      if (v) { scrollBy(0, Math.max(-30, Math.min(30, v))); this.move({ clientX: d.x, clientY: d.y }); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  },
+  move(e) {
+    const dr = this.drag; if (!dr) return;
+    dr.x = e.clientX; dr.y = e.clientY;
+    dr.ghost.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 10}px)`;
+    $$('.drop-before,.drop-after,.dz-on').forEach(n => n.classList.remove('drop-before', 'drop-after', 'dz-on'));
+    dr.target = null;
+    const under = document.elementsFromPoint(e.clientX, e.clientY).filter(n => !n.classList.contains('lay-ghost'));
+    const hit = sel => under.map(n => n.closest(sel)).find(Boolean);
+    const side = (el, vertical) => { const r = el.getBoundingClientRect(); return vertical ? (e.clientY < r.top + r.height / 2 ? 'before' : 'after') : (e.clientX < r.left + r.width / 2 ? 'before' : 'after'); };
+    if (dr.kind === 'home' || dr.kind === 'board') {
+      const dz = dr.kind === 'board' && innerWidth > 900 ? hit('.dock-zone') : null;
+      if (dz) { dz.classList.add('dz-on'); dr.target = { dock: dz.dataset.dock }; return; }
+      const blk = hit('#view-salle [data-hb]');
+      if (blk && blk.dataset.hb !== dr.id && (this.owns('home') || dr.kind === 'board')) {
+        const full = blk.getBoundingClientRect().width > $('#view-salle').getBoundingClientRect().width * 0.8, pos = side(blk, full || innerWidth <= 900);
+        blk.classList.add('drop-' + pos); dr.target = { block: blk.dataset.hb, pos };
+      }
+    } else if (dr.kind === 'top') {
+      const it = hit('[data-tb]');
+      if (it && it.dataset.tb !== dr.id) { const pos = side(it, false); it.classList.add('drop-' + pos); dr.target = { item: it.dataset.tb, pos }; }
+    } else if (dr.kind === 'game') {
+      const z = hit('.gz'); if (z) { z.classList.add('dz-on'); dr.target = { side: z.dataset.side }; }
+    }
+  },
+  up() {
+    const dr = this.drag; if (!dr) return; this.drag = null;
+    dr.ghost.remove(); document.documentElement.classList.remove('lay-dragging', 'lay-drag-home', 'lay-drag-board', 'lay-drag-top', 'lay-drag-game');
+    $$('.drop-before,.drop-after,.dz-on').forEach(n => n.classList.remove('drop-before', 'drop-after', 'dz-on'));
+    this.gameZones(false);
+    const t = dr.target; if (!t) return;
+    if (t.dock) { this.d.board = t.dock; }
+    else if (t.block) {
+      if (dr.kind === 'board') this.d.board = 'home';
+      const list = this.homeList(this.d), from = list.findIndex(b => b.id === dr.id);
+      const item = from >= 0 ? list.splice(from, 1)[0] : { id: dr.id, w: 6 };
+      let to = list.findIndex(b => b.id === t.block); if (t.pos === 'after') to++;
+      list.splice(to, 0, item); this.d.home = list;
+    } else if (t.item) {
+      const o = [...(this.d.top || []).filter(x => TB_DEFAULT.includes(x)), ...TB_DEFAULT.filter(x => !(this.d.top || []).includes(x))];
+      o.splice(o.indexOf(dr.id), 1); let to = o.indexOf(t.item); if (t.pos === 'after') to++; o.splice(to, 0, dr.id); this.d.top = o;
+    } else if (t.side) this.d.game = t.side;
+    this.apply();
+  },
+  gameZones(on) {
+    $$('.gz-wrap').forEach(n => n.remove());
+    if (!on) return;
+    const g = $('.view.active :is(.game-grid, .crash-grid, .mines-layout)'); if (!g) return;
+    g.insertAdjacentHTML('beforeend', `<div class="gz-wrap"><div class="gz" data-side="left">${L('Mise à gauche', 'Bet on the left')}</div><div class="gz" data-side="right">${L('Mise à droite', 'Bet on the right')}</div><div class="gz below" data-side="below">${L('Mise en dessous', 'Bet below')}</div></div>`);
+  },
+  init() {
+    document.addEventListener('pointerdown', e => this.down(e), true);
+    window.addEventListener('pointermove', e => this.move(e));
+    window.addEventListener('pointerup', () => this.up());
+    window.addEventListener('pointercancel', () => this.up());
+    document.addEventListener('click', e => this.click(e), true);
+    $('#lay-bar').addEventListener('click', e => this.barClick(e));
   }
 };
 
@@ -10952,6 +11216,7 @@ function goNow(id) {
   if (id === 'boutique') renderShop();
   if (id === 'interface') Custom.render();
   if (id !== 'salle' && Custom.edit) Custom.endEdit(false);
+  if (Layout.d) requestAnimationFrame(() => Layout.apply());
   if (id === 'banque') { Bank.render(); if (!Factions.data) Factions.load(); }
   if (id === 'factions') Factions.load();
   if (id === 'casier') { Casier.render(); if (!Factions.data && user) Factions.load().then(() => Casier.render()); }
@@ -11118,7 +11383,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Hotte.init(); Lac.init(); Snow.init(); Bank.init(); Factions.init(); Casier.init(); Caisse.init(); Custom.init(); BgScene.init(); Garland.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Hotte.init(); Lac.init(); Snow.init(); Bank.init(); Factions.init(); Casier.init(); Caisse.init(); Custom.init(); Layout.init(); BgScene.init(); Garland.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
@@ -11154,5 +11419,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <div class="stk-bar" id="stk-bar" hidden></div>
+<div class="stk-bar lay-bar" id="lay-bar" hidden></div>
+<div class="dock-zone" data-dock="left" aria-hidden="true">Classement à gauche</div>
+<div class="dock-zone" data-dock="right" aria-hidden="true">Classement à droite</div>
 </body>
 </html>
