@@ -1526,6 +1526,81 @@ html.lay-noel .garland::before{content:none!important}
 .ng-seg button[aria-pressed="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,var(--panel-2))}
 .ng-seg button:disabled{cursor:default;opacity:.6}.ng-seg button[aria-pressed="true"]:disabled{opacity:1}
 .luge-table div.on{outline:1px solid var(--brass)}
+
+/* ---------- Mon interface : fonds, stickers, onglets ---------- */
+.ui-bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
+.ui-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.35))}
+html.has-ui-bg .ui-bg{display:block}
+html.has-ui-bg .bg-scene,html.has-ui-bg #bg-fx{display:none}
+html.has-ui-bg body{background:#000}
+.ui-hidden{display:none!important}
+.tn-btn.pin{color:var(--muted)}
+.tn-btn.pin::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--brass)}
+.bn-btn.pin::after{content:"";position:absolute;top:4px;right:calc(50% - 16px);width:5px;height:5px;border-radius:50%;background:var(--brass)}
+@media (max-width:900px){ .bottomnav.crowded{overflow-x:auto;justify-content:flex-start;scrollbar-width:none} .bottomnav.crowded::-webkit-scrollbar{display:none} .bottomnav.crowded .bn-btn{flex:0 0 auto;min-width:56px} }
+#view-salle{position:relative}
+.stk-layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+@media (max-width:600px){ .ui-grip{display:none} .ui-vis{min-width:0;margin-left:2px} .ui-vis span{display:none} .ui-row{gap:6px;padding:8px} .ui-feat{flex-wrap:wrap} }
+.stk{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;transform:rotate(var(--r)) scale(var(--s));transform-origin:50% 50%;
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.stk svg{width:100%;height:100%;display:block}
+@media (max-width:600px){ .stk{width:52px;height:52px;margin:-26px 0 0 -26px} }
+html.stk-editing .stk-layer{pointer-events:auto;outline:2px dashed rgba(230,190,98,.35);outline-offset:-2px;border-radius:14px;cursor:default}
+html.stk-editing .stk{cursor:grab;touch-action:none}
+html.stk-editing .stk.sel{outline:2px solid var(--brass);outline-offset:6px;border-radius:10px}
+.stk-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(760px,calc(100% - 20px));padding:10px;border-radius:16px;background:rgba(14,13,12,.94);border:1px solid rgba(230,190,98,.3);box-shadow:0 20px 50px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.stk-pal{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.stk-pick{flex:none;width:48px;height:48px;padding:5px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer}
+.stk-pick:hover:not(:disabled){border-color:var(--brass)}.stk-pick:disabled{opacity:.35;cursor:not-allowed}
+.stk-pick svg{width:100%;height:100%}
+.stk-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stk-tools .btn.sm{min-width:38px}
+.stk-sp{flex:1}
+.stk-count{font-family:var(--display);font-weight:600;color:var(--brass);margin-right:4px}
+.stk-full{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){ .stk-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))} }
+.btn.sm{padding:6px 10px;font-size:13px;min-height:0}
+.ui-feats{display:grid;gap:8px}
+.ui-feat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2)}
+.ui-feat.own{border-color:rgba(60,197,143,.35)}
+.ui-feat b{display:block}.ui-feat small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.ui-rows{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.ui-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.ui-row.off{opacity:.5}.ui-row.dragging{opacity:.4;border-style:dashed}
+.ui-row b{flex:1;font-weight:600;font-size:14px}
+.ui-grip{cursor:grab;color:var(--faint);letter-spacing:-2px;user-select:none}
+.ui-ic svg{width:18px;height:18px;display:block;color:var(--brass);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stk-hint{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.ui-vis{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:6px}
+@media (min-width:601px){ .ui-vis{min-width:120px} }
+.ui-row b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-sub{margin:16px 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.ui-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ui-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.ui-chip[aria-pressed="true"]{border-color:var(--brass);background:rgba(230,190,98,.14);color:var(--brass)}
+.ui-chip.static{cursor:default}
+.ui-reset{margin-top:14px}
+.ui-bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ui-bgc .btn{padding-left:8px;padding-right:8px;white-space:nowrap}
+.ui-bgc{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2)}
+.ui-bgc.on{border-color:var(--brass)}
+.ui-bgc b{font-size:13.5px}
+.ui-bgc .btn,.ui-bgc .buy-col{width:100%}
+.ui-sw{position:relative;height:74px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ui-sw em{position:absolute;top:6px;left:6px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.55);color:var(--brass)}
+.ui-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ui-pack{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2)}
+.ui-pack.own{border-color:rgba(60,197,143,.35)}
+.ui-pk-row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px;border-radius:8px;background:rgba(255,255,255,.03)}
+.ui-pk-row svg{width:100%;aspect-ratio:1;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+.ui-pk-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ui-pk-foot b{font-size:14px}.ui-pk-foot small{color:var(--muted);flex:1}
+.ui-slots{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.ui-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ui-body .btn{max-width:100%;white-space:normal}
+#ui-body .ui-bgc .btn{white-space:nowrap}
+@media (max-width:600px){ .ui-bgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .ui-sw{height:54px} #ui-body .ui-bgc .btn{font-size:12.5px;padding:8px 4px;min-height:0} .ui-packs{grid-template-columns:1fr} }
 /* ---------- La Cheminée / Le Lac gelé (canvas) ---------- */
 .chem-canvas-wrap{position:relative;z-index:1;width:100%;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(230,190,98,.16),0 20px 40px -20px rgba(0,0,0,.6);background:#060B18}
 .chem-canvas-wrap canvas{display:block;width:100%;touch-action:manipulation}
@@ -1549,6 +1624,7 @@ html.lay-noel .garland::before{content:none!important}
 </head>
 <body>
 <div class="bg-scene" id="bg-scene" aria-hidden="true"></div>
+<div class="ui-bg" id="ui-bg" aria-hidden="true"><canvas id="ui-bg-cv" hidden></canvas></div>
 <canvas id="bg-fx" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Aller au contenu</a>
 
@@ -1704,6 +1780,7 @@ html.lay-noel .garland::before{content:none!important}
     <div class="subtabs" id="subtabs" role="tablist" hidden><span class="st-ind" id="st-ind"></span></div>
     <!-- ===== Salle de jeux ===== -->
     <section class="view" id="view-salle" aria-labelledby="h-salle">
+      <div class="stk-layer" id="stk-layer" aria-hidden="true"></div>
       <header class="home-hero">
         <div><p class="hh-kicker" id="hh-kicker">Bonsoir</p><h2 id="h-salle">Salle de jeux</h2><p class="hh-sub" id="home-hello">9 jeux, des duels entre joueurs et un loto tiré chaque soir.</p></div>
         <button class="btn btn-brass btn-cta" type="button" id="home-resume" hidden></button>
@@ -2025,6 +2102,15 @@ html.lay-noel .garland::before{content:none!important}
         <div class="cs-preview" id="casier-preview" data-noi18n></div>
       </div>
       <div class="stack" id="casier-body"></div>
+    </section>
+
+    <!-- ===== Mon interface ===== -->
+    <section class="view" id="view-interface" aria-labelledby="h-interface">
+      <header class="view-head">
+        <h2 id="h-interface">Mon interface</h2>
+        <p>Faites du site le vôtre : l’ordre des onglets, le fond, des stickers sur la page d’accueil. Chaque option s’achète une fois et reste à vous, même d’une saison à l’autre.</p>
+      </header>
+      <div class="stack" id="ui-body"></div>
     </section>
 
     <!-- ===== Banque ===== -->
@@ -2823,6 +2909,7 @@ const Srv = {
       celebrate();
     }
     if (S.theme !== before.theme) applyTheme(S.theme);
+    Custom.apply();
     if (S.coinSkin !== before.skin) Clicker.renderSkin();
     if (S.equippedBadge !== before.badge) renderUser();
     checkAchievements();
@@ -2910,6 +2997,7 @@ function startSession(name, state, guest, res) {
   applyTheme(S.theme);
   Boost.endedNotice = false;
   renderAll();
+  Custom.apply(true);
   Goals.prime();
   Net.join();
   Crash.restore(res && res.live);
@@ -4873,7 +4961,7 @@ const Season = {
   enforce() {
     if (!user || !this.num() || S.season === this.num()) return;
     const had = S.gamesPlayed > 0 || S.totalClicks > 0;
-    S = normalize(null);
+    S = normalize(null); Custom.edit = null; $('#stk-bar').hidden = true; setTimeout(() => Custom.apply(true));
     S.season = this.num();
     if (had) toast(`Saison ${this.num()} : votre progression repart de zéro. Vos titres d’Héritage restent à vous.`, 'info');
     saveNow(); renderAll();
@@ -5258,6 +5346,7 @@ const BgFx = {
     if (!this.on) this.ctx.clearRect(0, 0, this.w, this.h);
     document.documentElement.classList.toggle('bg-off', !this.on);
     this.renderToggle();
+    if (typeof Custom !== 'undefined' && Custom.bgKind) Custom.bgLoop();
   },
   renderToggle() { const b = $('#me-bg'); if (b) b.textContent = `Fond animé : ${this.on ? 'activé' : 'désactivé'}`; },
   draw(t, dt) {
@@ -5668,7 +5757,9 @@ const Taquin = {
 const COFFRE_ART = ART.coffre;
 const TAQUIN_ART = ART.taquin;
 
-const I18N_DICT = `La Cheminée ⇒ The Chimney
+const I18N_DICT = `Mon interface ⇒ My interface
+Faites du site le vôtre : l’ordre des onglets, le fond, des stickers sur la page d’accueil. Chaque option s’achète une fois et reste à vous, même d’une saison à l’autre. ⇒ Make the site your own: the order of the tabs, the background, stickers on the home page. Each option is bought once and stays yours, even from one season to the next.
+La Cheminée ⇒ The Chimney
 Le Lac gelé ⇒ The Frozen Lake
 Bataille de boules de neige ⇒ Snowball fight
 Boules de neige ⇒ Snowballs
@@ -8217,6 +8308,7 @@ const Casier = {
       if (bo) { Boost.use(Number(bo.dataset.csBoost)); setTimeout(() => this.render(), 800); return; }
       if (e.target.closest('[data-go-shop]')) go('boutique');
       if (e.target.closest('[data-go-pass]')) go('pass');
+      if (e.target.closest('[data-go-ui]')) go('interface');
     });
   },
   wear(tag) {
@@ -8244,7 +8336,8 @@ const Casier = {
     const boostCard = b => `<div class="cs-item"><span class="cs-boost">×${b.mult}</span><small>${L(`Boost ×${b.mult}`, `×${b.mult} boost`)} <span class="muted">· ${S.boostItems[b.mult]}</span></small><em>${L('5 minutes, en réserve', '5 minutes, in reserve')}</em><button type="button" class="btn btn-go" data-cs-boost="${b.mult}">${L('Activer', 'Activate')}</button></div>`;
     return `<div class="panel"><h3 class="panel-title">${L('Thèmes', 'Themes')}</h3><div class="cs-grid">${th.map(themeCard).join('')}</div></div>`
       + `<div class="panel"><h3 class="panel-title">${L('Gemmes du clicker', 'Clicker gems')}</h3><div class="cs-grid">${gm.map(gemCard).join('')}</div></div>`
-      + (bo.length ? `<div class="panel"><h3 class="panel-title">${L('Boosts en réserve', 'Boosts in reserve')}</h3><div class="cs-grid">${bo.map(boostCard).join('')}</div></div>` : '');
+      + (bo.length ? `<div class="panel"><h3 class="panel-title">${L('Boosts en réserve', 'Boosts in reserve')}</h3><div class="cs-grid">${bo.map(boostCard).join('')}</div></div>` : '')
+      + Custom.casierHTML();
   },
   locked() {
     const own = new Set(this.owned().map(t => t.tag)), out = [];
@@ -10384,6 +10477,7 @@ const VIEWS = [
   { id: 'casier', label: 'Casier', group: 'Boutique', icon: 'locker' },
   { id: 'avent', label: 'Calendrier de l’Avent', group: 'Progression', icon: 'star' },
   { id: 'boutique', label: 'Boutique', group: 'Compte', icon: 'bag' },
+  { id: 'interface', label: 'Mon interface', group: 'Compte', icon: 'brush' },
   { id: 'stats', label: 'Statistiques et compte', group: 'Profil', icon: 'bars' },
   { id: 'social', label: 'Tchat et transferts', group: 'Communauté', icon: 'chat' },
   { id: 'admin', label: 'Administration', group: 'Admin', icon: 'shield' }
@@ -10396,7 +10490,7 @@ const HUBS = [
   { id: 'gagner', label: 'Gagner', short: 'Gagner', icon: 'plus', views: ['clicker', 'tir', 'coffre', 'taquin'] },
   { id: 'banque', label: 'Banque', icon: 'vault', views: ['banque'] },
   { id: 'progression', label: 'Progression', short: 'Progrès', icon: 'star', views: ['pass', 'avent', 'objectifs', 'pantheon'] },
-  { id: 'boutique', label: 'Boutique', icon: 'bag', views: ['boutique'] },
+  { id: 'boutique', label: 'Boutique', icon: 'bag', views: ['boutique', 'interface'] },
   { id: 'casier', label: 'Casier', icon: 'locker', views: ['casier'] },
   { id: 'communaute', label: 'Communauté', short: 'Social', icon: 'chat', views: ['social'] },
   { id: 'factions', label: 'Factions', icon: 'flag', views: ['factions'] },
@@ -10412,12 +10506,366 @@ const NavMemory = {
   get(hub) { return this.data[hub]; },
   set(hub, view) { this.data[hub] = view; try { localStorage.setItem('carat_nav', JSON.stringify(this.data)); } catch {} }
 };
+/* =====================================================================
+   MON INTERFACE : onglets, fonds et stickers achetés (le serveur vérifie chaque achat)
+   ===================================================================== */
+const STK_F = 'font-family="Unbounded,Archivo,sans-serif" font-weight="800"';
+const STICKER_PACKS = [
+  { id: 'noel', name: ['Noël', 'Christmas'], price: 20000, items: [
+    ['Sapin', 'Tree', `<rect x="28" y="54" width="8" height="8" fill="#6B4226"/><path d="M32 8 L50 30 H42 L54 46 H44 L56 56 H8 L20 46 H10 L22 30 H14 Z" fill="#1F7A4D"/><path d="M32 8 L50 30 H42 L32 18Z" fill="#2E9460"/><circle cx="26" cy="36" r="2.6" fill="#E04848"/><circle cx="38" cy="44" r="2.6" fill="#F4C542"/><circle cx="30" cy="50" r="2.6" fill="#4AA3E0"/><circle cx="40" cy="31" r="2.2" fill="#F4F7FA"/><path d="M32 1l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#F4C542"/>`],
+    ['Cadeau', 'Gift', `<rect x="10" y="28" width="44" height="30" rx="3" fill="#C8323C"/><rect x="6" y="20" width="52" height="12" rx="3" fill="#E04848"/><rect x="28" y="20" width="8" height="38" fill="#F4C542"/><path d="M32 20 C22 6 10 12 19 20 Z M32 20 C42 6 54 12 45 20 Z" fill="#F4C542" stroke="#C99634" stroke-width="1.2"/>`],
+    ['Bonhomme de neige', 'Snowman', `<circle cx="32" cy="45" r="15" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><circle cx="32" cy="23" r="11" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><rect x="23" y="3" width="18" height="11" rx="2" fill="#222"/><rect x="18" y="12" width="28" height="4" rx="2" fill="#222"/><circle cx="28" cy="21" r="1.6" fill="#222"/><circle cx="36" cy="21" r="1.6" fill="#222"/><path d="M32 24 L41 26 L32 27.5Z" fill="#F08A2C"/><path d="M21 32 H43 V36 H39 V44 H35 V36 H21Z" fill="#C8323C"/><circle cx="32" cy="44" r="1.6" fill="#222"/><circle cx="32" cy="51" r="1.6" fill="#222"/>`],
+    ['Sucre d’orge', 'Candy cane', `<path d="M24 60 V24 A10 10 0 0 1 44 24 V28" fill="none" stroke="#F4F7FA" stroke-width="10" stroke-linecap="round"/><path d="M24 60 V24 A10 10 0 0 1 44 24 V28" fill="none" stroke="#D33A42" stroke-width="10" stroke-dasharray="5 6"/>`],
+    ['Bonnet', 'Santa hat', `<path d="M10 48 C14 26 30 10 48 14 C52 22 50 34 52 46 Z" fill="#C8323C"/><path d="M30 18 C40 14 46 16 48 14 C46 22 44 30 46 40Z" fill="#A3202C"/><rect x="6" y="44" width="52" height="13" rx="6.5" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><circle cx="49" cy="13" r="7" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/>`],
+    ['Boule', 'Bauble', `<rect x="27" y="5" width="10" height="7" rx="1.5" fill="#D9B25A"/><circle cx="32" cy="36" r="22" fill="#2F5FB8"/><path d="M12 30 Q32 40 52 30" stroke="#F4C542" stroke-width="3" fill="none"/><path d="M11 41 Q32 51 53 41" stroke="#F4F7FA" stroke-width="2.2" fill="none" stroke-dasharray="2 4" stroke-linecap="round"/><ellipse cx="23" cy="26" rx="5" ry="3" fill="#fff" opacity=".45" transform="rotate(-30 23 26)"/>`]
+  ] },
+  { id: 'casino', name: ['Casino', 'Casino'], price: 30000, items: [
+    ['Jeton', 'Chip', `<circle cx="32" cy="32" r="27" fill="#C8323C"/><path d="M32 5v9M32 50v9M5 32h9M50 32h9M12.9 12.9l6.4 6.4M44.7 44.7l6.4 6.4M51.1 12.9l-6.4 6.4M19.3 44.7l-6.4 6.4" stroke="#F4F7FA" stroke-width="6"/><circle cx="32" cy="32" r="16" fill="#A3202C" stroke="#F4F7FA" stroke-width="2" stroke-dasharray="3 3"/><text x="32" y="37" text-anchor="middle" ${STK_F} font-size="12" fill="#F4F7FA">100</text>`],
+    ['As de pique', 'Ace of spades', `<rect x="12" y="4" width="40" height="56" rx="5" fill="#FBF8F1" stroke="#CFC6B4" stroke-width="1.5"/><path d="M32 18 C24 28 17 33 21 40 C24 45 30 43 31 39 L28 49 H36 L33 39 C34 43 40 45 43 40 C47 33 40 28 32 18Z" fill="#16181E"/><text x="16" y="15" ${STK_F} font-size="9" fill="#16181E">A</text><text x="48" y="56" text-anchor="end" ${STK_F} font-size="9" fill="#16181E">A</text>`],
+    ['Dés', 'Dice', `<g transform="rotate(-12 21 37)"><rect x="6" y="22" width="30" height="30" rx="6" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><circle cx="14" cy="30" r="3" fill="#C8323C"/><circle cx="21" cy="37" r="3" fill="#C8323C"/><circle cx="28" cy="44" r="3" fill="#C8323C"/></g><g transform="rotate(14 44 26)"><rect x="30" y="12" width="28" height="28" rx="6" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><circle cx="37" cy="19" r="2.8" fill="#16181E"/><circle cx="51" cy="19" r="2.8" fill="#16181E"/><circle cx="37" cy="33" r="2.8" fill="#16181E"/><circle cx="51" cy="33" r="2.8" fill="#16181E"/></g>`],
+    ['Jackpot', 'Jackpot', `<rect x="3" y="16" width="58" height="32" rx="7" fill="#16181E" stroke="#D9B25A" stroke-width="2.5"/><text x="32" y="41" text-anchor="middle" ${STK_F} font-size="20" fill="#E04848" letter-spacing="1">777</text>`],
+    ['Trèfle', 'Clover', `<g fill="#2FAE78"><circle cx="24" cy="23" r="10"/><circle cx="40" cy="23" r="10"/><circle cx="24" cy="39" r="10"/><circle cx="40" cy="39" r="10"/></g><path d="M32 31 Q36 48 46 59" stroke="#1F7A4D" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="31" r="4" fill="#1F7A4D"/>`],
+    ['Sac d’or', 'Money bag', `<path d="M22 14 H42 L38 21 C52 29 57 44 50 54 C46 60 18 60 14 54 C7 44 12 29 26 21Z" fill="#B88A3A"/><path d="M22 14 H42 L38 21 H26Z" fill="#8E6A28"/><text x="32" y="48" text-anchor="middle" ${STK_F} font-size="18" fill="#F6DC93">$</text>`]
+  ] },
+  { id: 'hiver', name: ['Hiver', 'Winter'], price: 30000, items: [
+    ['Flocon', 'Snowflake', `<g stroke="#7FC8F0" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M32 5v54M8.6 18.5l46.8 27M8.6 45.5l46.8-27"/><path d="M25 10l7 7 7-7M25 54l7-7 7 7M9 27l9.5 2.5-2.5-9.5M55 37l-9.5-2.5 2.5 9.5M9 37l9.5-2.5-2.5 9.5M55 27l-9.5 2.5 2.5-9.5"/></g>`],
+    ['Chocolat chaud', 'Hot chocolate', `<path d="M12 24 H46 V44 C46 52 40 58 32 58 H26 C18 58 12 52 12 44Z" fill="#C8323C"/><path d="M46 30 C57 30 57 45 46 45" stroke="#C8323C" stroke-width="5" fill="none"/><ellipse cx="29" cy="24" rx="17" ry="4" fill="#6B3E22"/><circle cx="24" cy="21" r="4" fill="#FBF8F1"/><circle cx="31.5" cy="20" r="4" fill="#FBF8F1"/><path d="M22 14 C20 10 26 8 24 3 M34 14 C32 10 38 8 36 3" stroke="#D6DEE6" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 37 H44" stroke="#F4F7FA" stroke-width="3" stroke-dasharray="4 3"/>`],
+    ['Moufle', 'Mitten', `<path d="M20 52 V28 C20 15 26 7 34 7 C42 7 46 13 46 23 V32 C50 26 59 28 56 37 L48 50 V52Z" fill="#2F5FB8"/><rect x="17" y="49" width="34" height="11" rx="3" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><path d="M24 24 h16 M24 32 h16 M24 40 h16" stroke="#F4F7FA" stroke-width="3" stroke-dasharray="3 3"/>`],
+    ['Luge', 'Sled', `<path d="M4 46 H50 C58 46 61 38 56 33" stroke="#8A5A2E" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="9" y="27" width="42" height="9" rx="2.5" fill="#C8323C"/><path d="M9 31 H51" stroke="#A3202C" stroke-width="1.5"/><path d="M16 36 V46 M30 36 V46 M44 36 V46" stroke="#8A5A2E" stroke-width="3.5"/><path d="M51 28 C58 20 54 12 46 14" stroke="#E6BE62" stroke-width="2" fill="none"/>`],
+    ['Boule à neige', 'Snow globe', `<path d="M14 60 L18 48 H46 L50 60Z" fill="#6B4226"/><circle cx="32" cy="29" r="22" fill="#BFE3F7" stroke="#E8F4FB" stroke-width="2"/><path d="M32 13 L42 33 H22Z" fill="#1F7A4D"/><path d="M12 38 Q32 31 52 38 L50 45 C44 50 20 50 14 45Z" fill="#F4F7FA"/><g fill="#fff"><circle cx="21" cy="21" r="1.6"/><circle cx="43" cy="17" r="1.6"/><circle cx="46" cy="29" r="1.6"/><circle cx="17" cy="31" r="1.6"/><circle cx="34" cy="9" r="1.4"/></g><ellipse cx="22" cy="17" rx="5" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-35 22 17)"/>`],
+    ['Étoile filante', 'Shooting star', `<path d="M4 54 L30 31" stroke="#F4C542" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M12 60 L33 41" stroke="#F6DC93" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M43 6l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L43 30l-9.4 5.1 1.8-10.5-7.7-7.5 10.6-1.5z" fill="#F4C542" stroke="#C99634" stroke-width="1.5" stroke-linejoin="round"/>`]
+  ] },
+  { id: 'animaux', name: ['Animaux', 'Animals'], price: 40000, items: [
+    ['Manchot', 'Penguin', `<ellipse cx="32" cy="39" rx="17" ry="21" fill="#16181E"/><ellipse cx="32" cy="43" rx="11" ry="15" fill="#F4F1EA"/><circle cx="32" cy="19" r="12" fill="#16181E"/><circle cx="27" cy="18" r="3.2" fill="#fff"/><circle cx="37" cy="18" r="3.2" fill="#fff"/><circle cx="27.6" cy="18.6" r="1.6" fill="#111"/><circle cx="36.4" cy="18.6" r="1.6" fill="#111"/><path d="M28 24 L32 29 L36 24Z" fill="#E89A3C"/><path d="M21 59 h9 M34 59 h9" stroke="#E89A3C" stroke-width="4" stroke-linecap="round"/><path d="M20 30 h24" stroke="#8E2C34" stroke-width="4"/>`],
+    ['Renard', 'Fox', `<path d="M7 8 L24 21 H40 L57 8 L55 34 C51 48 41 56 32 59 C23 56 13 48 9 34Z" fill="#E07A2C"/><path d="M13 36 C20 44 26 51 32 59 C38 51 44 44 51 36 C44 40 38 41 32 45 C26 41 20 40 13 36Z" fill="#FBF8F1"/><path d="M11 13 L21 21 L15 26Z M53 13 L43 21 L49 26Z" fill="#3A2016"/><circle cx="24" cy="33" r="2.6" fill="#16181E"/><circle cx="40" cy="33" r="2.6" fill="#16181E"/><circle cx="32" cy="55" r="3" fill="#16181E"/>`],
+    ['Chat', 'Cat', `<path d="M11 7 L24 21 H40 L53 7 L55 34 C55 48 45 58 32 58 C19 58 9 48 9 34Z" fill="#8A8F99"/><path d="M14 13 L21 21 L13 24Z M50 13 L43 21 L51 24Z" fill="#F0A6B0"/><ellipse cx="24" cy="36" rx="3.6" ry="4.6" fill="#B8E06B"/><ellipse cx="40" cy="36" rx="3.6" ry="4.6" fill="#B8E06B"/><ellipse cx="24" cy="36" rx="1.2" ry="3.6" fill="#16181E"/><ellipse cx="40" cy="36" rx="1.2" ry="3.6" fill="#16181E"/><path d="M30 44 h4 l-2 3z" fill="#F0A6B0"/><path d="M6 43 l15 2 M6 50 l15 -1 M58 43 l-15 2 M58 50 l-15 -1" stroke="#F4F7FA" stroke-width="1.4"/>`],
+    ['Hibou', 'Owl', `<path d="M13 27 L15 7 L28 18Z M51 27 L49 7 L36 18Z" fill="#7A5232"/><ellipse cx="32" cy="38" rx="20" ry="22" fill="#7A5232"/><circle cx="24" cy="28" r="9" fill="#F4E3C3"/><circle cx="40" cy="28" r="9" fill="#F4E3C3"/><circle cx="24" cy="28" r="4.6" fill="#16181E"/><circle cx="40" cy="28" r="4.6" fill="#16181E"/><circle cx="25.6" cy="26.4" r="1.4" fill="#fff"/><circle cx="41.6" cy="26.4" r="1.4" fill="#fff"/><path d="M29 36 L32 42 L35 36Z" fill="#E89A3C"/><ellipse cx="32" cy="50" rx="11" ry="8.5" fill="#C8A57A"/><path d="M26 48 q2 2 4 0 M33 48 q2 2 4 0 M29 53 q2 2 4 0" stroke="#7A5232" stroke-width="1.4" fill="none"/>`],
+    ['Ours polaire', 'Polar bear', `<circle cx="16" cy="18" r="7" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><circle cx="48" cy="18" r="7" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><circle cx="16" cy="18" r="3" fill="#E3E9EF"/><circle cx="48" cy="18" r="3" fill="#E3E9EF"/><circle cx="32" cy="36" r="22" fill="#F4F7FA" stroke="#C3CED9" stroke-width="1.5"/><ellipse cx="32" cy="45" rx="10" ry="8" fill="#E3E9EF"/><ellipse cx="32" cy="41" rx="4.2" ry="3" fill="#16181E"/><circle cx="24" cy="32" r="2.4" fill="#16181E"/><circle cx="40" cy="32" r="2.4" fill="#16181E"/><path d="M32 44 v3.5 M28 49 q4 3 8 0" stroke="#16181E" stroke-width="1.6" fill="none"/>`],
+    ['Renne', 'Reindeer', `<path d="M21 15 L16 4 M21 15 L11 10 M20 9 L24 3 M43 15 L48 4 M43 15 L53 10 M44 9 L40 3" stroke="#6B4226" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="15" cy="25" rx="7" ry="3.6" fill="#9A6A3E" transform="rotate(-25 15 25)"/><ellipse cx="49" cy="25" rx="7" ry="3.6" fill="#9A6A3E" transform="rotate(25 49 25)"/><ellipse cx="32" cy="36" rx="16" ry="21" fill="#9A6A3E"/><ellipse cx="32" cy="47" rx="10.5" ry="8.5" fill="#C89A6A"/><circle cx="32" cy="46" r="5.2" fill="#E04848"/><circle cx="30.5" cy="44.5" r="1.5" fill="#fff" opacity=".6"/><circle cx="25" cy="32" r="2.4" fill="#16181E"/><circle cx="39" cy="32" r="2.4" fill="#16181E"/>`]
+  ] },
+  { id: 'luxe', name: ['Luxe', 'Luxury'], price: 75000, items: [
+    ['Diamant', 'Diamond', `<path d="M14 10 H50 L60 24 L32 58 L4 24Z" fill="#9AD8F5"/><path d="M14 10 L22 24 H4Z" fill="#C9EEFF"/><path d="M42 24 L32 58 L60 24Z" fill="#6FBCE0"/><path d="M4 24 H60 M14 10 L22 24 L32 10 L42 24 L50 10 M22 24 L32 58 L42 24" stroke="#E8F7FF" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`],
+    ['Couronne', 'Crown', `<path d="M6 48 L9 18 L22 32 L32 10 L42 32 L55 18 L58 48Z" fill="#E6BE62" stroke="#9A6B1C" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="46" width="52" height="11" rx="2" fill="#C99634"/><circle cx="32" cy="36" r="4" fill="#E04848"/><circle cx="18" cy="40" r="3" fill="#2F5FB8"/><circle cx="46" cy="40" r="3" fill="#2FAE78"/><circle cx="9" cy="18" r="3.2" fill="#F6DC93"/><circle cx="32" cy="10" r="3.2" fill="#F6DC93"/><circle cx="55" cy="18" r="3.2" fill="#F6DC93"/>`],
+    ['Lingot', 'Gold bar', `<path d="M6 46 L17 24 H47 L58 46Z" fill="#E6BE62" stroke="#9A6B1C" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 24 H47 L43 32 H21Z" fill="#F6DC93"/><path d="M6 46 H58 V52 H6Z" fill="#C99634"/><text x="32" y="43" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="7.5" fill="#9A6B1C">999.9</text>`],
+    ['Bague', 'Ring', `<circle cx="32" cy="41" r="16" fill="none" stroke="#E6BE62" stroke-width="5.5"/><circle cx="32" cy="41" r="16" fill="none" stroke="#F6DC93" stroke-width="1.5" stroke-dasharray="10 40"/><path d="M23 20 L27.5 11 H36.5 L41 20 L32 30Z" fill="#9AD8F5" stroke="#E8F7FF" stroke-width="1.3" stroke-linejoin="round"/>`],
+    ['Champagne', 'Champagne', `<path d="M28 4 H36 V16 C36 20 42 22 42 30 V59 H22 V30 C22 22 28 20 28 16Z" fill="#1F4A3A"/><rect x="27" y="3" width="10" height="11" rx="1" fill="#E6BE62"/><rect x="22" y="34" width="20" height="14" fill="#FBF8F1"/><text x="32" y="43.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="6" fill="#9A6B1C">CARAT</text><g fill="#F6DC93"><circle cx="46" cy="8" r="2"/><circle cx="51" cy="16" r="1.5"/><circle cx="18" cy="10" r="1.6"/></g>`],
+    ['Trophée', 'Trophy', `<path d="M18 12 C7 12 7 27 20 29 M46 12 C57 12 57 27 44 29" stroke="#E6BE62" stroke-width="3.5" fill="none"/><path d="M18 7 H46 V22 C46 32 40 38 32 38 C24 38 18 32 18 22Z" fill="#E6BE62" stroke="#9A6B1C" stroke-width="1.5"/><rect x="29" y="38" width="6" height="10" fill="#C99634"/><rect x="19" y="48" width="26" height="11" rx="2" fill="#5A3A24"/><path d="M32 13l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#FBF8F1"/>`]
+  ] }
+];
+const stickerSVG = id => { const [pk, n] = id.split('_'), p = STICKER_PACKS.find(x => x.id === pk), it = p && p.items[Number(n)]; return it ? `<svg viewBox="0 0 64 64" aria-hidden="true">${it[2]}</svg>` : ''; };
+const stickerName = id => { const [pk, n] = id.split('_'), p = STICKER_PACKS.find(x => x.id === pk), it = p && p.items[Number(n)]; return it ? L(it[0], it[1]) : ''; };
+const UI_FEATURES = [
+  { id: 'tabs_order', price: 250000, name: ['Réorganiser les onglets', 'Reorder tabs'], desc: ['Changez l’ordre des onglets du menu.', 'Change the order of the menu tabs.'] },
+  { id: 'tabs_hide', price: 100000, name: ['Masquer des onglets', 'Hide tabs'], desc: ['Retirez du menu les onglets que vous n’utilisez pas. Accueil, Boutique et Casier restent toujours visibles.', 'Remove the tabs you don’t use from the menu. Home, Shop and Locker always stay visible.'] },
+  { id: 'tabs_pin', price: 150000, name: ['Épingler 3 jeux', 'Pin 3 games'], desc: ['Vos jeux favoris directement dans le menu.', 'Your favourite games right in the menu.'] }
+];
+const UI_BGS = [
+  { id: 'nuit', price: 50000, name: ['Nuit', 'Night'], css: '#0A0C14' },
+  { id: 'bordeaux', price: 50000, name: ['Bordeaux', 'Burgundy'], css: '#22090F' },
+  { id: 'foret', price: 50000, name: ['Forêt', 'Forest'], css: '#0B1A13' },
+  { id: 'ardoise', price: 50000, name: ['Ardoise', 'Slate'], css: '#181B21' },
+  { id: 'aube', price: 100000, name: ['Aube', 'Dawn'], css: 'linear-gradient(180deg,#160D28 0%,#3E1F3A 55%,#6E3A30 100%)' },
+  { id: 'lagon', price: 150000, name: ['Lagon', 'Lagoon'], css: 'linear-gradient(160deg,#03171F 0%,#0A3C46 60%,#0F5F5B 100%)' },
+  { id: 'crepuscule', price: 150000, name: ['Crépuscule', 'Dusk'], css: 'linear-gradient(180deg,#0C1229 0%,#311D46 50%,#8A3F32 100%)' },
+  { id: 'or_noir', price: 200000, name: ['Or noir', 'Black gold'], css: 'radial-gradient(120% 80% at 50% 0%,#3A2A10 0%,#100C06 60%,#050403 100%)' },
+  { id: 'etoiles', price: 500000, anim: true, name: ['Ciel étoilé', 'Starry sky'], css: 'radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 70%,#fff,transparent),linear-gradient(180deg,#02040C,#0B1630)' },
+  { id: 'sous_bois', price: 750000, anim: true, name: ['Forêt sous la neige', 'Snowy forest'], css: 'linear-gradient(180deg,#0A1422 0%,#1C2E44 60%,#0B1520 61%,#0B1520 100%)' },
+  { id: 'aurore', price: 1000000, anim: true, name: ['Aurore boréale', 'Northern lights'], css: 'radial-gradient(80% 40% at 40% 30%,rgba(80,230,170,.45),transparent),radial-gradient(60% 30% at 70% 20%,rgba(140,110,240,.35),transparent),linear-gradient(180deg,#020810,#071A26)' },
+  { id: 'pieces', price: 1500000, anim: true, name: ['Pluie de pièces', 'Coin rain'], css: 'radial-gradient(6px 4px at 30% 30%,#F6DC93,transparent),radial-gradient(6px 4px at 70% 55%,#E6BE62,transparent),radial-gradient(5px 3px at 50% 80%,#F6DC93,transparent),linear-gradient(180deg,#0B0A08,#1A140A)' },
+  { id: 'casino', price: 2000000, anim: true, name: ['Casino la nuit', 'Casino by night'], css: 'radial-gradient(12px 12px at 25% 35%,rgba(230,190,98,.6),transparent),radial-gradient(16px 16px at 70% 60%,rgba(226,85,99,.5),transparent),radial-gradient(10px 10px at 50% 25%,rgba(60,197,143,.5),transparent),radial-gradient(90% 70% at 50% 50%,#2A0B12,#08060A)' }
+];
+const UI_FREE_SLOTS = 3, UI_MAX_SLOTS = 20;
+const uiSlotPrice = extra => Math.round(10000 * Math.pow(1.5, extra) / 1000) * 1000;
+const UI_LOCKED = ['accueil', 'boutique', 'casier'];
+ICONS.brush = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M3.5 20.5c3 0 5.5-1 5.5-4a3 3 0 0 0-6 0c0 1.6-.8 3-.8 4z"/><path d="M8.6 14.6 19.8 3.4a1.9 1.9 0 0 1 2.7 2.7L11.3 17.3"/><path d="M3.5 20.5c3 0 5.5-1 5.5-4a3 3 0 0 0-6 0c0 1.6-.8 3-.8 4z"/></svg>';
+
+const Custom = {
+  sig: '', saveT: 0, edit: null, sel: -1, drag: null,
+  ui() { const u = (S && S.ui) || {}; return { order: u.order || [], hidden: u.hidden || [], pins: u.pins || [], bg: u.bg || '', stickers: u.stickers || [], slots: u.slots || 0 }; },
+  owns(key) { return !!(S && S.inventory && S.inventory['ui_' + key]); },
+  slots() { return UI_FREE_SLOTS + this.ui().slots; },
+  init() {
+    $('#view-interface').addEventListener('click', e => this.click(e));
+    $('#view-interface').addEventListener('change', e => { const c = e.target.closest('[data-ui-hide]'); if (c) this.setHidden(c.dataset.uiHide, !c.checked); });
+    // glisser-déposer des onglets (souris) ; les flèches servent sur mobile et au clavier
+    const list = $('#view-interface');
+    list.addEventListener('dragstart', e => { const r = e.target.closest('[data-ui-row]'); if (r) { this.dragId = r.dataset.uiRow; r.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; } });
+    list.addEventListener('dragend', e => { const r = e.target.closest('[data-ui-row]'); if (r) r.classList.remove('dragging'); });
+    list.addEventListener('dragover', e => { if (this.dragId && e.target.closest('[data-ui-row]')) e.preventDefault(); });
+    list.addEventListener('drop', e => { const r = e.target.closest('[data-ui-row]'); if (!r || !this.dragId) return; e.preventDefault(); this.moveTo(this.dragId, r.dataset.uiRow); this.dragId = null; });
+    // couche des stickers sur l'accueil
+    const layer = $('#stk-layer');
+    layer.addEventListener('pointerdown', e => this.down(e));
+    window.addEventListener('pointermove', e => this.move(e));
+    window.addEventListener('pointerup', () => { this.drag = null; });
+    $('#stk-bar').addEventListener('click', e => this.barClick(e));
+    window.addEventListener('resize', () => { if (this.bgKind) this.bgResize(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && this.bgKind) this.bgLoop(); });
+  },
+  /* ----- appliquer ce que le joueur possède ----- */
+  apply(force) {
+    const sig = JSON.stringify([this.ui(), user || '', !!Cloud.admin]);
+    if (sig === this.sig && !force) return; this.sig = sig;
+    this.applyNav(); this.applyBg(); if (!this.edit) this.renderStickers();
+    if (currentView === 'interface') this.render();
+  },
+  hubOrder() {
+    const u = this.ui(), base = HUBS.filter(h => !h.noTab).map(h => h.id);
+    return [...u.order.filter(id => base.includes(id)), ...base.filter(id => !u.order.includes(id))];
+  },
+  applyNav() {
+    const u = this.ui(), order = this.hubOrder();
+    for (const [box, cls] of [[$('#topnav'), 'tn-btn'], [$('#bottomnav'), 'bn-btn']]) {
+      if (!box) continue;
+      box.querySelectorAll('[data-pin]').forEach(b => b.remove());
+      const ind = box.querySelector('.tn-ind');
+      order.forEach(id => { const b = box.querySelector(`[data-hub="${id}"]`); if (b) { box.insertBefore(b, ind); b.classList.toggle('ui-hidden', u.hidden.includes(id)); } });
+      u.pins.forEach(v => {
+        const vv = VIEWS.find(x => x.id === v); if (!vv || !isGameView(v)) return;
+        const lob = LOBBY.find(g => g.id === v); if (lob && lob.seasonal && SEASON_INFO && !Season.has(v)) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = cls + ' pin'; b.dataset.pin = v;
+        b.innerHTML = `${ICONS[vv.icon] || ''}<span>${esc(lob ? lob.name : vv.label)}</span>`; b.title = L('Jeu épinglé', 'Pinned game');
+        box.insertBefore(b, ind);
+      });
+      const n = box.querySelectorAll(`.${cls}:not(.ui-hidden):not([hidden])`).length;
+      box.classList.toggle('crowded', n > 9);
+    }
+    this.markPins();
+    requestAnimationFrame(placeIndicators);
+  },
+  markPins() {
+    const pinned = $$('[data-pin]').some(b => b.dataset.pin === currentView);
+    $$('[data-pin]').forEach(b => b.setAttribute('aria-current', b.dataset.pin === currentView ? 'page' : 'false'));
+    if (pinned) $$('[data-hub]').forEach(b => b.setAttribute('aria-current', 'false'));
+  },
+  /* ----- fond ----- */
+  applyBg() {
+    const id = this.ui().bg, bg = UI_BGS.find(b => b.id === id), box = $('#ui-bg');
+    document.documentElement.classList.toggle('has-ui-bg', !!bg);
+    box.style.background = bg && !bg.anim ? bg.css : bg ? '#000' : '';
+    this.bgKind = bg && bg.anim ? bg.id : null;
+    $('#ui-bg-cv').hidden = !this.bgKind;
+    if (this.bgKind) { this.bgResize(); this.bgSeed(); this.bgLoop(); }
+  },
+  bgResize() { const c = $('#ui-bg-cv'); c.width = innerWidth; c.height = innerHeight; this.bw = innerWidth; this.bh = innerHeight; this.bgSeed(); this.bgDraw(performance.now(), 0); },
+  bgSeed() {
+    const W = this.bw || innerWidth, H = this.bh || innerHeight, R = Math.random;
+    this.bp = { stars: Array.from({ length: Math.round(W * H / 6000) }, () => ({ x: R() * W, y: R() * H, r: 0.4 + R() * 1.3, p: R() * 6.28, s: 0.5 + R() * 2 })),
+      flakes: Array.from({ length: 140 }, () => ({ x: R() * W, y: R() * H, r: 0.8 + R() * 2.4, v: 14 + R() * 40, p: R() * 6.28 })),
+      coins: Array.from({ length: 34 }, () => ({ x: R() * W, y: R() * H, r: 6 + R() * 12, v: 30 + R() * 70, p: R() * 6.28, w: 2 + R() * 3 })),
+      bokeh: Array.from({ length: 26 }, () => ({ x: R() * W, y: R() * H, r: 20 + R() * 70, c: ['230,190,98', '226,85,99', '60,197,143', '120,140,255'][Math.floor(R() * 4)], vx: (R() - 0.5) * 12, vy: (R() - 0.5) * 8, p: R() * 6.28 })),
+      trees: [0.55, 0.7, 0.86].map((lv, i) => { let s = ''; for (let x = -20; x < W + 40; x += 18 + (i * 7) + R() * 26) { const h = H * (0.12 + i * 0.07) * (0.6 + R() * 0.6), y = H * lv + R() * 10, w = h * 0.3; s += `M${x - w} ${y}L${x} ${y - h}L${x + w} ${y}Z`; } return new Path2D(s); }),
+      shoot: 0 };
+  },
+  bgLoop() {
+    if (this.bgRaf) return;
+    let last = performance.now();
+    const f = t => { this.bgRaf = 0; if (!this.bgKind || document.hidden) return; if (t - last >= 33) { this.bgDraw(t, Math.min(0.1, (t - last) / 1000)); last = t; } if (BgFx.on && !reducedMotion) this.bgRaf = requestAnimationFrame(f); };
+    this.bgRaf = requestAnimationFrame(f);
+  },
+  bgDraw(t, dt) {
+    const c = $('#ui-bg-cv'), x = c.getContext('2d'), W = this.bw, H = this.bh, p = this.bp, k = this.bgKind; if (!k || !p) return;
+    const grad = (stops, y0 = 0, y1 = H) => { const g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+    const stars = (a = 1) => { x.fillStyle = '#fff'; for (const s of p.stars) { x.globalAlpha = a * (0.35 + 0.45 * Math.sin(t * 0.001 * s.s + s.p)); x.fillRect(s.x, s.y, s.r, s.r); } x.globalAlpha = 1; };
+    if (k === 'etoiles') {
+      x.fillStyle = grad([[0, '#02040C'], [1, '#0D1A36']]); x.fillRect(0, 0, W, H); stars();
+      if (!p.shoot && Math.random() < dt * 0.15) p.shoot = { x: Math.random() * W * 0.7, y: Math.random() * H * 0.4, t };
+      if (p.shoot) { const a = (t - p.shoot.t) / 900; if (a > 1) p.shoot = 0; else { const sx = p.shoot.x + a * 420, sy = p.shoot.y + a * 160, g = x.createLinearGradient(sx, sy, sx - 140, sy - 54); g.addColorStop(0, `rgba(255,255,255,${1 - a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.strokeStyle = g; x.lineWidth = 2; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx - 140, sy - 54); x.stroke(); } }
+    } else if (k === 'sous_bois') {
+      x.fillStyle = grad([[0, '#08111E'], [0.7, '#1C2E44'], [1, '#2A3E56']]); x.fillRect(0, 0, W, H); stars(0.5);
+      ['#152238', '#0F1A2B', '#09111C'].forEach((col, i) => { x.fillStyle = col; x.fill(p.trees[i]); });
+      x.fillStyle = '#0A121D'; x.fillRect(0, H * 0.86, W, H);
+      x.fillStyle = '#fff';
+      for (const f of p.flakes) { f.y += f.v * dt; f.x += Math.sin(t * 0.001 + f.p) * 12 * dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } x.globalAlpha = 0.35 + f.r / 5; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); }
+      x.globalAlpha = 1;
+    } else if (k === 'aurore') {
+      x.fillStyle = grad([[0, '#020810'], [1, '#06202A']]); x.fillRect(0, 0, W, H); stars(0.7);
+      x.globalCompositeOperation = 'lighter';
+      [['80,230,170', 0.22, 0], ['120,110,240', 0.18, 2], ['60,200,220', 0.14, 4]].forEach(([col, a, o]) => {
+        const base = H * (0.22 + o * 0.03); x.beginPath();
+        for (let i = 0; i <= 40; i++) { const xx = i / 40 * W, yy = base + Math.sin(i * 0.35 + t * 0.0004 + o) * H * 0.06 + Math.sin(i * 0.9 + t * 0.0007) * H * 0.02; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); }
+        for (let i = 40; i >= 0; i--) { const xx = i / 40 * W, yy = base + H * 0.22 + Math.sin(i * 0.3 + t * 0.0005 + o) * H * 0.05; x.lineTo(xx, yy); }
+        const g = x.createLinearGradient(0, base - H * 0.06, 0, base + H * 0.28); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.25, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+        x.fillStyle = g; x.fill();
+      });
+      x.globalCompositeOperation = 'source-over';
+    } else if (k === 'pieces') {
+      x.fillStyle = grad([[0, '#0B0A08'], [1, '#1E160A']]); x.fillRect(0, 0, W, H);
+      for (const cn of p.coins) {
+        cn.y += cn.v * dt; cn.p += cn.w * dt; if (cn.y > H + 30) { cn.y = -30; cn.x = Math.random() * W; }
+        const sx = Math.abs(Math.cos(cn.p)) * cn.r + 1, g = x.createLinearGradient(cn.x - sx, cn.y, cn.x + sx, cn.y);
+        g.addColorStop(0, '#9A6B1C'); g.addColorStop(0.5, '#F6DC93'); g.addColorStop(1, '#C99634');
+        x.globalAlpha = 0.35 + cn.r / 30; x.fillStyle = g; x.beginPath(); x.ellipse(cn.x, cn.y, sx, cn.r, 0, 0, 6.28); x.fill();
+      }
+      x.globalAlpha = 1;
+    } else if (k === 'casino') {
+      const g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7); g.addColorStop(0, '#2A0B12'); g.addColorStop(1, '#07050A');
+      x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+      for (const b of p.bokeh) {
+        b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < -b.r) b.x = W + b.r; if (b.x > W + b.r) b.x = -b.r; if (b.y < -b.r) b.y = H + b.r; if (b.y > H + b.r) b.y = -b.r;
+        const a = 0.08 + 0.06 * Math.sin(t * 0.0012 + b.p), rg = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        rg.addColorStop(0, `rgba(${b.c},${a * 1.6})`); rg.addColorStop(0.7, `rgba(${b.c},${a})`); rg.addColorStop(1, `rgba(${b.c},0)`);
+        x.fillStyle = rg; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 6.28); x.fill();
+      }
+      x.globalCompositeOperation = 'source-over';
+    }
+  },
+  /* ----- stickers sur l'accueil ----- */
+  renderStickers() {
+    const list = this.edit ? this.edit : this.ui().stickers, layer = $('#stk-layer'); if (!layer) return;
+    layer.innerHTML = list.map((s, i) => `<div class="stk${this.edit && i === this.sel ? ' sel' : ''}" data-stk="${i}" style="left:${(s.x * 100).toFixed(2)}%;top:${(s.y * 100).toFixed(2)}%;--r:${s.r || 0}deg;--s:${s.s || 1}" title="${esc(stickerName(s.p))}">${stickerSVG(s.p)}</div>`).join('');
+    document.documentElement.classList.toggle('stk-editing', !!this.edit);
+    if (this.edit) this.renderBar();
+  },
+  startEdit() {
+    if (!user) return showAuth();
+    if (!STICKER_PACKS.some(p => this.owns('pack_' + p.id))) return toast(L('Achetez d’abord un pack de stickers.', 'Buy a sticker pack first.'), 'info');
+    this.edit = this.ui().stickers.map(s => ({ ...s })); this.sel = this.edit.length - 1;
+    $('#stk-bar').hidden = false; go('salle'); this.renderStickers();
+  },
+  async endEdit(save) {
+    if (!this.edit) return;
+    const list = this.edit;
+    if (save) {
+      const res = await Srv.act('ui_save', { ui: { ...this.ui(), stickers: list } });
+      if (!res) return;
+      toast(L('Stickers enregistrés.', 'Stickers saved.'), 'success');
+    }
+    this.edit = null; this.sel = -1; $('#stk-bar').hidden = true; this.renderStickers();
+  },
+  renderBar() {
+    const own = STICKER_PACKS.filter(p => this.owns('pack_' + p.id)), n = this.edit.length, max = this.slots(), s = this.edit[this.sel];
+    $('#stk-bar').innerHTML = `<p class="stk-hint">${L('Touchez un sticker pour l’ajouter, puis faites-le glisser où vous voulez.', 'Tap a sticker to add it, then drag it wherever you like.')}</p><div class="stk-pal" role="list">${own.map(p => p.items.map((it, i) => `<button type="button" class="stk-pick" data-stk-add="${p.id}_${i}" title="${esc(L(it[0], it[1]))}"${n >= max ? ' disabled' : ''}>${stickerSVG(p.id + '_' + i)}</button>`).join('')).join('')}</div>
+      <div class="stk-tools">
+        <span class="stk-count">${n} / ${max}</span>
+        <button type="button" class="btn btn-ghost sm" data-stk-do="rl" ${s ? '' : 'disabled'} aria-label="${L('Tourner à gauche', 'Rotate left')}">↺</button>
+        <button type="button" class="btn btn-ghost sm" data-stk-do="rr" ${s ? '' : 'disabled'} aria-label="${L('Tourner à droite', 'Rotate right')}">↻</button>
+        <button type="button" class="btn btn-ghost sm" data-stk-do="sm" ${s ? '' : 'disabled'} aria-label="${L('Plus petit', 'Smaller')}">−</button>
+        <button type="button" class="btn btn-ghost sm" data-stk-do="lg" ${s ? '' : 'disabled'} aria-label="${L('Plus grand', 'Bigger')}">+</button>
+        <button type="button" class="btn btn-ghost sm" data-stk-do="del" ${s ? '' : 'disabled'}>${L('Retirer', 'Remove')}</button>
+        <span class="stk-sp"></span>
+        <button type="button" class="btn btn-ghost sm" data-stk-do="cancel">${L('Annuler', 'Cancel')}</button>
+        <button type="button" class="btn btn-brass sm" data-stk-do="save">${L('Enregistrer', 'Save')}</button>
+      </div>${n >= max ? `<p class="stk-full">${L(`Tous vos emplacements sont pris. Un emplacement de plus coûte ${money(uiSlotPrice(this.ui().slots))} dans Mon interface.`, `All your slots are used. One more slot costs ${money(uiSlotPrice(this.ui().slots))} in My interface.`)}</p>` : ''}`;
+  },
+  barClick(e) {
+    const add = e.target.closest('[data-stk-add]');
+    if (add && this.edit && this.edit.length < this.slots()) {
+      const layer = $('#stk-layer').getBoundingClientRect(), cy = (innerHeight * 0.45 - layer.top) / Math.max(1, layer.height);
+      this.edit.push({ p: add.dataset.stkAdd, x: 0.5 + (Math.random() - 0.5) * 0.2, y: Math.min(0.95, Math.max(0.03, cy + (Math.random() - 0.5) * 0.05)), r: Math.round((Math.random() - 0.5) * 24), s: 1 });
+      this.sel = this.edit.length - 1; this.renderStickers(); return;
+    }
+    const b = e.target.closest('[data-stk-do]'); if (!b) return;
+    const s = this.edit && this.edit[this.sel], d = b.dataset.stkDo;
+    if (d === 'save') return this.endEdit(true);
+    if (d === 'cancel') return this.endEdit(false);
+    if (!s) return;
+    if (d === 'rl') s.r = Math.max(-180, s.r - 15); if (d === 'rr') s.r = Math.min(180, s.r + 15);
+    if (d === 'sm') s.s = Math.max(0.5, Math.round((s.s - 0.15) * 100) / 100); if (d === 'lg') s.s = Math.min(2.5, Math.round((s.s + 0.15) * 100) / 100);
+    if (d === 'del') { this.edit.splice(this.sel, 1); this.sel = this.edit.length - 1; }
+    this.renderStickers();
+  },
+  down(e) {
+    if (!this.edit) return;
+    const el = e.target.closest('[data-stk]'); if (!el) { this.sel = -1; this.renderStickers(); return; }
+    e.preventDefault(); this.sel = Number(el.dataset.stk);
+    const r = $('#stk-layer').getBoundingClientRect(), s = this.edit[this.sel];
+    this.drag = { dx: e.clientX - (r.left + s.x * r.width), dy: e.clientY - (r.top + s.y * r.height) };
+    $$('#stk-layer .stk').forEach(n => n.classList.toggle('sel', Number(n.dataset.stk) === this.sel)); this.renderBar();
+  },
+  move(e) {
+    if (!this.drag || !this.edit) return;
+    const r = $('#stk-layer').getBoundingClientRect(), s = this.edit[this.sel]; if (!s) return;
+    s.x = Math.min(1, Math.max(0, (e.clientX - this.drag.dx - r.left) / r.width));
+    s.y = Math.min(1, Math.max(0, (e.clientY - this.drag.dy - r.top) / r.height));
+    const el = $(`#stk-layer [data-stk="${this.sel}"]`); if (el) { el.style.left = (s.x * 100) + '%'; el.style.top = (s.y * 100) + '%'; }
+  },
+  /* ----- onglets ----- */
+  draft() { return JSON.parse(JSON.stringify(this.ui())); },
+  saveSoon(u) { // aperçu immédiat, enregistrement juste après
+    S.ui = { ...S.ui, ...u }; this.apply(true);
+    clearTimeout(this.saveT); this.saveT = setTimeout(() => Srv.act('ui_save', { ui: this.ui() }, { quiet: false }), 500);
+  },
+  moveTo(id, target) { const o = this.hubOrder(), a = o.indexOf(id), b = o.indexOf(target); if (a < 0 || b < 0 || a === b) return; o.splice(a, 1); o.splice(b, 0, id); this.saveSoon({ order: o }); },
+  shift(id, dir) { const o = this.hubOrder(), a = o.indexOf(id), b = a + dir; if (a < 0 || b < 0 || b >= o.length) return; [o[a], o[b]] = [o[b], o[a]]; this.saveSoon({ order: o }); },
+  setHidden(id, hide) { if (UI_LOCKED.includes(id)) return; const h = this.ui().hidden.filter(x => x !== id); if (hide) h.push(id); this.saveSoon({ hidden: h }); },
+  togglePin(id) {
+    const p = this.ui().pins.filter(x => x !== id);
+    if (p.length === this.ui().pins.length) { if (p.length >= 3) return toast(L('Trois jeux au maximum : retirez-en un d’abord.', 'Three games at most: remove one first.'), 'info'); p.push(id); }
+    this.saveSoon({ pins: p });
+  },
+  /* ----- achats ----- */
+  async buy(id, btn) {
+    if (!user) return showAuth();
+    if (btn) btn.disabled = true;
+    const res = await Srv.act('ui_buy', { id });
+    if (btn) btn.disabled = false;
+    if (!res) return;
+    celebrate();
+    toast(id === 'slot' ? L(`Emplacement ajouté : ${res.slots} stickers maximum.`, `Slot added: up to ${res.slots} stickers.`) : L('Achat effectué. Il est rangé dans votre casier.', 'Purchase done. It’s in your locker.'), 'success');
+    this.apply(true); this.render();
+    if (this.edit) this.renderBar();
+  },
+  click(e) {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.uiBuy) return this.buy(b.dataset.uiBuy, b);
+    if (b.dataset.uiBg != null) { if (b.dataset.uiBg && !this.owns('bg_' + b.dataset.uiBg)) return; this.saveSoon({ bg: b.dataset.uiBg }); return; }
+    if (b.dataset.uiUp) return this.shift(b.dataset.uiUp, -1);
+    if (b.dataset.uiDown) return this.shift(b.dataset.uiDown, 1);
+    if (b.dataset.uiPin) return this.togglePin(b.dataset.uiPin);
+    if (b.dataset.uiReset != null) { this.saveSoon({ order: [], hidden: [], pins: [] }); toast(L('Menu remis comme à l’origine.', 'Menu back to the original layout.'), 'info'); return; }
+    if (b.dataset.uiStickers != null) return this.startEdit();
+    if (b.dataset.uiClear != null) { this.saveSoon({ stickers: [] }); toast(L('Stickers retirés de l’accueil.', 'Stickers removed from the home page.'), 'info'); return; }
+  },
+  btn(price, attr, owned, label) {
+    if (owned) return `<span class="done-mark">${L('Acquis', 'Owned')}</span>`;
+    return user ? priceButton(price, attr, label || L('Acheter', 'Buy')) : `<button class="btn btn-ghost" type="button" disabled>${money(price)}</button>`;
+  },
+  render() {
+    const box = $('#ui-body'); if (!box) return;
+    const u = this.ui(), anyTab = UI_FEATURES.some(f => this.owns(f.id));
+    // 1. onglets
+    const hubs = this.hubOrder().filter(id => id !== 'admin' || Cloud.admin).map(id => HUBS.find(h => h.id === id));
+    const rows = hubs.map((h, i) => `<li class="ui-row${u.hidden.includes(h.id) ? ' off' : ''}" data-ui-row="${h.id}" ${this.owns('tabs_order') ? 'draggable="true"' : ''}>
+        ${this.owns('tabs_order') ? `<span class="ui-grip" aria-hidden="true">⋮⋮</span>` : ''}<span class="ui-ic">${ICONS[h.icon]}</span><b>${esc(L(h.label, h.label))}</b>
+        ${this.owns('tabs_order') ? `<button type="button" class="btn btn-ghost sm" data-ui-up="${h.id}" ${i ? '' : 'disabled'} aria-label="${L('Monter', 'Move up')}">↑</button><button type="button" class="btn btn-ghost sm" data-ui-down="${h.id}" ${i < hubs.length - 1 ? '' : 'disabled'} aria-label="${L('Descendre', 'Move down')}">↓</button>` : ''}
+        ${this.owns('tabs_hide') ? `<label class="ui-vis"><input type="checkbox" data-ui-hide="${h.id}" ${u.hidden.includes(h.id) ? '' : 'checked'} ${UI_LOCKED.includes(h.id) ? 'disabled' : ''}><span>${UI_LOCKED.includes(h.id) ? L('Toujours visible', 'Always visible') : L('Visible', 'Visible')}</span></label>` : ''}
+      </li>`).join('');
+    const games = LOBBY.filter(g => VIEWS.some(v => v.id === g.id) && (!g.seasonal || !SEASON_INFO || Season.has(g.id)));
+    const pins = this.owns('tabs_pin') ? `<h4 class="ui-sub">${L(`Jeux épinglés (${u.pins.length} sur 3)`, `Pinned games (${u.pins.length} of 3)`)}</h4><div class="ui-chips">${games.map(g => `<button type="button" class="ui-chip" data-ui-pin="${g.id}" aria-pressed="${u.pins.includes(g.id)}">${esc(g.name)}</button>`).join('')}</div>` : '';
+    const feat = UI_FEATURES.map(f => `<div class="ui-feat${this.owns(f.id) ? ' own' : ''}"><div><b>${L(...f.name)}</b><small>${L(...f.desc)}</small></div>${this.btn(f.price, `data-ui-buy="${f.id}"`, this.owns(f.id))}</div>`).join('');
+    // 2. fonds
+    const bgCard = b => { const own = !b || this.owns('bg_' + b.id), on = (b ? b.id : '') === u.bg;
+      return `<div class="ui-bgc${on ? ' on' : ''}"><span class="ui-sw" style="background:${b ? b.css : 'var(--bg)'}">${b && b.anim ? `<em>${L('Animé', 'Animated')}</em>` : ''}</span><b>${b ? L(...b.name) : L('Fond d’origine', 'Original background')}</b>
+        ${on ? `<span class="done-mark">${L('Utilisé', 'In use')}</span>` : own ? `<button type="button" class="btn btn-ghost sm" data-ui-bg="${b ? b.id : ''}">${L('Utiliser', 'Use')}</button>` : this.btn(b.price, `data-ui-buy="bg_${b.id}"`, false, ' ')}</div>`; };
+    // 3. stickers
+    const packs = STICKER_PACKS.map(p => `<div class="ui-pack${this.owns('pack_' + p.id) ? ' own' : ''}"><div class="ui-pk-row">${p.items.map((_, i) => stickerSVG(p.id + '_' + i)).join('')}</div><div class="ui-pk-foot"><b>${L(...p.name)}</b><small>${L('6 stickers', '6 stickers')}</small>${this.btn(p.price, `data-ui-buy="pack_${p.id}"`, this.owns('pack_' + p.id))}</div></div>`).join('');
+    const extra = u.slots, full = UI_FREE_SLOTS + extra >= UI_MAX_SLOTS, anyPack = STICKER_PACKS.some(p => this.owns('pack_' + p.id));
+    box.innerHTML = `
+      <div class="panel"><h3 class="panel-title">${L('Onglets du menu', 'Menu tabs')}</h3><div class="ui-feats">${feat}</div>
+        ${anyTab && user ? `<ul class="ui-rows">${rows}</ul>${pins}<button type="button" class="btn btn-ghost sm ui-reset" data-ui-reset>${L('Revenir au menu d’origine (gratuit)', 'Back to the original menu (free)')}</button>` : ''}</div>
+      <div class="panel"><h3 class="panel-title">${L('Fond du site', 'Site background')}</h3><p class="hint">${L('Les fonds animés suivent le réglage « Fond animé » du menu du profil.', 'Animated backgrounds follow the “Animated background” setting in the profile menu.')}</p><div class="ui-bgs">${bgCard(null)}${UI_BGS.map(bgCard).join('')}</div></div>
+      <div class="panel"><h3 class="panel-title">${L('Stickers', 'Stickers')}</h3><p class="hint">${L('Collez vos stickers où vous voulez sur la page d’accueil, tournez-les, agrandissez-les. Ils ne bloquent jamais les boutons.', 'Stick them anywhere on the home page, rotate them, resize them. They never block buttons.')}</p>
+        <div class="ui-packs">${packs}</div>
+        <div class="ui-slots"><span>${L(`Emplacements : ${u.stickers.length} utilisé${u.stickers.length > 1 ? 's' : ''} sur ${this.slots()}`, `Slots: ${u.stickers.length} used of ${this.slots()}`)}</span>
+          ${full ? `<span class="done-mark">${L('Maximum atteint', 'Maximum reached')}</span>` : this.btn(uiSlotPrice(extra), 'data-ui-buy="slot"', false, L('Un emplacement de plus', 'One more slot'))}</div>
+        <div class="ui-acts"><button type="button" class="btn btn-brass" data-ui-stickers ${anyPack ? '' : 'disabled'}>${L('Placer mes stickers sur l’accueil', 'Place my stickers on the home page')}</button>${u.stickers.length ? `<button type="button" class="btn btn-ghost" data-ui-clear>${L('Tout retirer', 'Remove all')}</button>` : ''}</div></div>`;
+  },
+  casierHTML() {
+    if (!user) return '';
+    const items = [...UI_FEATURES.filter(f => this.owns(f.id)).map(f => L(...f.name)), ...UI_BGS.filter(b => this.owns('bg_' + b.id)).map(b => L('Fond ', 'Background ') + L(...b.name)), ...STICKER_PACKS.filter(p => this.owns('pack_' + p.id)).map(p => L('Stickers ', 'Stickers ') + L(...p.name))];
+    if (this.ui().slots) items.push(L(`${this.ui().slots} emplacement(s) de sticker en plus`, `${this.ui().slots} extra sticker slot(s)`));
+    return `<div class="panel"><h3 class="panel-title">${L('Mon interface', 'My interface')}</h3>${items.length ? `<div class="ui-chips">${items.map(t => `<span class="ui-chip static">${esc(t)}</span>`).join('')}</div>` : `<p class="muted">${L('Aucune personnalisation pour l’instant.', 'No customisation yet.')}</p>`}<button type="button" class="btn btn-ghost sm" data-go-ui>${L('Personnaliser mon interface', 'Customise my interface')}</button></div>`;
+  }
+};
+
 function buildNav() {
   const tab = (h, cls, short) => `<button type="button" class="${cls}" data-hub="${h.id}"${h.adminOnly ? ' data-admin-only hidden' : ''}>${ICONS[h.icon]}<span>${esc(short && h.short ? h.short : h.label)}</span>${HUB_COUNT[h.id] ? `<span class="nav-count" data-count="${HUB_COUNT[h.id]}" hidden></span>` : ''}</button>`;
   const tabs = HUBS.filter(h => !h.noTab);
   $('#topnav').innerHTML = tabs.map(h => tab(h, 'tn-btn')).join('') + '<span class="tn-ind" id="tn-ind"></span>';
   $('#bottomnav').innerHTML = tabs.map(h => tab(h, 'bn-btn', true)).join('');
   const onHub = e => { // chaque rubrique rouvre le dernier onglet consulté
+    const pin = e.target.closest('[data-pin]'); if (pin) return go(pin.dataset.pin);
     const b = e.target.closest('[data-hub]'); if (!b) return;
     const h = HUBS.find(x => x.id === b.dataset.hub), last = NavMemory.get(h.id);
     go(h.views.includes(last) ? last : h.views[0]);
@@ -10497,10 +10945,13 @@ function goNow(id) {
     else $$('#subtabs .st-btn').forEach(b => b.setAttribute('aria-current', b.dataset.sub === id ? 'page' : 'false'));
     Goals.check(); Pass.badge(); Advent.badge();
   } else { sub.hidden = true; sub.dataset.hub = ''; }
+  Custom.markPins();
   requestAnimationFrame(placeIndicators);
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   if (id === 'crash') Crash.resize();
   if (id === 'boutique') renderShop();
+  if (id === 'interface') Custom.render();
+  if (id !== 'salle' && Custom.edit) Custom.endEdit(false);
   if (id === 'banque') { Bank.render(); if (!Factions.data) Factions.load(); }
   if (id === 'factions') Factions.load();
   if (id === 'casier') { Casier.render(); if (!Factions.data && user) Factions.load().then(() => Casier.render()); }
@@ -10667,7 +11118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   BJ.init();
   Coin.init();
   Clicker.init();
-  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Hotte.init(); Lac.init(); Snow.init(); Bank.init(); Factions.init(); Casier.init(); Caisse.init(); BgScene.init(); Garland.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
+  Plinko.init(); Hilo.init(); WheelF.init(); Slots.init(); Race.init(); Loto.init(); LB.init(); FastMode.init(); TopHour.init(); Duel.init(); Scratch.init(); Tir.init(); Coffre.init(); Taquin.init(); Jump.init(); AdminUI.init(); Sled.init(); Hotte.init(); Lac.init(); Snow.init(); Bank.init(); Factions.init(); Casier.init(); Caisse.init(); Custom.init(); BgScene.init(); Garland.init(); document.documentElement.classList.toggle('bg-off', !BgFx.on); applySeasonLayout(); Countdown.init();
   I18N.init(); Intro.init();
   if (LANG === 'en') { // les boîtes de confirmation sont traduites aussi
     const c = window.confirm.bind(window), p = window.prompt.bind(window);
@@ -10702,5 +11153,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('pagehide', () => { saveNow(); Cloud.push(true); });
 });
 </script>
+<div class="stk-bar" id="stk-bar" hidden></div>
 </body>
 </html>
